@@ -21,3 +21,50 @@ test('live MLB research builds a validated category through the public UI',async
   await expect(page.getByRole('heading',{level:1})).toContainText(/doubles/i);
   console.log(JSON.stringify({researchStatus:response.status(),cached:body.cached??false,count:body.category.count,validation:body.category.validation,roomUrl:page.url()}));
 });
+
+test('the exact all-time OPS request includes historical MLB records',async({page,request})=>{
+  test.skip(process.env.LIVE_MLB!=='1','Opt in to a real MLB source request');
+  test.setTimeout(100000);
+  await page.goto('/');
+  await page.getByRole('textbox',{name:'Category request',exact:true}).fill('Highest OPS, minimum 1000 PAs, of all time');
+  const responsePromise=page.waitForResponse(r=>r.url().endsWith('/api/lists/generate')&&r.request().method()==='POST',{timeout:70000});
+  await page.getByRole('button',{name:'Build category',exact:true}).click();
+  const response=await responsePromise;
+  const body=await response.json();
+  expect(response.ok(),JSON.stringify(body)).toBeTruthy();
+  if(process.env.LIVE_UNCACHED==='1')expect(body.cached).not.toBe(true);
+  expect(body.category.count).toBe(500);
+  expect(body.category.query.career).toBe(true);
+  expect(body.category.query.minPlateAppearances).toBe(1000);
+  const source=new URL(body.category.source.urls[0]);
+  expect(source.searchParams.get('stats')).toBe('career');
+  expect(source.searchParams.get('playerPool')).toBe('ALL');
+  await expect(page.locator('.selected-list')).toContainText(/OPS/i);
+  await page.getByRole('combobox',{name:'Scoring limit',exact:true}).selectOption('250');
+  await page.getByLabel('Your name',{exact:true}).fill('Historical OPS test');
+  const createdPromise=page.waitForResponse(r=>r.url().endsWith('/api/games')&&r.request().method()==='POST');
+  await page.getByRole('button',{name:'Create game',exact:true}).click();
+  const created=await (await createdPromise).json();
+  await expect(page.getByText('Game lobby',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Add local player',exact:true}).click();
+  await page.getByLabel('Local player name',{exact:true}).fill('Local friend');
+  await page.getByRole('button',{name:'Add local player',exact:true}).click();
+  await page.getByRole('button',{name:'Start game',exact:true}).click();
+  await expect(page.getByText('Game in progress',{exact:true})).toBeVisible();
+  await page.getByRole('combobox').fill('Billy Hamilton');
+  await expect(page.getByRole('option').filter({hasText:'115386'})).toContainText('Born 1866');
+  await page.getByRole('option').filter({hasText:'115386'}).click();
+  const guessPromise=page.waitForResponse(r=>r.url().endsWith('/actions')&&r.request().method()==='POST'&&r.request().postDataJSON().type==='guess');
+  await page.getByRole('button',{name:'Submit guess',exact:true}).click();
+  const guessed=await (await guessPromise).json();
+  expect(guessed.result.guessedId).toBe('115386');
+  expect(guessed.result.points).toBe(105);
+  const ended=await request.post(`/api/games/${created.game.id}/actions`,{headers:{Authorization:`Bearer ${created.token}`},data:{type:'end',requestId:crypto.randomUUID(),expectedRevision:guessed.game.revision}});
+  expect(ended.ok(),await ended.text()).toBeTruthy();
+  const finished=await ended.json();
+  expect(finished.game.answers.slice(0,6).map((e:any)=>[e.name,e.value])).toEqual([
+    ['Josh Gibson',1.175],['Babe Ruth',1.164],['Ted Williams',1.116],
+    ['Lou Gehrig',1.079],['Oscar Charleston',1.061],['Barry Bonds',1.051],
+  ]);
+  console.log(JSON.stringify({prompt:'Highest OPS, minimum 1000 PAs, of all time',researchStatus:response.status(),cached:body.cached??false,count:body.category.count,validation:body.category.validation,leaders:finished.game.answers.slice(0,6),roomUrl:page.url()}));
+});

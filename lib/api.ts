@@ -1,6 +1,6 @@
 import {applyAction,createGame,GameError,joinGame,projectGame} from './game.ts';
 import {generateCategory,getBuiltinCategories,getDirectory} from './baseball.ts';
-import {queryExamples} from './query.ts';
+import {parseQuery,queryExamples} from './query.ts';
 import {importCategory} from './csv.ts';
 import {consumeLimit,insertGame,readCategory,readGame,readPrompt,saveCategory,saveGame} from './store.ts';
 import type {Category,CategoryMeta,DirectoryPlayer,GameAction,PrivateGame} from './types.ts';
@@ -9,6 +9,10 @@ type Dependencies={categories?:Category[];directory?:DirectoryPlayer[]};
 class ApiError extends Error {readonly status:number;readonly code:string;constructor(status:number,code:string,message:string){super(message);this.status=status;this.code=code;}}
 const metadata=(category:Category):CategoryMeta=>{const {entries,...meta}=category;return {...meta,count:entries.length};};
 const normalize=(s:string)=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+// Bundled records are read-only; prepare them once instead of cloning them on each room poll.
+const bundledCategories=getBuiltinCategories(),bundledDirectory=getDirectory();
+const indexDirectory=(players:DirectoryPlayer[])=>players.map(player=>({player,keys:[normalize(player.name),...(player.aliases??[]).map(normalize)]}));
+const bundledPlayerIndex=indexDirectory(bundledDirectory);
 const json=(value:unknown,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'same-origin'}});
 function token(request:Request){return request.headers.get('authorization')?.match(/^Bearer ([a-zA-Z0-9-]{16,128})$/)?.[1];}
 function text(value:unknown,max=200){if(typeof value!=='string'||value.length>max)throw new ApiError(400,'invalid_input','Check the text in this request.');return value.trim();}
@@ -44,31 +48,33 @@ export async function handleApi(request:Request,db:D1Database,deps:Dependencies=
       const ip=request.headers.get('cf-connecting-ip')??'local';
       if(!await consumeLimit(db,`actions:${ip}`,180,60))throw new ApiError(429,'too_many_requests','Too many actions. Wait one minute and retry.');
     }
-    const categories=deps.categories??getBuiltinCategories(),directory=deps.directory??getDirectory();
+    const categories=()=>deps.categories??bundledCategories,directory=()=>deps.directory??bundledDirectory;
     if(pathname==='/api/health'&&request.method==='GET'){
-      await db.prepare('SELECT 1 AS ok').first();return json({ok:true,categories:categories.length,storage:'D1',version:'1.0.0'});
+      await db.prepare('SELECT 1 AS ok').first();return json({ok:true,categories:categories().length,storage:'D1',version:'1.0.0'});
     }
-    if(pathname==='/api/catalog'&&request.method==='GET')return json({categories:categories.map(metadata),examples:queryExamples,rules:{strikeLimit:3,scoringLimits:[10,25,50,100,250,500],turnOrder:'sequential'}});
+    if(pathname==='/api/catalog'&&request.method==='GET')return json({categories:categories().map(metadata),examples:queryExamples,rules:{strikeLimit:3,scoringLimits:[10,25,50,100,250,500],turnOrder:'sequential'}});
     if(pathname==='/api/players'&&request.method==='GET'){
       const q=normalize((url.searchParams.get('q')??'').slice(0,80));
-      const players=q.length<2?[]:directory.filter(p=>normalize(p.name).includes(q)||p.aliases?.some(a=>normalize(a).includes(q))).slice(0,20).map(p=>({id:p.id,name:p.name}));
+      const playerIndex=deps.directory?indexDirectory(deps.directory):bundledPlayerIndex;
+      const players=q.length<2?[]:playerIndex.filter(p=>p.keys.some(key=>key.includes(q))).sort((a,b)=>Number(b.keys.includes(q))-Number(a.keys.includes(q))).slice(0,20).map(({player:p})=>({id:p.id,name:p.name,...(p.birthYear?{birthYear:p.birthYear}:{})}));
       return json({players});
     }
     if(pathname==='/api/lists/generate'&&request.method==='POST'){
       const body=await readJson(request),prompt=text(body.prompt,600).replace(/\s+/g,' ');
       if(prompt.length<4)throw new ApiError(400,'invalid_query','Describe the MLB statistic and years.');
+      parseQuery(prompt);
       const key=prompt.toLowerCase();const cached=await readPrompt(db,key);if(cached)return json({category:metadata(cached),cached:true});
       const ip=request.headers.get('cf-connecting-ip')??'local';
       if(!await consumeLimit(db,`generation:${ip}`,12,3600))throw new ApiError(429,'research_limit','The hourly research limit was reached. Use a ready category or an imported list.');
       const category=await generateCategory(prompt);await saveCategory(db,category,key);return json({category:metadata(category)});
     }
     if(pathname==='/api/lists/import'&&request.method==='POST'){
-      const body=await readJson(request,200000);const category=importCategory(text(body.title,120),text(body.csv,180000),directory);
+      const body=await readJson(request,200000);const category=importCategory(text(body.title,120),text(body.csv,180000),directory());
       await saveCategory(db,category);return json({category:metadata(category)},201);
     }
     if(pathname==='/api/games'&&request.method==='POST'){
       const body=await readJson(request),categoryId=text(body.categoryId,160);
-      const category=categories.find(c=>c.id===categoryId)??await readCategory(db,categoryId);
+      const category=categories().find(c=>c.id===categoryId)??await readCategory(db,categoryId);
       if(!category)throw new ApiError(404,'category_not_found','Choose a category before creating a game.');
       const seatToken=crypto.randomUUID(),id=crypto.randomUUID().replaceAll('-','');
       const state=createGame({id,category,name:text(body.name,100),capacity:body.capacity as number,scoringLimit:body.scoringLimit as number|undefined,token:seatToken});
@@ -105,7 +111,7 @@ export async function handleApi(request:Request,db:D1Database,deps:Dependencies=
         if(!actor.controlledPlayerIds.includes(target))throw new ApiError(403,'forbidden','You cannot play for this seat.');
         if(room.status!=='playing'||target!==room.currentPlayerId)throw new ApiError(409,'wrong_turn','Wait for your turn before guessing.');
       }
-      const resolved=action.type==='guess'?resolveGuess(text(action.guess,160),directory,room.category):undefined;
+      const resolved=action.type==='guess'?resolveGuess(text(action.guess,160),directory(),room.category):undefined;
       const transition=applyAction(room,seatToken,action,resolved);
       if(transition.state===room||await saveGame(db,room,transition.state))return json({...projectGame(transition.state,seatToken),...(transition.result?{result:transition.result}:{})});
       room=await readGame(db,id);if(!room)throw new ApiError(404,'game_not_found','This game was not found.');

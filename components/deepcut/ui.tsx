@@ -12,12 +12,11 @@ export function Brand({ onHome }: { onHome: () => void }) {
         <details className="rules-disclosure">
           <summary><CircleHelp size={17} /> How to play <ChevronDown size={15} className="disclosure-arrow" /></summary>
           <div className="rules-popover">
-            <h2>How to play</h2>
             <ol>
-              <li>Pick an MLB leaderboard and take turns naming players.</li>
-              <li>A correct guess earns its rank in points. If the scoring limit is 100, rank 100 earns 100 points and rank 1 earns 1 point.</li>
-              <li>A guess outside the scoring ranks costs a strike. Three strikes put you out. A repeat of a revealed player keeps the current turn.</li>
-              <li>Keep playing until everyone is out or all scoring players are named. Highest score wins, with shared wins for ties.</li>
+              <li>Take turns naming MLB players.</li>
+              <li>Within the scoring limit, a guess earns its rank in points.</li>
+              <li>Outside the scoring ranks, a guess costs a strike. Three strikes put you out. A repeat guess keeps the turn.</li>
+              <li>Play until everyone is out or all scoring players are named. Highest score wins. Ties share the win.</li>
             </ol>
           </div>
         </details>
@@ -61,24 +60,27 @@ function queryLabel(key: string) {
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 }
 
-export function SourceDetails({ category, open, allowRevealDetails = true }: { category: CategoryMeta; open?: boolean; allowRevealDetails?: boolean }) {
+export function SourceDetails({ category, allowRevealDetails = true }: { category: CategoryMeta; allowRevealDetails?: boolean }) {
   const imported = isImported(category);
   const links = [...new Set(category.source.urls.filter((url) => /^https?:\/\//i.test(url)))];
+  const queryFields = Object.entries(category.query ?? {}).filter(([key]) => key !== "title" && key !== "description");
   return (
-    <details className="source-details" open={open}>
-      <summary><Database size={16} /> List source &amp; validation <ChevronDown size={16} className="disclosure-arrow" /></summary>
+    <details className="source-details">
+      <summary><Database size={16} /> List details <ChevronDown size={16} className="disclosure-arrow" /></summary>
       <div className="source-content">
         <dl>
+          <div><dt>Scope</dt><dd>{category.description}</dd></div>
+          <div><dt>Players</dt><dd>{number(category.count)}</dd></div>
           <div><dt>Source</dt><dd>{category.source.label}</dd></div>
           <div><dt>Snapshot</dt><dd>{category.source.asOf ? category.source.asOf.split("T")[0] : "Date unavailable"}</dd></div>
           <div><dt>Validation</dt><dd>{queryLabel(category.validation.status)}</dd></div>
           <div><dt>Players checked</dt><dd>{number(category.validation.checkedPlayers)}</dd></div>
         </dl>
-        <p>{imported ? "The CSV import checks file structure and rankings. The supplied statistics are unverified." : "This game uses a fixed snapshot of the leaderboard."}</p>
-        {category.query && Object.keys(category.query).length > 0 ? (
+        {imported && <p>CSV structure and ranks checked. Statistics unverified.</p>}
+        {queryFields.length > 0 ? (
           <div className="query-details">
             <h3>Parsed request</h3>
-            <dl>{Object.entries(category.query).map(([key, value]) => <div key={key}><dt>{queryLabel(key)}</dt><dd>{queryValue(value)}</dd></div>)}</dl>
+            <dl>{queryFields.map(([key, value]) => <div key={key}><dt>{queryLabel(key)}</dt><dd>{queryValue(value)}</dd></div>)}</dl>
           </div>
         ) : null}
         {allowRevealDetails && category.validation.notes.length > 0 && <ul>{category.validation.notes.map((note, index) => <li key={index}>{note}</li>)}</ul>}

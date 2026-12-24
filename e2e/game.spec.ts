@@ -18,7 +18,7 @@ async function createUI(page:Page,category:any,capacity=2){
   await page.getByRole('button',{name:'Import list',exact:true}).click();
   await expect(page.locator('.selected-list')).toContainText(category.title);
   await page.getByLabel('Your name',{exact:true}).fill('Host');
-  await page.getByText(`${capacity} players`,{exact:true}).click();
+  await page.getByRole('radio',{name:`${capacity} players`,exact:true}).check();
   await expect(page.getByLabel(`${capacity} players`,{exact:true})).toBeChecked();
   await expect(page.getByRole('combobox',{name:'Scoring limit',exact:true})).toHaveValue('10');
   await page.getByRole('button',{name:'Create game',exact:true}).click();
@@ -51,6 +51,11 @@ test('home is usable on a phone and ready/random categories work',async({page})=
   await page.setViewportSize({width:390,height:844});await page.goto('/');
   await expect(page.getByRole('heading',{name:'Find the deep cut.'})).toBeVisible();
   await expect(page.locator('.category-card')).toHaveCount(6);
+  expect((await page.locator('body').innerText()).trim().split(/\s+/).length).toBeLessThanOrEqual(110);
+  await expect(page.locator('.example-chip').first()).not.toBeVisible();
+  await page.getByText('Examples & help',{exact:true}).click();
+  await expect(page.locator('.example-chip').first()).toBeVisible();
+  await page.getByText('Examples & help',{exact:true}).click();
   const before=await page.locator('.selected-list strong').innerText();await page.getByRole('button',{name:'Random pick',exact:true}).click();
   await expect(page.locator('.selected-list strong')).not.toHaveText(before);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
@@ -114,7 +119,7 @@ test('a lost join response can be recovered after a full page reload',async({bro
 test('natural-language generation and unsupported filters have clear results',async({page})=>{
   await page.goto('/');await expect(page.locator('.category-card')).toHaveCount(6);await page.getByRole('textbox',{name:'Category request',exact:true}).fill('Most home runs since 2000');
   await page.getByRole('button',{name:'Build category',exact:true}).click();
-  await expect(page.getByText('is selected for your game.',{exact:false})).toBeVisible();
+  await expect(page.locator('.notice')).toContainText('Category ready.');
   await expect(page.locator('.selected-list')).toContainText(/home runs/i);
   await page.getByRole('textbox',{name:'Category request',exact:true}).fill('Top 500 MLB players with 500 home runs since 2000');
   await page.getByRole('button',{name:'Build category',exact:true}).click();

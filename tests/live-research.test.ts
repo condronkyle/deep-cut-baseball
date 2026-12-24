@@ -21,3 +21,18 @@ test('live MLB research creates and validates a category outside the ready catal
   assert(category.source.urls.some(url=>url.includes('endDate=2025-12-31')));
   t.diagnostic(JSON.stringify({elapsedMs:Date.now()-started,categoryId:category.id,rows:category.entries.length,checkedPlayers:category.validation.checkedPlayers,source:category.source.label}));
 });
+
+test('live exact all-time OPS request includes verified historical MLB records',{
+  skip:process.env.LIVE_MLB==='1'?false:'Set LIVE_MLB=1 to fetch all MLB career pages and historical player checks.',
+  timeout:65000,
+},async t=>{
+  const started=Date.now();
+  const category=await generateCategory('Highest OPS, minimum 1000 PAs, of all time');
+  assert.equal(category.query?.career,true);assert.equal(category.query?.minPlateAppearances,1000);
+  assert.equal(category.entries.length,500);assert.equal(category.validation.checkedPlayers,3);
+  assert.deepEqual(category.entries.slice(0,3).map(entry=>[entry.name,entry.value]),[['Josh Gibson',1.175],['Babe Ruth',1.164],['Ted Williams',1.116]]);
+  assert.equal(new URL(category.source.urls[0]).searchParams.get('stats'),'career');
+  assert.equal(new URL(category.source.urls[0]).searchParams.get('playerPool'),'ALL');
+  assert(category.validation.notes.some(note=>/published.*precision|source.precision/i.test(note)));
+  t.diagnostic(JSON.stringify({elapsedMs:Date.now()-started,categoryId:category.id,rows:category.entries.length,checkedPlayers:category.validation.checkedPlayers,firstThree:category.entries.slice(0,3),sourcePages:category.source.urls.filter(url=>new URL(url).pathname==='/api/v1/stats').length,notes:category.validation.notes}));
+});

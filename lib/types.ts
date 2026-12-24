@@ -6,7 +6,7 @@ export type Category = {
   query?: Record<string, unknown>;
 };
 export type CategoryMeta = Omit<Category, 'entries'> & { count: number };
-export type DirectoryPlayer = { id: string; name: string; aliases?: string[] };
+export type DirectoryPlayer = { id: string; name: string; aliases?: string[]; birthYear?: number };
 export type Player = { id: string; name: string; score: number; strikes: number; eliminated: boolean; local: boolean };
 export type Guess = { id: string; playerId: string; playerName: string; guessedId: string; name: string; rank: number | null; value: number | null; points: number; strike: boolean; kind: 'guess'|'forfeit'; at: string };
 export type PublicGame = {

@@ -16,11 +16,13 @@ The host can skip a stalled turn with a visible strike, or end a game early. Fin
 
 Twelve ready 500-player lists cover regular-season MLB totals from 2000 through 2026. Each list has three recorded player-total checks through a separate MLB annual-statistics path. See `data/validation-evidence.json`. This checks two paths in MLB's data; it is not an external-publisher audit.
 
-The natural-language query compiler supports counting batting and pitching stats, explicit year ranges, stats earned for a team, and rate stats with an explicit playing-time minimum. Examples include `Yankees hits since 2000` and `Lowest ERA since 2000 with at least 1000 innings`. It shows the exact scope and source. It rejects unsupported conditions such as WAR, postseason, birthplace, and after-leaving-team filters. It does not call an AI model or require an API key.
+The natural-language query compiler supports counting batting and pitching stats, explicit year ranges, stats earned for a team, and rate stats with an explicit playing-time minimum. It also supports all-time batting counting records and official career OPS, including `Highest OPS, minimum 1000 PAs, of all time`. All-time OPS includes MLB-recognized historical leagues and uses MLB’s published career precision. Players with no recorded OPS are excluded with a count in List details; missing historical HBP or sacrifice-fly values are never invented as zero.
+
+Dated examples include `Yankees hits since 2000` and `Lowest ERA since 2000 with at least 1000 innings`. Unsupported conditions, unverified historical rate formulas, and unfiltered year ranges overlapping 1920–1948 are rejected explicitly. MLB’s date-range aggregation omits recognized historical leagues in that interval. Use the all-time career source for supported historical requests. The compiler does not call an AI model or require an API key.
 
 New source requests are bounded and checked before publication. If fewer than 500 qualify, the count is shown without padding; a game needs at least ten entries. Fixed 500-row lists can split the final statistical tie, as stated in their validation notes. Lists are frozen for each game. Source links and sampled answer names stay hidden during play.
 
-CSV imports support 10–500 players in rank order with `name` (or `player`) and `value` or `rank`. Use `mlb_player_id` for names shared by two players. The prior home-run CSV schema is supported. Imports are labeled user-supplied; historical IDs outside the ready directory are not independently verified.
+CSV imports support 10–500 players in rank order with `name` (or `player`) and `value` or `rank`. Use `mlb_player_id` for names shared by two players. The prior home-run CSV schema is supported. Imports are labeled user-supplied; historical IDs outside the neutral player directory are not independently verified.
 
 ## Hosting and state
 
@@ -46,3 +48,9 @@ Use Node.js 22.13 or later. Install with `npm ci`, then use `npm run dev`. Build
 Run `npm test` for rule, data, CSV, recovery, API, and SQLite race tests. Run `npm run typecheck` for TypeScript. Run `npm run test:e2e` with a local server on port 4173, or set `BASE_URL` to a deployed origin. Local browser tests use installed Chrome; CI installs Playwright Chromium and starts the built server. Browser tests use separate contexts for remote players and include mobile, refresh, lost join responses, and unsupported queries.
 
 The optional live browser test calls MLB through the full category form and creates a room from the result. Set `LIVE_MLB=1` to include it. Set `LIVE_UNCACHED=1` and a fresh supported doubles query in `LIVE_PROMPT` to require a source request rather than a cached category. The normal suite skips this external-network test.
+
+The default screens keep examples, CSV format, rules, and evidence behind optional controls. Historical and modern namesakes use the same neutral player search; results never depend on the active answer list.
+
+All-time pitching is not enabled: the source’s career pitching pagination can repeat an identity and leave coverage unproved. Modern dated pitching requests remain available.
+
+`node scripts/update-player-directory.mjs` refreshes neutral player identities and namesake birth years from MLB. `data/directory-sources.json` records source counts, identity gaps, and the pitching-pagination limitation. No active category is read when building the directory.

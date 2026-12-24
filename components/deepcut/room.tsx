@@ -218,7 +218,6 @@ export function RoomScreen({ roomId, initial, onHome }: {
         <BackLink onClick={() => onHome()} />
         <div className="room-state">
           <span className={`connection ${connection}`} role="status"><span className="status-dot" />{connection === "live" ? "Live" : connection === "connecting" ? "Connecting" : "Reconnecting"}</span>
-          <span className="room-code">Room {game.id}</span>
         </div>
       </div>
 
@@ -226,15 +225,13 @@ export function RoomScreen({ roomId, initial, onHome }: {
         <div>
           <p className="eyebrow">{heading}</p>
           <h1 id="room-title">{game.category.title}</h1>
-          <p>{game.category.description}</p>
         </div>
-        <div className="cutoff-counter"><span className="eyebrow">Scoring ranks</span><strong>1–{game.scoringLimit}</strong><span>{number(game.category.count)} list entries</span></div>
+        <div className="cutoff-counter"><span className="eyebrow">Scoring ranks</span><strong>1–{game.scoringLimit}</strong></div>
       </section>
 
-      {!storageSaved && <Notice tone="info">This browser couldn’t save your seat or join request. Keep this room open to keep access.</Notice>}
+      {!storageSaved && <Notice tone="info">Keep this tab open. Your seat could not be saved.</Notice>}
       {problem && <Notice>{problem}</Notice>}
       {joinRecovery && !you && !joinRejected && pending !== "join" && <Notice tone="info">
-        There’s an unfinished join request for this room.{" "}
         <button className="text-button" type="button" disabled={disabled} onClick={() => void join(joinRecovery.name)}>Retry joining as {joinRecovery.name}</button>
       </Notice>}
 
@@ -272,7 +269,6 @@ export function RoomScreen({ roomId, initial, onHome }: {
       <SourceDetails
         category={game.category}
         key={game.category.id}
-        open={game.status === "playing" ? true : undefined}
         allowRevealDetails={game.status === "finished"}
       />
     </main>
@@ -334,14 +330,13 @@ function Lobby({ game, you, pending, disabled, pendingJoin, onJoin, onAction }: 
             <button type="button" className="button primary" onClick={() => void onAction({ type: "start" })} disabled={disabled || openSeats > 0}>
               {pending === "start" ? <Busy>Starting…</Busy> : <><Play size={17} /> Start game</>}
             </button>
-            {openSeats > 0 && <p className="field-hint">Fill all seats to start the game.</p>}
           </div>
         ) : you ? (
           <p className="field-hint lobby-status" role="status">Waiting for the host to start.</p>
         ) : openSeats > 0 && !pendingJoin ? (
           <form className="form-stack lobby-join" onSubmit={(event) => { event.preventDefault(); if (name.trim()) void onJoin(name.trim()); }}>
             <label className="field-label">Your name
-              <input value={name} onChange={(event) => setName(event.target.value)} placeholder="Enter your name" maxLength={24} required autoComplete="nickname" />
+              <input value={name} onChange={(event) => setName(event.target.value)} maxLength={24} required autoComplete="nickname" />
             </label>
             <button type="submit" className="button primary" disabled={disabled || !name.trim()}>
               {pending === "join" ? <Busy>Joining…</Busy> : <>Join game <ArrowRight size={17} /></>}
@@ -350,7 +345,7 @@ function Lobby({ game, you, pending, disabled, pendingJoin, onJoin, onAction }: 
         ) : pending === "join" ? (
           <p className="field-hint lobby-status"><Busy>Joining…</Busy></p>
         ) : openSeats === 0 ? (
-          <p className="field-hint lobby-status" role="status">The room is full. You’re watching as a spectator.</p>
+          <p className="field-hint lobby-status" role="status">Room full. Spectating.</p>
         ) : null}
       </section>
       <SharePanel gameId={game.id} />
@@ -383,15 +378,13 @@ function SharePanel({ gameId }: { gameId: string }) {
     <section className="panel share-panel" aria-labelledby="invite-heading">
       <div className="panel-heading">
         <span className="panel-icon"><Link2 size={20} /></span>
-        <div><h2 id="invite-heading">Invite players</h2><p>Share this link so friends can join from their own devices.</p></div>
+        <h2 id="invite-heading">Invite players</h2>
       </div>
-      <label className="field-label">Game link
-        <input ref={input} className="share-input" aria-label="Game link" readOnly value={shareUrl} onFocus={(event) => event.currentTarget.select()} />
-      </label>
+      <input ref={input} className="share-input" aria-label="Game link" readOnly value={shareUrl} onFocus={(event) => event.currentTarget.select()} />
       <button type="button" className="button secondary" onClick={() => void copyShareLink()} disabled={!shareUrl}>
         {copyState === "copied" ? <><Check size={17} /> Copied link</> : <><Copy size={17} /> Copy link</>}
       </button>
-      {copyState === "manual" && <p className="field-hint" role="status">Copy the selected link from the field above.</p>}
+      {copyState === "manual" && <p className="field-hint" role="status">Copy the selected link.</p>}
     </section>
   );
 }
@@ -399,7 +392,7 @@ function SharePanel({ gameId }: { gameId: string }) {
 function Scoreboard({ game, you }: { game: PublicGame; you: You }) {
   return (
     <section className="panel scoreboard" aria-labelledby="scoreboard-heading">
-      <div className="scoreboard-heading"><h2 id="scoreboard-heading">Scoreboard</h2><span>{game.strikeLimit} strikes to get out</span></div>
+      <div className="scoreboard-heading"><h2 id="scoreboard-heading">Scoreboard</h2></div>
       <ul className="score-grid" style={{ "--score-columns": game.players.length } as React.CSSProperties}>
         {game.players.map((player) => {
           const batting = game.currentPlayerId === player.id;
@@ -448,7 +441,7 @@ function GuessBox({ playerName, controlsTurn, hasSeat, disabled, pending, onGues
     const timer = window.setTimeout(async () => {
       try {
         const response = await api<{ players: DirectoryPlayer[] }>(`/api/players?q=${encodeURIComponent(query.trim())}`, { signal: controller.signal });
-        if (!controller.signal.aborted) setMatches(response.players.slice(0, 10));
+        if (!controller.signal.aborted) setMatches(response.players);
       } catch {
         if (!controller.signal.aborted) setSearchError(true);
       }
@@ -502,7 +495,7 @@ function GuessBox({ playerName, controlsTurn, hasSeat, disabled, pending, onGues
     <section className="panel guess-panel" aria-labelledby="guess-title">
       <p className="eyebrow"><Radio size={15} /> {controlsTurn ? "Your turn" : "Now batting"}</p>
       <h2 id="guess-title">{playerName}</h2>
-      {!controlsTurn && <p className="muted" role="status">{hasSeat ? "Wait for your turn to make a guess." : "You’re watching as a spectator."}</p>}
+      {!controlsTurn && !hasSeat && <p className="muted" role="status">Spectating</p>}
       {controlsTurn && (
         <form className="guess-form" onSubmit={submit}>
           <div className="guess-input-wrap">
@@ -516,7 +509,7 @@ function GuessBox({ playerName, controlsTurn, hasSeat, disabled, pending, onGues
               aria-controls={optionsVisible ? "player-suggestions" : undefined}
               aria-activedescendant={optionsVisible && selectedIndex > -1 ? `player-suggestion-${selectedIndex}` : undefined}
               autoComplete="off"
-              placeholder="Type an MLB player name"
+              placeholder="MLB player name"
               value={query}
               onFocus={() => setOpen(true)}
               onBlur={() => { setOpen(false); setSelectedIndex(-1); }}
@@ -543,13 +536,13 @@ function GuessBox({ playerName, controlsTurn, hasSeat, disabled, pending, onGues
               >
                 {match.name}
                 {matches.some((other) => other.id !== match.id && other.name === match.name)
-                  ? <span className="field-hint">MLB ID {match.id}</span>
+                  ? <span className="field-hint">{match.birthYear ? `Born ${match.birthYear} · ` : ""}MLB ID {match.id}</span>
                   : <ArrowRight size={15} aria-hidden="true" />}
               </li>)}
             </ul>}
           </div>
           <button type="submit" className="button primary" disabled={disabled || !query.trim()}>{pending ? <Busy>Submitting…</Busy> : <>Submit guess <ArrowRight size={17} /></>}</button>
-          {panelError && <p className="field-hint" role="status">Suggestions are unavailable. You can still enter a full name.</p>}
+          {panelError && <p className="field-hint" role="status">Enter a full name.</p>}
         </form>
       )}
     </section>
@@ -559,8 +552,8 @@ function GuessBox({ playerName, controlsTurn, hasSeat, disabled, pending, onGues
 function GameLog({ guesses }: { guesses: Guess[] }) {
   return (
     <section className="panel game-log" aria-labelledby="log-title">
-      <div className="log-header"><h2 id="log-title">Game log</h2><span className="eyebrow">{guesses.length} {guesses.length === 1 ? "turn" : "turns"}</span></div>
-      {guesses.length === 0 ? <p className="muted log-empty">Revealed guesses will appear here.</p> : (
+      <div className="log-header"><h2 id="log-title">Game log</h2></div>
+      {guesses.length === 0 ? <p className="muted log-empty">No guesses yet.</p> : (
         <ol className="log-items">
           {[...guesses].reverse().map((guess) => (
             <li key={guess.id}>

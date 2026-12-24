@@ -124,9 +124,10 @@ def main():
         for row in source[group]['data']['stats'][0]['splits']:
             person=row['player'];directory[str(person['id'])]=dict(id=str(person['id']),name=person['fullName'])
     (ROOT/'builtins.json').write_text(json.dumps(categories,ensure_ascii=False,separators=(',',':'))+'\n')
-    (ROOT/'directory.json').write_text(json.dumps(sorted(directory.values(),key=lambda x:x['name']),ensure_ascii=False,separators=(',',':'))+'\n')
+    # The full neutral directory is maintained by scripts/update-player-directory.mjs.
+    # Do not replace it with this modern-only category input.
     (ROOT/'validation-evidence.json').write_text(json.dumps(dict(asOf=as_of,categories=evidence),ensure_ascii=False,indent=2)+'\n')
-    print('SAVED',len(categories),'categories',len(directory),'directory players',flush=True)
+    print('SAVED',len(categories),'categories;',len(directory),'modern source players; neutral directory unchanged',flush=True)
 
 if __name__=='__main__':
     main()

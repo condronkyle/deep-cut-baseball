@@ -9,6 +9,7 @@ export class QueryError extends Error {
 export type QueryPlan = {
   prompt: string; metric: string; group: 'hitting'|'pitching'; label: string;
   startYear: number; endYear: number; direction: 'asc'|'desc';
+  career?: boolean;
   teamId?: number; teamName?: string; minPlateAppearances?: number; minInningsPitched?: number;
   title: string; description: string;
 };
@@ -19,6 +20,7 @@ export const queryExamples = [
   'Yankees hits since 2000', 'Most saves from 2000 to 2026',
   'Lowest ERA since 2000 with at least 1000 innings',
   'Highest batting average since 2000 with at least 1000 plate appearances',
+  'Highest OPS, minimum 1000 PAs, of all time',
 ];
 
 const TEAMS: [number,string,string[]][] = [
@@ -80,9 +82,11 @@ const METRICS: Metric[] = [
 
 export function parseQuery(prompt: string, nowYear = new Date().getUTCFullYear()): QueryPlan {
   if (typeof prompt !== 'string' || !prompt.trim() || prompt.length > 400) throw new QueryError('Enter a category request with 1–400 characters.');
-  let text = prompt.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[.,!?():;]/g,' ').replace(/[–—-]/g,' - ').replace(/\s+/g,' ').trim();
+  let text = prompt.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/\b\d{1,3}(?:,\d{3})+\b/g,value=>value.replace(/,/g,'')).replace(/[.,!?():;]/g,' ').replace(/[–—-]/g,' - ').replace(/\s+/g,' ').trim();
   text=text.replace(/\btop\s+500\b/g,' ');
-  if (/\b(?:all time|career|ever|after|before|against|versus|vs|postseason|post season|playoffs?|spring|war|wrc|ops\+|era\+|left handed|right handed|born|birth|rookies?|retired|active|who|former|best|worst|fastest|position|catchers?|shortstops?|outfielders?|infielders?)\b/.test(text)) throw new QueryError('That request needs a source or filter this generator does not support. Use a standard statistic, years, an optional team, and a rate minimum; or import a researched CSV.');
+  const career=/\b(?:all\s*(?:-\s*)?time|career|ever)\b/.test(text);
+  text=text.replace(/\b(?:all\s*(?:-\s*)?time|career|ever)\b/g,' ');
+  if (/\b(?:after|before|against|versus|vs|postseason|post season|playoffs?|spring|war|wrc|ops\+|era\+|left handed|right handed|born|birth|rookies?|retired|active|who|former|best|worst|fastest|position|catchers?|shortstops?|outfielders?|infielders?)\b/.test(text)) throw new QueryError('That request needs a source or filter this generator does not support. Use a standard statistic, years, an optional team, and a rate minimum; or import a researched CSV.');
   let minPlateAppearances: number|undefined, minInningsPitched: number|undefined;
   text = text.replace(/\b(?:with\s+)?(?:(?:at least|minimum(?: of)?|min(?:imum)?\.?|at a minimum of|a minimum of)\s+)(\d+(?:\.\d+)?)\s*(plate appearances?|pas?|innings?(?: pitched)?|ip)\b/g, (_, value, unit) => {
     const n = Number(value); if (!Number.isFinite(n) || n <= 0 || n > 100000) throw new QueryError('Use a positive PA or innings minimum.');
@@ -96,8 +100,10 @@ export function parseQuery(prompt: string, nowYear = new Date().getUTCFullYear()
   text = text.replace(/\b(?:from )?(\d{4})\s*(?:to|through|-)\s*(\d{4})\b/g,consumeYears);
   text = text.replace(/\bsince\s+(\d{4})\b/g,(m,a)=>{consumeYears(m,a,String(nowYear));return ' ';});
   text = text.replace(/\b(?:in|during|for)\s+(\d{4})\b/g,(m,a)=>consumeYears(m,a));
-  if(startYear<1901||endYear>nowYear||startYear>endYear) throw new QueryError(`Use an inclusive year interval from 1901 through ${nowYear}.`);
-  if(endYear-startYear>=40) throw new QueryError('Use a span of 40 seasons or fewer. Longer historical requests are not supported in one live query.');
+  if(career&&yearFound)throw new QueryError('Use all time or one year interval, not both.');
+  if(career){startYear=1876;endYear=nowYear;}
+  if(!career&&(startYear<1901||endYear>nowYear||startYear>endYear)) throw new QueryError(`Use an inclusive year interval from 1901 through ${nowYear}.`);
+  if(!career&&endYear-startYear>=40) throw new QueryError('Use a span of 40 seasons or fewer, or request all time.');
   let teamId:number|undefined,teamName:string|undefined;
   for(const [id,name,aliases] of TEAMS) {
     for(const alias of [...aliases].sort((a,b)=>b.length-a.length)) {
@@ -105,11 +111,15 @@ export function parseQuery(prompt: string, nowYear = new Date().getUTCFullYear()
       if(pattern.test(text)) {if(teamId!==undefined&&teamId!==id)throw new QueryError('Use one team per category.');teamId=id;teamName=name;text=text.replace(pattern,' ');}
     }
   }
+  if(career&&teamId!==undefined)throw new QueryError('All-time team filters are unavailable. Use a year range.');
+  if(!career&&teamId===undefined&&startYear<=1948&&endYear>=1920)throw new QueryError('Year ranges overlapping 1920–1948 are unavailable. Try all time.','HISTORICAL_RANGE_UNAVAILABLE',422);
   const wantsPitching=/\b(?:pitchers?|pitching|allowed)\b/.test(text);
   const wantsHitting=/\b(?:hitters?|batters?|batting|hitting)\b/.test(text);
   const metric=METRICS.find(x=>x.pattern.test(text));
   if(!metric)throw new QueryError('Choose a supported batting or pitching statistic.');
+  if(career&&metric.rate&&metric.key!=='ops')throw new QueryError('All-time rates currently support OPS. Use a year range for other rates.','UNSUPPORTED_CAREER_RATE',422);
   const group=metric.group??(wantsPitching?'pitching':'hitting');
+  if(career&&group==='pitching')throw new QueryError('All-time pitching coverage is incomplete. Use a year range.','UNSUPPORTED_CAREER_PITCHING',422);
   if(wantsPitching&&group!=='pitching')throw new QueryError('That statistic is supported for batting only.');
   if(wantsHitting&&group==='pitching')throw new QueryError('That statistic is supported for pitching only.');
   text=text.replace(metric.pattern,' ');
@@ -120,8 +130,10 @@ export function parseQuery(prompt: string, nowYear = new Date().getUTCFullYear()
   const residual=text.replace(/\b(?:the|top|mlb|major|league|baseball|regular|season|seasons|only|all|players?|hitters?|batters?|pitchers?|pitching|batting|hitting|most|highest|lowest|fewest|least|leaders?|rank|ranked|ranking|list|of|in|for|with|and|from|through|between|since|at|minimum|a|an|to|total|totals|by|allowed|while|playing)\b/g,' ').replace(/\s+/g,' ').trim();
   if(residual)throw new QueryError(`Unsupported or unclear words: “${residual.slice(0,100)}”. Use the examples or import a researched CSV.`);
   const label=metric.label+(group==='pitching'&&['homeRuns','hits','baseOnBalls'].includes(metric.key)?' allowed':'');
-  const period=startYear===endYear?String(startYear):`${startYear}–${endYear}`;
+  const period=career?'all time':startYear===endYear?String(startYear):`${startYear}–${endYear}`;
   const minimum=minPlateAppearances!==undefined?` Minimum ${minPlateAppearances} PA across the full period.`:minInningsPitched!==undefined?` Minimum ${minInningsPitched} innings across the full period.`:'';
-  const title=`${metric.rate?(direction==='asc'?'Lowest':'Highest'):(direction==='asc'?'Fewest':'Most')} ${label}${teamName?` for ${teamName}`:''}, ${period}`;
-  return {prompt:prompt.trim(),metric:metric.key,group,label,startYear,endYear,direction,...(teamId!==undefined?{teamId,teamName}:{}),...(minPlateAppearances!==undefined?{minPlateAppearances}:{}),...(minInningsPitched!==undefined?{minInningsPitched}:{}),title,description:`MLB regular season, ${period} inclusive. ${teamName?`Only statistics earned for ${teamName} in that period. Franchise relocations and former team names follow MLB team IDs.`:'All MLB teams.'}${minimum} ${direction==='asc'?'Lower':'Higher'} values rank first; equal values share a competition rank.`};
+  const minimumTitle=metric.rate?(minPlateAppearances!==undefined?` · ${minPlateAppearances.toLocaleString('en-US')} PA min`:minInningsPitched!==undefined?` · ${minInningsPitched.toLocaleString('en-US')} IP min`:''):'';
+  const title=`${metric.rate?(direction==='asc'?'Lowest':'Highest'):(direction==='asc'?'Fewest':'Most')} ${label}${teamName?` for ${teamName}`:''}, ${period}${minimumTitle}`;
+  const scope=career?'Official MLB career regular-season records, including MLB-recognized historical leagues.':`MLB regular season, ${period} inclusive.`;
+  return {prompt:prompt.trim(),metric:metric.key,group,label,startYear,endYear,direction,...(career?{career:true}:{}),...(teamId!==undefined?{teamId,teamName}:{}),...(minPlateAppearances!==undefined?{minPlateAppearances}:{}),...(minInningsPitched!==undefined?{minInningsPitched}:{}),title,description:`${scope} ${teamName?`Only statistics earned for ${teamName} in that period. Franchise relocations and former team names follow MLB team IDs.`:'All MLB teams.'}${minimum} ${direction==='asc'?'Lower':'Higher'} values rank first; equal values share a competition rank.`};
 }
