@@ -25,9 +25,17 @@ async function createUI(page:Page,category:any,capacity=2){
   await expect(page).toHaveURL(/\?game=/);await expect(page.getByText('Game lobby',{exact:true})).toBeVisible();
   return page.url();
 }
-async function joinUI(page:Page,url:string,name:string){
-  await page.goto(url);await page.getByLabel('Your name',{exact:true}).fill(name);await page.getByRole('button',{name:'Join game',exact:true}).click();
-  await expect(page.getByText('Waiting for the host to start.',{exact:true})).toBeVisible();
+async function submitJoinUI(page: Page, url: string, name: string) {
+  await page.goto(url);
+  await expect(page.getByText('Game lobby', { exact: true })).toBeVisible();
+  const lobby = page.getByRole('region', { name: 'Players', exact: true });
+  await lobby.getByLabel('Your name', { exact: true }).fill(name);
+  await lobby.getByRole('button', { name: 'Join game', exact: true }).click();
+}
+
+async function joinUI(page: Page, url: string, name: string) {
+  await submitJoinUI(page, url, name);
+  await expect(page.getByText('Waiting for the host to start.', { exact: true })).toBeVisible();
 }
 async function guessUI(page:Page,name:string){
   const input=page.getByRole('combobox');await expect(input).toBeEnabled();await input.fill(name);
@@ -47,6 +55,24 @@ test('home is usable on a phone and ready/random categories work',async({page})=
   await expect(page.locator('.selected-list strong')).not.toHaveText(before);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
   await page.screenshot({path:'test-results/home-mobile.png',fullPage:true});expect(errors).toEqual([]);
+});
+
+test('direct game invites render the room before hydration', async ({ page, request }) => {
+  const category = await fixture(request);
+  const created = await request.post('/api/games', {
+    data: { categoryId: category.id, name: 'Host', capacity: 2, scoringLimit: 10 },
+  });
+  expect(created.status()).toBe(201);
+  const { game } = await created.json();
+  const invite = `/?game=${game.id}`;
+
+  const response = await request.get(invite);
+  expect(response.status()).toBe(200);
+  const html = await response.text();
+  expect(html.includes('id="game-setup"'), 'Invite HTML includes the home setup form').toBe(false);
+  expect(html).toContain('Connecting to the room');
+
+  await joinUI(page, invite, 'Guest');
 });
 
 for(const capacity of [2,3,4])test(`${capacity} isolated browsers complete a shared game and retain seats after refresh`,async({browser,request})=>{
@@ -77,7 +103,7 @@ test('a lost join response can be recovered after a full page reload',async({bro
     const host=await hostContext.newPage(),guest=await guestContext.newPage();const url=await createUI(host,category);
     let committed=false;
     await guest.route('**/api/games/*/join',async route=>{const response=await route.fetch();expect(response.ok()).toBeTruthy();committed=true;await route.abort('failed');},{times:1});
-    await guest.goto(url);await guest.getByLabel('Your name',{exact:true}).fill('Reconnect');await guest.getByRole('button',{name:'Join game',exact:true}).click();
+    await submitJoinUI(guest, url, 'Reconnect');
     await expect.poll(()=>committed).toBe(true);await guest.reload();
     const recovery=guest.getByRole('button',{name:'Retry joining as Reconnect',exact:true});await expect(recovery).toBeVisible();await expect(recovery).toBeEnabled();await recovery.click();
     await expect(guest.getByText('Waiting for the host to start.',{exact:true})).toBeVisible();

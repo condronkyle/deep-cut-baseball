@@ -1,0 +1,13 @@
+{
+  "name": "deep-cut-baseball",
+  "account_id": "425bb6881fa1601a3292177ab6e093fe",
+  "compatibility_date": "2026-12-24",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "deep-cut-baseball",
+      "database_id": "105ca2c1-be03-454d-8545-1598c4b87373",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}
