@@ -29,9 +29,11 @@ export function HomeScreen({ initial, onCreated }: {
   const [cutoff, setCutoff] = useState(100);
   const [createdError, setCreatedError] = useState("");
   const [creating, setCreating] = useState(false);
+  const [ready, setReady] = useState(false);
   const creatingRef = useRef(false);
 
   useEffect(() => {
+    setReady(true);
     const controller = new AbortController();
     api<Catalog>("/api/catalog", { signal: controller.signal }).then((response) => {
       if (controller.signal.aborted) return;
@@ -100,7 +102,7 @@ export function HomeScreen({ initial, onCreated }: {
         <section aria-labelledby="category-title" className="category-section">
           <div className="section-heading">
             <h2 id="category-title">Pick a category</h2>
-            <button type="button" className="button secondary random-button" onClick={randomPick} disabled={!allLists.length}>
+            <button type="button" className="button secondary random-button" onClick={randomPick} disabled={!ready || !allLists.length}>
               <Shuffle size={17} /> Random pick
             </button>
           </div>
@@ -138,9 +140,9 @@ export function HomeScreen({ initial, onCreated }: {
           )}
           <form className="form-stack" onSubmit={createGame}>
             <label className="field-label">Your name
-              <input value={name} onChange={(event) => setName(event.target.value)} required maxLength={24} autoComplete="nickname" />
+              <input value={name} onChange={(event) => setName(event.target.value)} disabled={!ready} required maxLength={24} autoComplete="nickname" />
             </label>
-            <fieldset className="choice-field">
+            <fieldset className="choice-field" disabled={!ready}>
               <legend>Players</legend>
               <div className="seat-options">
                 {[2, 3, 4].map((seats) => (
@@ -152,19 +154,19 @@ export function HomeScreen({ initial, onCreated }: {
               </div>
             </fieldset>
             <label className="field-label">Scoring limit
-              <select value={scoringLimit ?? ""} disabled={!validCutoffs.length} onChange={(event) => setCutoff(Number(event.target.value))}>
+              <select value={scoringLimit ?? ""} disabled={!ready || !validCutoffs.length} onChange={(event) => setCutoff(Number(event.target.value))}>
                 {!validCutoffs.length && <option value="">Choose a category</option>}
                 {validCutoffs.map((limit) => <option key={limit} value={limit}>Top {limit} score</option>)}
               </select>
             </label>
             {createdError && <Notice>{createdError}</Notice>}
-            <button type="submit" className="button primary create-button" disabled={creating || !selected || !scoringLimit || !name.trim()}>
+            <button type="submit" className="button primary create-button" disabled={!ready || creating || !selected || !scoringLimit || !name.trim()}>
               {creating ? <Busy>Creating game…</Busy> : <>Create game <ArrowRight size={19} /></>}
             </button>
           </form>
           {selected && <SourceDetails key={selected.id} category={selected} />}
         </aside>
-        <ListBuilder examples={catalog?.examples ?? []} onBuilt={addList} />
+        <ListBuilder examples={catalog?.examples ?? []} onBuilt={addList} ready={ready} />
       </div>
     </main>
   );
@@ -190,7 +192,7 @@ function CategoryCard({ category, active, onSelect }: {
   );
 }
 
-function ListBuilder({ examples, onBuilt }: { examples: string[]; onBuilt: (category: CategoryMeta) => void }) {
+function ListBuilder({ examples, onBuilt, ready }: { examples: string[]; onBuilt: (category: CategoryMeta) => void; ready: boolean }) {
   const [prompt, setPrompt] = useState("");
   const [title, setTitle] = useState("");
   const [csv, setCsv] = useState("");
@@ -248,12 +250,12 @@ function ListBuilder({ examples, onBuilt }: { examples: string[]; onBuilt: (cate
       </div>
       <form className="form-stack" onSubmit={(event) => { event.preventDefault(); if (prompt.trim()) void listRequest("generate"); }}>
         <label className="field-label">Category request
-          <textarea ref={promptInput} value={prompt} onChange={(event) => setPrompt(event.target.value)} maxLength={600} required rows={2} placeholder="Most home runs since 2000" />
+          <textarea ref={promptInput} value={prompt} onChange={(event) => setPrompt(event.target.value)} disabled={!ready} maxLength={600} required rows={2} placeholder="Most home runs since 2000" />
         </label>
         {generationError && <Notice>{generationError}</Notice>}
         {built === "generate" && <Notice tone="info">Category ready. <a href="#game-setup">Go to setup</a></Notice>}
         <div className="builder-action">
-          <button type="submit" className="button secondary" disabled={Boolean(active) || !prompt.trim()}>
+          <button type="submit" className="button secondary" disabled={!ready || Boolean(active) || !prompt.trim()}>
             {active === "generate" ? <Busy>Building category…</Busy> : <><Search size={17} /> Build category</>}
           </button>
           {examples.length > 0 && <details className="builder-help">
@@ -273,17 +275,17 @@ function ListBuilder({ examples, onBuilt }: { examples: string[]; onBuilt: (cate
             <p className="field-hint">List 10–500 players in rank order. Include <code>name</code> and either <code>value</code> or <code>rank</code>. Use <code>mlb_player_id</code> if two players have the same name.</p>
           </details>
           <label className="field-label">List title
-            <input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={120} placeholder="My baseball leaderboard" required />
+            <input value={title} onChange={(event) => setTitle(event.target.value)} disabled={!ready} maxLength={120} placeholder="My baseball leaderboard" required />
           </label>
           <label className="field-label">Upload a CSV file
-            <input type="file" accept=".csv,text/csv" onChange={(event) => void loadFile(event.currentTarget.files?.[0])} />
+            <input type="file" accept=".csv,text/csv" disabled={!ready} onChange={(event) => void loadFile(event.currentTarget.files?.[0])} />
           </label>
           <label className="field-label">CSV text
-            <textarea value={csv} onChange={(event) => setCsv(event.target.value)} rows={4} placeholder={"name,value\nHank Aaron,755\nBabe Ruth,714"} required spellCheck={false} />
+            <textarea value={csv} onChange={(event) => setCsv(event.target.value)} disabled={!ready} rows={4} placeholder={"name,value\nHank Aaron,755\nBabe Ruth,714"} required spellCheck={false} />
           </label>
           {importError && <Notice>{importError}</Notice>}
           {built === "import" && <Notice tone="info">Category ready. <a href="#game-setup">Go to setup</a></Notice>}
-          <div><button type="submit" className="button secondary" disabled={Boolean(active) || loadingFile || !title.trim() || !csv.trim()}>
+          <div><button type="submit" className="button secondary" disabled={!ready || Boolean(active) || loadingFile || !title.trim() || !csv.trim()}>
             {active === "import" ? <Busy>Checking CSV…</Busy> : <><FileUp size={17} /> Import list</>}
           </button></div>
         </form>

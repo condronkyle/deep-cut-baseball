@@ -62,6 +62,16 @@ test('home is usable on a phone and ready/random categories work',async({page})=
   await page.screenshot({path:'test-results/home-mobile.png',fullPage:true});expect(errors).toEqual([]);
 });
 
+test('forms wait for hydration before accepting input',async({browser})=>{
+  const context=await browser.newContext({javaScriptEnabled:false});
+  try{
+    const page=await context.newPage();
+    await page.goto(process.env.BASE_URL??'http://127.0.0.1:4173');
+    await expect(page.getByRole('textbox',{name:'Category request',exact:true})).toBeDisabled();
+    await expect(page.getByLabel('Your name',{exact:true})).toBeDisabled();
+  }finally{await context.close();}
+});
+
 test('direct game invites render the room before hydration', async ({ page, request }) => {
   const category = await fixture(request);
   const created = await request.post('/api/games', {
