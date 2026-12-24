@@ -1,0 +1,389 @@
+{
+  "asOf": "2026-12-24T09:44:55.163889+00:00",
+  "categories": [
+    {
+      "category": "mlb-hitting-homeRuns-2000-2026-v1",
+      "metric": "homeRuns",
+      "group": "hitting",
+      "pool": 6470,
+      "checks": [
+        {
+          "playerId": "405395",
+          "name": "Albert Pujols",
+          "expected": 703,
+          "actual": 703,
+          "url": "https://statsapi.mlb.com/api/v1/people/405395/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "571976",
+          "name": "Wil Myers",
+          "expected": 156,
+          "actual": 156,
+          "url": "https://statsapi.mlb.com/api/v1/people/571976/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "430946",
+          "name": "Jose Lopez",
+          "expected": 92,
+          "actual": 92,
+          "url": "https://statsapi.mlb.com/api/v1/people/430946/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        }
+      ]
+    },
+    {
+      "category": "mlb-hitting-hits-2000-2026-v1",
+      "metric": "hits",
+      "group": "hitting",
+      "pool": 6470,
+      "checks": [
+        {
+          "playerId": "405395",
+          "name": "Albert Pujols",
+          "expected": 3384,
+          "actual": 3384,
+          "url": "https://statsapi.mlb.com/api/v1/people/405395/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "276346",
+          "name": "Brandon Inge",
+          "expected": 1166,
+          "actual": 1166,
+          "url": "https://statsapi.mlb.com/api/v1/people/276346/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "119482",
+          "name": "Bill Mueller",
+          "expected": 772,
+          "actual": 772,
+          "url": "https://statsapi.mlb.com/api/v1/people/119482/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        }
+      ]
+    },
+    {
+      "category": "mlb-hitting-rbi-2000-2026-v1",
+      "metric": "rbi",
+      "group": "hitting",
+      "pool": 6470,
+      "checks": [
+        {
+          "playerId": "405395",
+          "name": "Albert Pujols",
+          "expected": 2218,
+          "actual": 2218,
+          "url": "https://statsapi.mlb.com/api/v1/people/405395/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "594777",
+          "name": "Kole Calhoun",
+          "expected": 582,
+          "actual": 582,
+          "url": "https://statsapi.mlb.com/api/v1/people/594777/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "642133",
+          "name": "Rowdy Tellez",
+          "expected": 372,
+          "actual": 372,
+          "url": "https://statsapi.mlb.com/api/v1/people/642133/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        }
+      ]
+    },
+    {
+      "category": "mlb-hitting-baseOnBalls-2000-2026-v1",
+      "metric": "baseOnBalls",
+      "group": "hitting",
+      "pool": 6470,
+      "checks": [
+        {
+          "playerId": "405395",
+          "name": "Albert Pujols",
+          "expected": 1373,
+          "actual": 1373,
+          "url": "https://statsapi.mlb.com/api/v1/people/405395/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "114260",
+          "name": "Cliff Floyd",
+          "expected": 439,
+          "actual": 439,
+          "url": "https://statsapi.mlb.com/api/v1/people/114260/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "113845",
+          "name": "Juan Encarnacion",
+          "expected": 264,
+          "actual": 264,
+          "url": "https://statsapi.mlb.com/api/v1/people/113845/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        }
+      ]
+    },
+    {
+      "category": "mlb-hitting-stolenBases-2000-2026-v1",
+      "metric": "stolenBases",
+      "group": "hitting",
+      "pool": 6470,
+      "checks": [
+        {
+          "playerId": "334393",
+          "name": "Juan Pierre",
+          "expected": 614,
+          "actual": 614,
+          "url": "https://statsapi.mlb.com/api/v1/people/334393/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "683011",
+          "name": "Anthony Volpe",
+          "expected": 82,
+          "actual": 82,
+          "url": "https://statsapi.mlb.com/api/v1/people/683011/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "434659",
+          "name": "Chris Duffy",
+          "expected": 41,
+          "actual": 41,
+          "url": "https://statsapi.mlb.com/api/v1/people/434659/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        }
+      ]
+    },
+    {
+      "category": "mlb-hitting-doubles-2000-2026-v1",
+      "metric": "doubles",
+      "group": "hitting",
+      "pool": 6470,
+      "checks": [
+        {
+          "playerId": "405395",
+          "name": "Albert Pujols",
+          "expected": 686,
+          "actual": 686,
+          "url": "https://statsapi.mlb.com/api/v1/people/405395/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "114260",
+          "name": "Cliff Floyd",
+          "expected": 232,
+          "actual": 232,
+          "url": "https://statsapi.mlb.com/api/v1/people/114260/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "572191",
+          "name": "Michael A. Taylor",
+          "expected": 156,
+          "actual": 156,
+          "url": "https://statsapi.mlb.com/api/v1/people/572191/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        }
+      ]
+    },
+    {
+      "category": "mlb-hitting-triples-2000-2026-v1",
+      "metric": "triples",
+      "group": "hitting",
+      "pool": 6470,
+      "checks": [
+        {
+          "playerId": "408314",
+          "name": "José Reyes",
+          "expected": 131,
+          "actual": 131,
+          "url": "https://statsapi.mlb.com/api/v1/people/408314/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "672695",
+          "name": "Geraldo Perdomo",
+          "expected": 23,
+          "actual": 23,
+          "url": "https://statsapi.mlb.com/api/v1/people/672695/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "114924",
+          "name": "Alex Gonzalez",
+          "expected": 14,
+          "actual": 14,
+          "url": "https://statsapi.mlb.com/api/v1/people/114924/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        }
+      ]
+    },
+    {
+      "category": "mlb-hitting-totalBases-2000-2026-v1",
+      "metric": "totalBases",
+      "group": "hitting",
+      "pool": 6470,
+      "checks": [
+        {
+          "playerId": "405395",
+          "name": "Albert Pujols",
+          "expected": 6211,
+          "actual": 6211,
+          "url": "https://statsapi.mlb.com/api/v1/people/405395/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "123744",
+          "name": "Omar Vizquel",
+          "expected": 1907,
+          "actual": 1907,
+          "url": "https://statsapi.mlb.com/api/v1/people/123744/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "446359",
+          "name": "Zack Cozart",
+          "expected": 1231,
+          "actual": 1231,
+          "url": "https://statsapi.mlb.com/api/v1/people/446359/stats?stats=yearByYear&group=hitting&sportIds=1&gameType=R",
+          "pass_check": true
+        }
+      ]
+    },
+    {
+      "category": "mlb-pitching-strikeOuts-2000-2026-v1",
+      "metric": "strikeOuts",
+      "group": "pitching",
+      "pool": 4554,
+      "checks": [
+        {
+          "playerId": "434378",
+          "name": "Justin Verlander",
+          "expected": 3560,
+          "actual": 3560,
+          "url": "https://statsapi.mlb.com/api/v1/people/434378/stats?stats=yearByYear&group=pitching&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "641816",
+          "name": "Tyler Mahle",
+          "expected": 890,
+          "actual": 890,
+          "url": "https://statsapi.mlb.com/api/v1/people/641816/stats?stats=yearByYear&group=pitching&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "406773",
+          "name": "Joe Kennedy",
+          "expected": 558,
+          "actual": 558,
+          "url": "https://statsapi.mlb.com/api/v1/people/406773/stats?stats=yearByYear&group=pitching&sportIds=1&gameType=R",
+          "pass_check": true
+        }
+      ]
+    },
+    {
+      "category": "mlb-pitching-wins-2000-2026-v1",
+      "metric": "wins",
+      "group": "pitching",
+      "pool": 4554,
+      "checks": [
+        {
+          "playerId": "434378",
+          "name": "Justin Verlander",
+          "expected": 266,
+          "actual": 266,
+          "url": "https://statsapi.mlb.com/api/v1/people/434378/stats?stats=yearByYear&group=pitching&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "501381",
+          "name": "Michael Pineda",
+          "expected": 64,
+          "actual": 64,
+          "url": "https://statsapi.mlb.com/api/v1/people/501381/stats?stats=yearByYear&group=pitching&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "519151",
+          "name": "Ryan Pressly",
+          "expected": 37,
+          "actual": 37,
+          "url": "https://statsapi.mlb.com/api/v1/people/519151/stats?stats=yearByYear&group=pitching&sportIds=1&gameType=R",
+          "pass_check": true
+        }
+      ]
+    },
+    {
+      "category": "mlb-pitching-saves-2000-2026-v1",
+      "metric": "saves",
+      "group": "pitching",
+      "pool": 4554,
+      "checks": [
+        {
+          "playerId": "121250",
+          "name": "Mariano Rivera",
+          "expected": 523,
+          "actual": 523,
+          "url": "https://statsapi.mlb.com/api/v1/people/121250/stats?stats=yearByYear&group=pitching&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "668674",
+          "name": "Lucas Erceg",
+          "expected": 29,
+          "actual": 29,
+          "url": "https://statsapi.mlb.com/api/v1/people/668674/stats?stats=yearByYear&group=pitching&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "622251",
+          "name": "Josh Staumont",
+          "expected": 8,
+          "actual": 8,
+          "url": "https://statsapi.mlb.com/api/v1/people/622251/stats?stats=yearByYear&group=pitching&sportIds=1&gameType=R",
+          "pass_check": true
+        }
+      ]
+    },
+    {
+      "category": "mlb-pitching-inningsPitched-2000-2026-v1",
+      "metric": "inningsPitched",
+      "group": "pitching",
+      "pool": 4554,
+      "checks": [
+        {
+          "playerId": "282332",
+          "name": "CC Sabathia",
+          "expected": 3577.3333333333335,
+          "actual": 3577.3333333333335,
+          "url": "https://statsapi.mlb.com/api/v1/people/282332/stats?stats=yearByYear&group=pitching&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "119984",
+          "name": "Darren Oliver",
+          "expected": 1081.6666666666667,
+          "actual": 1081.6666666666667,
+          "url": "https://statsapi.mlb.com/api/v1/people/119984/stats?stats=yearByYear&group=pitching&sportIds=1&gameType=R",
+          "pass_check": true
+        },
+        {
+          "playerId": "672282",
+          "name": "Reid Detmers",
+          "expected": 634.3333333333334,
+          "actual": 634.3333333333333,
+          "url": "https://statsapi.mlb.com/api/v1/people/672282/stats?stats=yearByYear&group=pitching&sportIds=1&gameType=R",
+          "pass_check": true
+        }
+      ]
+    }
+  ]
+}
