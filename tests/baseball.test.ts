@@ -118,23 +118,24 @@ test('the ready fWAR leaderboard verifies 500 distinct player-seasons and the pu
   assert(directory.get('122566')?.aliases?.includes('Tris Speaker'));
 });
 
-test('the career WAR minus career HR category contains 50 ranked MLB players', () => {
-  const list = getBuiltinCategories().find(category => category.id === 'career-war-minus-career-hr-2026');
+test('the career WAR minus career HR category contains 500 unique players through 2022', () => {
+  const list = getBuiltinCategories().find(category => category.id === 'career-war-minus-career-hr-1871-2022');
   assert(list);
   assert.equal(list.guessFormat, undefined);
   const { entries } = list;
   const directory = new Map(getDirectory().map(player => [player.id, player.name]));
-  assert.equal(entries.length, 50);
-  assert.equal(new Set(entries.map(entry => entry.playerId)).size, 50);
+  assert.equal(entries.length, 500);
+  assert.equal(new Set(entries.map(entry => entry.playerId)).size, 500);
   assert.deepEqual(entries.slice(0, 3).map(({ name, value }) => [name, value]), [
-    ['Cy Young', 145.6], ['Walter Johnson', 144.4], ['Roger Clemens', 139.2],
+    ['Cy Young', 145.7], ['Walter Johnson', 141.1], ['Roger Clemens', 139.2],
   ]);
-  assert.deepEqual(entries.slice(-2).map(({ name, rank, value }) => [name, rank, value]), [
-    ['Red Faber', 49, 60.8], ['Hal Newhouser', 49, 60.8],
+  assert.deepEqual(entries.slice(-3).map(({ name, rank, value }) => [name, rank, value]), [
+    ['Danny Duffy', 498, 20.5], ['Geoff Zahn', 498, 20.5], ['Jeff Montgomery', 498, 20.5],
   ]);
-  assert.equal(list.validation.checkedPlayers, 203);
-  assert(list.source.urls.some(url => new URL(url).hostname === 'www.baseball-reference.com'));
-  assert(list.source.urls.some(url => new URL(url).hostname === 'www.mlb.com'));
+  assert.equal(entries.some(entry => entry.name === 'Johnny Bassler'), false);
+  assert.equal(list.validation.checkedPlayers, 2240);
+  assert.equal(list.source.asOf, '2022-12-31');
+  assert(list.source.urls.includes('https://sabr.org/lahman-database'));
   for (const [i, entry] of entries.entries()) {
     assert.equal(entry.name, directory.get(entry.playerId));
     assert.equal(entry.season, undefined);

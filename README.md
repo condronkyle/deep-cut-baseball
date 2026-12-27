@@ -14,6 +14,8 @@ The host can skip a stalled turn with a visible strike, or end a game early. Fin
 
 ## Categories and evidence
 
+Two additional ready lists contain 500 entries each. Top 500 total fWAR seasons uses FanGraphs combined WAR for 1871–2026 and accepts a player and year. Career WAR minus Career HR uses Baseball-Reference career WAR from the Hall of Stats archive and SABR Lahman home runs through 2022.
+
 Twelve ready 500-player lists cover regular-season MLB totals from 2000 through 2026. Each list has three recorded player-total checks through a separate MLB annual-statistics path. See `data/validation-evidence.json`. This checks two paths in MLB's data; it is not an external-publisher audit.
 
 The natural-language query compiler supports counting batting and pitching stats, explicit year ranges, stats earned for a team, and rate stats with an explicit playing-time minimum. It also supports all-time batting counting records and official career OPS, including `Highest OPS, minimum 1000 PAs, of all time`. All-time OPS includes MLB-recognized historical leagues and uses MLB’s published career precision. Players with no recorded OPS are excluded with a count in List details; missing historical HBP or sacrifice-fly values are never invented as zero.
