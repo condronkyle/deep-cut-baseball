@@ -146,3 +146,22 @@ test('the career position-player WAR minus one-tenth of HR category contains 500
     assert.equal(entry.rank, previous?.value === entry.value ? previous.rank : i + 1);
   }
 });
+
+test('The Free 90 Club contains 500 ranked players from the ten completed seasons', () => {
+  const category = getBuiltinCategories().find(list => list.id === 'free-90-club-2017-2026');
+  assert(category);
+  const {entries} = category;
+  assert.equal(category.guessFormat, undefined);
+  assert.equal(entries.length, 500);
+  assert.equal(new Set(entries.map(entry => entry.playerId)).size, 500);
+  assert.equal(entries.at(-1)?.value, 127);
+  assert.equal(entries.at(-1)?.rank, 500);
+  const directory = new Map(getDirectory().map(player => [player.id, player.name]));
+  for (const [i, entry] of entries.entries()) {
+    assert.equal(entry.name, directory.get(entry.playerId));
+    assert(Number.isSafeInteger(entry.value));
+    const previous = entries[i - 1];
+    assert(!previous || previous.value >= entry.value);
+    assert.equal(entry.rank, previous?.value === entry.value ? previous.rank : i + 1);
+  }
+});

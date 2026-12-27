@@ -14,7 +14,7 @@ The host can skip a stalled turn with a visible strike, or end a game early. Fin
 
 ## Categories and evidence
 
-Two additional ready lists contain 500 entries each. Top 500 total fWAR seasons uses FanGraphs combined WAR for 1871–2026 and accepts a player and year. The career category subtracts 0.1 point per home run from position-player WAR. It uses Baseball-Reference WAR from the Hall of Stats archive and SABR Lahman home runs through 2022. Position-player WAR includes batting, baserunning, and fielding. Pitching WAR is excluded.
+Three additional ready lists contain 500 entries each. The Free 90 Club adds walks, hit-by-pitches, and stolen bases in the 2017–2026 regular seasons. Top 500 total fWAR seasons uses FanGraphs combined WAR for 1871–2026 and accepts a player and year. The career category subtracts 0.1 point per home run from position-player WAR. It uses Baseball-Reference WAR from the Hall of Stats archive and SABR Lahman home runs through 2022. Position-player WAR includes batting, baserunning, and fielding. Pitching WAR is excluded.
 
 Twelve ready 500-player lists cover regular-season MLB totals from 2000 through 2026. Each list has three recorded player-total checks through a separate MLB annual-statistics path. See `data/validation-evidence.json`. This checks two paths in MLB's data; it is not an external-publisher audit.
 

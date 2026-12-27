@@ -4,6 +4,7 @@ import type {QueryPlan} from './query.ts';
 import builtinData from '../data/builtins.json' with {type:'json'};
 import fwarData from '../data/fwar-seasons.json' with {type:'json'};
 import careerWarMinusHrData from '../data/career-war-minus-hr.json' with {type:'json'};
+import free90ClubData from '../data/free-90-club.json' with {type:'json'};
 import directoryData from '../data/directory.json' with {type:'json'};
 
 type Stat=Record<string,unknown>;
@@ -90,7 +91,7 @@ function annualTotal(rows:SourceRow[],plan:QueryPlan):Stat {
 
 export function getBuiltinCategories():Category[]{
   const [defaultCategory,...otherCategories]=builtinData as Category[];
-  return structuredClone([defaultCategory, fwarData as Category, careerWarMinusHrData, ...otherCategories]);
+  return structuredClone([defaultCategory, free90ClubData, fwarData as Category, careerWarMinusHrData, ...otherCategories]);
 }
 export function getDirectory():DirectoryPlayer[]{return structuredClone(directoryData) as DirectoryPlayer[];}
 
