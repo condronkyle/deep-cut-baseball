@@ -248,6 +248,7 @@ export function RoomScreen({ roomId, initial, onHome }: {
                 hasSeat={Boolean(you)}
                 disabled={disabled}
                 pending={pending === "guess"}
+                playerSeason={game.category.guessFormat === "player-season"}
                 onGuess={(guess) => act({ type: "guess", guess, playerId: currentPlayer?.id })}
               />
             ) : (
@@ -418,29 +419,65 @@ function Scoreboard({ game, you }: { game: PublicGame; you: You }) {
   );
 }
 
-function GuessBox({ playerName, controlsTurn, hasSeat, disabled, pending, onGuess }: {
+function guessParts(query: string, playerSeason: boolean) {
+  const trimmed = query.trim();
+  const match = playerSeason ? /^(.*\S)\s+(\d{1,4})$/u.exec(trimmed) : null;
+  return { name: match?.[1] ?? trimmed, season: match?.[2] ?? "" };
+}
+
+function optionDetail(player: DirectoryPlayer, options: DirectoryPlayer[]) {
+  const nameKey = (name: string) => name.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const key = nameKey(player.name);
+  if (!player.birthYear && !options.some((other) => other.id !== player.id && nameKey(other.name) === key)) return "";
+  return [player.birthYear ? "Born " + player.birthYear : "", "MLB ID " + player.id].filter(Boolean).join(" · ");
+}
+
+function GuessBox({ playerName, controlsTurn, hasSeat, disabled, pending, playerSeason, onGuess }: {
   playerName: string;
   controlsTurn: boolean;
   hasSeat: boolean;
   disabled: boolean;
   pending: boolean;
+  playerSeason: boolean;
   onGuess: (guess: string) => Promise<boolean>;
 }) {
   const [query, setQuery] = useState("");
-  const [pick, setPick] = useState<DirectoryPlayer | null>(null);
+  const [pick, setPick] = useState<{ player: DirectoryPlayer; detail: string } | null>(null);
   const [matches, setMatches] = useState<DirectoryPlayer[]>([]);
   const [open, setOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const [searchError, setSearchError] = useState(false);
+  const suggestionWrap = useRef<HTMLDivElement>(null);
+  const { name, season } = guessParts(query, playerSeason);
+  const inputLabel = playerSeason ? "MLB player and season" : "MLB player name";
   const panelError = open && searchError && !pick;
   const optionsVisible = controlsTurn && open && matches.length > 0 && !pick;
+  const canSubmit = controlsTurn && !disabled && Boolean(name) && (!playerSeason || season.length === 4);
 
   useEffect(() => {
-    if (!controlsTurn || !open || query.trim().length < 2 || pick) return;
+    if (!controlsTurn || !open) return;
+
+    // A touch can blur the input before the option receives its click.
+    function dismissFromOutside(event: Event) {
+      if (event.target instanceof Node && suggestionWrap.current?.contains(event.target)) return;
+      setOpen(false);
+      setSelectedIndex(-1);
+    }
+
+    document.addEventListener("pointerdown", dismissFromOutside, true);
+    document.addEventListener("focusin", dismissFromOutside, true);
+    return () => {
+      document.removeEventListener("pointerdown", dismissFromOutside, true);
+      document.removeEventListener("focusin", dismissFromOutside, true);
+    };
+  }, [controlsTurn, open]);
+
+  useEffect(() => {
+    if (!controlsTurn || !open || name.length < 2 || pick) return;
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
       try {
-        const response = await api<{ players: DirectoryPlayer[] }>(`/api/players?q=${encodeURIComponent(query.trim())}`, { signal: controller.signal });
+        const response = await api<{ players: DirectoryPlayer[] }>(`/api/players?q=${encodeURIComponent(name)}`, { signal: controller.signal });
         if (!controller.signal.aborted) setMatches(response.players);
       } catch {
         if (!controller.signal.aborted) setSearchError(true);
@@ -450,11 +487,11 @@ function GuessBox({ playerName, controlsTurn, hasSeat, disabled, pending, onGues
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [controlsTurn, open, pick, query]);
+  }, [controlsTurn, name, open, pick]);
 
   function select(player: DirectoryPlayer) {
-    setQuery(player.name);
-    setPick(player);
+    setQuery(season ? player.name + " " + season : player.name);
+    setPick({ player, detail: optionDetail(player, matches) });
     setOpen(false);
     setSelectedIndex(-1);
   }
@@ -480,8 +517,9 @@ function GuessBox({ playerName, controlsTurn, hasSeat, disabled, pending, onGues
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const guess = pick?.id ?? query.trim();
-    if (!controlsTurn || disabled || !guess) return;
+    if (!canSubmit) return;
+    const player = pick?.player.id ?? name;
+    const guess = playerSeason ? player + " " + season : player;
     setOpen(false);
     if (await onGuess(guess)) {
       setQuery("");
@@ -498,8 +536,8 @@ function GuessBox({ playerName, controlsTurn, hasSeat, disabled, pending, onGues
       {!controlsTurn && !hasSeat && <p className="muted" role="status">Spectating</p>}
       {controlsTurn && (
         <form className="guess-form" onSubmit={submit}>
-          <div className="guess-input-wrap">
-            <label className="sr-only" htmlFor="guess-entry">MLB player name</label>
+          <div className="guess-input-wrap" ref={suggestionWrap}>
+            <label className="sr-only" htmlFor="guess-entry">{inputLabel}</label>
             <Search size={20} className="search-icon" aria-hidden="true" />
             <input
               id="guess-entry"
@@ -509,12 +547,15 @@ function GuessBox({ playerName, controlsTurn, hasSeat, disabled, pending, onGues
               aria-controls={optionsVisible ? "player-suggestions" : undefined}
               aria-activedescendant={optionsVisible && selectedIndex > -1 ? `player-suggestion-${selectedIndex}` : undefined}
               autoComplete="off"
-              placeholder="MLB player name"
+              placeholder={playerSeason ? "Player name and year" : inputLabel}
+              aria-describedby={pick?.detail ? "guess-selection" : undefined}
               value={query}
               onFocus={() => setOpen(true)}
-              onBlur={() => { setOpen(false); setSelectedIndex(-1); }}
+              onClick={() => setOpen(true)}
               onChange={(event) => {
-                setQuery(event.target.value);
+                const value = event.target.value;
+                setQuery(value);
+                if (guessParts(value, playerSeason).name === name) return;
                 setPick(null);
                 setMatches([]);
                 setSelectedIndex(-1);
@@ -526,22 +567,27 @@ function GuessBox({ playerName, controlsTurn, hasSeat, disabled, pending, onGues
               maxLength={160}
             />
             {optionsVisible && <ul id="player-suggestions" role="listbox" className="suggestions" aria-label="MLB player suggestions">
-              {matches.map((match, index) => <li
-                key={match.id}
-                id={`player-suggestion-${index}`}
-                role="option"
-                aria-selected={selectedIndex === index}
-                onPointerDown={(event) => event.preventDefault()}
-                onClick={() => select(match)}
-              >
-                {match.name}
-                {matches.some((other) => other.id !== match.id && other.name === match.name)
-                  ? <span className="field-hint">{match.birthYear ? `Born ${match.birthYear} · ` : ""}MLB ID {match.id}</span>
-                  : <ArrowRight size={15} aria-hidden="true" />}
-              </li>)}
+              {matches.map((match, index) => {
+                const detail = optionDetail(match, matches);
+                return <li key={match.id} role="presentation">
+                  <button
+                    type="button"
+                    id={"player-suggestion-" + index}
+                    role="option"
+                    aria-selected={selectedIndex === index}
+                    tabIndex={-1}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => select(match)}
+                  >
+                    <span>{match.name}</span>
+                    {detail ? <span className="field-hint">{detail}</span> : <ArrowRight size={15} aria-hidden="true" />}
+                  </button>
+                </li>;
+              })}
             </ul>}
           </div>
-          <button type="submit" className="button primary" disabled={disabled || !query.trim()}>{pending ? <Busy>Submitting…</Busy> : <>Submit guess <ArrowRight size={17} /></>}</button>
+          <button type="submit" className="button primary" disabled={!canSubmit}>{pending ? <Busy>Submitting…</Busy> : <>Submit guess <ArrowRight size={17} /></>}</button>
+          {pick?.detail && <p id="guess-selection" className="field-hint" role="status">Selected: {pick.detail}</p>}
           {panelError && <p className="field-hint" role="status">Enter a full name.</p>}
         </form>
       )}
@@ -558,9 +604,9 @@ function GameLog({ guesses }: { guesses: Guess[] }) {
           {[...guesses].reverse().map((guess) => (
             <li key={guess.id}>
               <div className="log-player"><span>{guess.playerName}</span><strong>{guess.kind === "forfeit" ? "Host skipped turn" : guess.name}</strong>
-                {guess.kind === "guess" && <span>{guess.rank === null ? "Outside the list" : `Rank ${number(guess.rank)} · Stat ${guess.value === null ? "—" : number(guess.value)}`}</span>}
+                {guess.kind !== "forfeit" && <span>{guess.rank === null ? "Outside the list" : `Rank ${number(guess.rank)} · Stat ${guess.value === null ? "—" : number(guess.value)}`}</span>}
               </div>
-              <span className={`log-result ${guess.strike ? "strike" : ""}`}>{guess.strike ? <><X size={15} /> Strike</> : `+${number(guess.points)} pts`}</span>
+              <span className={`log-result ${guess.strike ? "strike" : ""}`}>{guess.kind === "foul-tip" ? "Foul tip" : guess.strike ? <><X size={15} /> Strike</> : `+${number(guess.points)} pts`}</span>
             </li>
           ))}
         </ol>
@@ -575,7 +621,10 @@ function Results({ game, onRematch }: { game: PublicGame; onRematch: () => void 
   const query = normalized(search);
   const winners = game.players.filter((player) => game.winnerIds.includes(player.id));
   const answers = game.answers ?? [];
-  const visible = answers.filter((entry) => normalized(entry.name).includes(query) || (entry.aliases ?? []).some((alias) => normalized(alias).includes(query)) || String(entry.rank) === query.replace(/^#/, ""));
+  const playerSeason = game.category.guessFormat === "player-season";
+  const label = (name: string, season?: number) => season === undefined ? name : name + " " + season;
+  const visible = answers.filter((entry) => [entry.name, ...(entry.aliases ?? [])]
+    .some((name) => normalized(label(name, entry.season)).includes(query)) || String(entry.rank) === query.replace(/^#/, ""));
   return (
     <>
       <section className="panel results-panel" aria-labelledby="result-title">
@@ -589,13 +638,13 @@ function Results({ game, onRematch }: { game: PublicGame; onRematch: () => void 
       </section>
       <section className="panel answers-panel" aria-labelledby="answers-title">
         <div className="section-heading">
-          <div><h2 id="answers-title">Full leaderboard</h2><p>{number(answers.length)} players</p></div>
-          <label className="answer-search"><span className="sr-only">Search answers</span><Search size={18} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by name or rank" /></label>
+          <div><h2 id="answers-title">Full leaderboard</h2><p>{number(answers.length)} {playerSeason ? "seasons" : "players"}</p></div>
+          <label className="answer-search"><span className="sr-only">Search answers</span><Search size={18} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={playerSeason ? "Search name, year, or rank" : "Search by name or rank"} /></label>
         </div>
         <div className="table-wrap">
           <table>
             <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Stat</th><th scope="col">Points</th></tr></thead>
-            <tbody>{visible.map((entry) => <tr key={entry.playerId}><td>{number(entry.rank)}</td><td>{entry.name}</td><td>{number(entry.value)}</td><td className={entry.rank <= game.scoringLimit ? "positive" : "muted"}>{entry.rank <= game.scoringLimit ? number(entry.rank) : "—"}</td></tr>)}</tbody>
+            <tbody>{visible.map((entry) => <tr key={label(entry.playerId, entry.season)}><td>{number(entry.rank)}</td><td>{label(entry.name, entry.season)}</td><td>{number(entry.value)}</td><td className={entry.rank <= game.scoringLimit ? "positive" : "muted"}>{entry.rank <= game.scoringLimit ? number(entry.rank) : "—"}</td></tr>)}</tbody>
           </table>
           {!visible.length && <p className="muted table-empty">No matching answers.</p>}
         </div>

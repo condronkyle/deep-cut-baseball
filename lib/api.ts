@@ -26,8 +26,7 @@ async function readJson(request:Request,max=8192):Promise<Record<string,unknown>
   let data;try{data=JSON.parse(new TextDecoder().decode(bytes));}catch{throw new ApiError(400,'invalid_json','The request body is not valid JSON.');}
   if(!data||typeof data!=='object'||Array.isArray(data))throw new ApiError(400,'invalid_json','Send a JSON object.');return data;
 }
-function resolveGuess(value:string,directory:DirectoryPlayer[],category:Category){
-  const combined=[...directory,...category.entries.map(e=>({id:e.playerId,name:e.name,aliases:e.aliases}))];
+function resolvePlayer(value:string,combined:DirectoryPlayer[]){
   const byId=combined.find(p=>p.id===value);if(byId)return {id:byId.id,name:byId.name};
   const key=normalize(value);if(key.length<2)throw new ApiError(400,'invalid_guess','Enter a player name or select a player.');
   const matches=new Map(combined.filter(p=>normalize(p.name)===key||p.aliases?.some(a=>normalize(a)===key)).map(p=>[p.id,p]));
@@ -35,6 +34,19 @@ function resolveGuess(value:string,directory:DirectoryPlayer[],category:Category
   if(matches.size===1){const p=[...matches.values()][0];return {id:p.id,name:p.name};}
   if(/^\d+$/.test(value))throw new ApiError(400,'invalid_guess','That player ID is not in the player directory.');
   return {id:`unlisted:${key}`,name:value};
+}
+
+function resolveGuess(value:string,directory:DirectoryPlayer[],category:Category){
+  if(category.guessFormat==='player-season'){
+    const parts=value.match(/^(.+?)\s+(\d{4})$/u);
+    const season=Number(parts?.[2]);
+    if(!parts||season<1871||season>new Date().getUTCFullYear()) {
+      throw new ApiError(422,'season_required','Enter the player name and a four-digit MLB season, for example Barry Bonds 2004.');
+    }
+    return {...resolvePlayer(parts[1],directory),season};
+  }
+  const combined=[...directory,...category.entries.map(e=>({id:e.playerId,name:e.name,aliases:e.aliases}))];
+  return resolvePlayer(value,combined);
 }
 
 export async function handleApi(request:Request,db:D1Database,deps:Dependencies={}):Promise<Response>{

@@ -78,9 +78,42 @@ test('fetches the complete player pool and ignores auxiliary tie rows',async()=>
   assert.equal(c.entries.length,12);assert.equal(new Set(c.entries.map(x=>x.playerId)).size,12);
 });
 test('built-in lists contain real unique players and truthful evidence',()=>{
-  const lists=getBuiltinCategories();assert(lists.length>=8);assert(getDirectory().length>6000);
+  const lists=getBuiltinCategories().filter(category=>category.guessFormat!=='player-season');assert(lists.length>=8);assert(getDirectory().length>6000);
   for(const c of lists){assert(c.entries.length>100&&c.entries.length<=500);assert.equal(new Set(c.entries.map(x=>x.playerId)).size,c.entries.length);assert(c.validation.checkedPlayers>=3);assert(c.source.urls.every(x=>x.startsWith('https://statsapi.mlb.com/')));}
   const hr=lists.find(x=>x.query?.metric==='homeRuns'&&x.query?.group==='hitting')!;
   assert.equal(hr.entries.find(x=>x.name==='Albert Pujols')?.value,703);
   assert.equal(hr.entries.find(x=>x.name==='David Ortiz')?.value,531);
+});
+
+test('the ready fWAR leaderboard verifies 100 distinct player-seasons and the published cutoff', () => {
+  const category = getBuiltinCategories().find(list => list.guessFormat === 'player-season');
+  assert(category);
+  const {entries} = category;
+  const directory = new Map(getDirectory().map(player => [player.id, player]));
+  assert.equal(entries.length, 100);
+  assert.equal(new Set(entries.map(entry => entry.playerId + ':' + entry.season)).size, 100);
+  assert.equal(entries[0].name, 'Babe Ruth');
+  assert.equal(entries[0].season, 1923);
+  assert.equal(entries[0].value, 14.7);
+  assert.equal(entries.find(entry => entry.name === 'Barry Bonds' && entry.season === 2004)?.value, 11.9);
+  assert.equal(entries.find(entry => entry.name === 'Charlie Sweeney' && entry.season === 1884)?.value, 10.2);
+  assert.equal(entries.find(entry => entry.name === 'Pete Crow-Armstrong' && entry.season === 2026)?.value, 10.6);
+  assert.equal(entries.some(entry => entry.name === 'Aaron Judge' && entry.season === 2023), false);
+  assert.equal(entries.filter(entry => entry.rank === 94 && entry.value === 9.8).length, 7);
+  assert.equal(entries.at(-1)?.name, 'Stan Musial');
+  assert.equal(entries.at(-1)?.season, 1943);
+  assert.equal(entries.some(entry => entry.name === 'Jimmie Foxx' && entry.season === 1933), false);
+  for (const [i, entry] of entries.entries()) {
+    const player = directory.get(entry.playerId);
+    assert.equal(entry.name, player?.name);
+    assert(entry.season && entry.season >= 1871 && entry.season <= 2026);
+    assert.equal(entry.value * 10, Math.round(entry.value * 10));
+    if (i === 0) continue;
+    const previous = entries[i - 1];
+    assert(previous.value >= entry.value);
+    assert.equal(entry.rank, entry.value === previous.value ? previous.rank : i + 1);
+    if (entry.value === previous.value) assert(previous.season! >= entry.season);
+  }
+  assert(category.source.urls.every(url => new URL(url).hostname === 'www.fangraphs.com'));
+  assert(directory.get('122566')?.aliases?.includes('Tris Speaker'));
 });

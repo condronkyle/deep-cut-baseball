@@ -2,6 +2,7 @@ import type {Category,DirectoryPlayer,Entry} from './types.ts';
 import {parseQuery,QueryError} from './query.ts';
 import type {QueryPlan} from './query.ts';
 import builtinData from '../data/builtins.json' with {type:'json'};
+import fwarData from '../data/fwar-seasons.json' with {type:'json'};
 import directoryData from '../data/directory.json' with {type:'json'};
 
 type Stat=Record<string,unknown>;
@@ -86,7 +87,10 @@ function annualTotal(rows:SourceRow[],plan:QueryPlan):Stat {
   return total;
 }
 
-export function getBuiltinCategories():Category[]{return structuredClone(builtinData) as Category[];}
+export function getBuiltinCategories():Category[]{
+  const [defaultCategory,...otherCategories]=builtinData as Category[];
+  return structuredClone([defaultCategory, fwarData as Category, ...otherCategories]);
+}
 export function getDirectory():DirectoryPlayer[]{return structuredClone(directoryData) as DirectoryPlayer[];}
 
 export async function generateCategory(prompt:string,options?:{fetcher?:typeof fetch;now?:Date}):Promise<Category>{

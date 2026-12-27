@@ -142,3 +142,82 @@ test('an exact player name is selectable ahead of broad substring matches',async
     assert.equal(body.players[0].id,'999');
   }finally{close();}
 });
+
+test('player-season guesses match by stable player identity and season', async () => {
+  const {db,close}=testDatabase();
+  try {
+    const seasonList:Category = { ...category, id:'fixture-seasons', guessFormat:'player-season', entries:[
+      {playerId:'42',name:'Billy Hamilton',season:1894,rank:1,value:8.5},
+      {playerId:'42',name:'Billy Hamilton',season:1890,rank:2,value:8.0},
+      ...category.entries.slice(2).map(e=>({...e,season:2000})),
+    ]};
+    const directory=[...deps.directory,{id:'42',name:'Billy Hamilton',birthYear:1866},{id:'43',name:'Billy Hamilton',birthYear:1990}];
+    const invoke = async (path:string, body?:unknown, token?:string) => {
+      const response=await handleApi(new Request('https://game.test/api'+path,{method:body?'POST':'GET',headers:{...(body?{'content-type':'application/json'}:{}),...(token?{authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined}),db,{categories:[seasonList],directory});
+      return {status:response.status,data:await response.json() as any};
+    };
+    const room=await invoke('/games',{categoryId:seasonList.id,name:'Host',capacity:2});
+    const {game,token}=room.data;
+    assert.equal(game.category.guessFormat,'player-season');
+    const action=(type:string,revision:number,extra:object={})=>invoke('/games/'+game.id+'/actions',{type,expectedRevision:revision,requestId:crypto.randomUUID(),...extra},token);
+    await action('add-local',0,{name:'Guest'});
+    await action('start',1);
+    const guess=(value:string,revision:number,seat:number)=>action('guess',revision,{guess:value,playerId:'player-'+seat});
+    assert.equal((await guess('Billy Hamilton',2,1)).data.code,'season_required');
+    assert.equal((await guess('Billy Hamilton 1894',2,1)).data.code,'ambiguous_player');
+    const first=await guess('42 1894',2,1);
+    assert.equal(first.status,200);
+    assert.equal(first.data.result.name,'Billy Hamilton 1894');
+    assert.equal(first.data.result.points,1);
+    const second=await guess('42 1890',3,2);
+    assert.equal(second.data.result.points,2);
+    assert.notEqual(second.data.result.guessedId,first.data.result.guessedId);
+    assert.equal((await guess('42 1894',4,1)).data.code,'duplicate_guess');
+    const wrongSeason=await guess('42 1895',4,1);
+    assert.equal(wrongSeason.data.result.strike,true);
+    assert.equal(wrongSeason.data.result.rank,null);
+    assert.equal(wrongSeason.data.game.answers,undefined);
+    assert.equal(wrongSeason.data.game.category.entries,undefined);
+    const neutral=await invoke('/players?q=Billy%20Hamilton');
+    assert.deepEqual(neutral.data.players.map((p:any)=>p.id).sort(),['42','43']);
+    assert(neutral.data.players.every((p:any)=>p.season===undefined&&p.rank===undefined));
+    const completed=await action('end',5);
+    assert.equal(completed.data.game.answers[0].season,1894);
+  } finally {close();}
+});
+
+test('every player-season on the ready fWAR list is playable in a complete game', async () => {
+  const {db,close}=testDatabase();
+  try {
+    const invoke = async (path:string, body?:unknown, token?:string) => {
+      const response=await handleApi(new Request('https://game.test/api'+path,{method:body?'POST':'GET',headers:{...(body?{'content-type':'application/json'}:{}),...(token?{authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined}),db);
+      return {status:response.status,data:await response.json() as any};
+    };
+    const {getBuiltinCategories}=await import('../lib/baseball.ts');
+    const category=getBuiltinCategories().find(list=>list.guessFormat==='player-season')!;
+    const catalog=await invoke('/catalog');
+    const catalogList=catalog.data.categories.find((list:any)=>list.id===category.id);
+    assert.equal(catalogList.count,100);
+    assert.equal(catalogList.entries,undefined);
+    const {data:created}=await invoke('/games',{categoryId:category.id,name:'Host',capacity:2,scoringLimit:100});
+    const path='/games/'+created.game.id+'/actions';
+    const action=(type:string,revision:number,extra:object={})=>invoke(path,{type,expectedRevision:revision,requestId:crypto.randomUUID(),...extra},created.token);
+    await action('add-local',0,{name:'Guest'});
+    let result=await action('start',1);
+    const scores=[0,0];
+    for(const [i,entry] of category.entries.entries()){
+      const player=i%2;
+      const guess=entry.playerId==='122566'?'Tris Speaker '+entry.season:entry.playerId+' '+entry.season;
+      result=await action('guess',result.data.game.revision,{guess,playerId:'player-'+(player+1)});
+      assert.equal(result.status,200,JSON.stringify(result.data));
+      assert.equal(result.data.result.name,entry.name+' '+entry.season);
+      assert.equal(result.data.result.points,entry.rank);
+      assert.equal(result.data.result.strike,false);
+      assert.equal(result.data.game.status,i===99?'finished':'playing');
+      if(i<99) assert.equal(result.data.game.answers,undefined);
+      scores[player]+=entry.rank;
+    }
+    assert.deepEqual(result.data.game.players.map((player:any)=>player.score),scores);
+    assert.deepEqual(result.data.game.answers,category.entries);
+  }finally{close();}
+});

@@ -216,3 +216,41 @@ test('projections hide the unrevealed list and credentials and reveal full answe
   const ended = act(started, hostToken, { type: 'end' }).state;
   assert.deepEqual(projectGame(ended).game.answers, category.entries);
 });
+
+test('two-strike ranks 101 through 110 are foul tips and consume the guess', () => {
+  for (const rank of [100, 101, 110, 111]) {
+    const entries = Array.from({ length: 111 }, (_, i) => ({ playerId: String(i + 1), name: 'Player ' + (i + 1), value: 112 - i, rank: i + 1 }));
+    let { state, visitorId } = playing();
+    state = { ...state, scoringLimit: 100, category: { ...category, entries }, players: state.players.map((player, i) => ({ ...player, strikes: i === 0 ? 2 : 0 })) };
+    const entry = entries[rank - 1];
+    const result = applyAction(state, hostToken, { type: 'guess', guess: entry.name, expectedRevision: state.revision, requestId: 'new' }, { id: entry.playerId, name: entry.name });
+    const isFoul = rank >= 101 && rank <= 110;
+    assert.equal(result.result?.kind, isFoul ? 'foul-tip' : 'guess');
+    assert.equal(result.state.players[0].score, rank === 100 ? 100 : 0);
+    assert.equal(result.state.players[0].strikes, rank === 111 ? 3 : 2);
+    assert.equal(result.state.currentPlayerId, visitorId);
+    assert.throws(() => applyAction(result.state, visitorToken, { type: 'guess', guess: entry.name, expectedRevision: result.state.revision, requestId: 'already-used' }, { id: entry.playerId, name: entry.name }), isError(409, 'duplicate_guess'));
+  }
+});
+
+test('a foul tip inside a higher scoring cutoff completes the list without scoring that guess', () => {
+  let { state } = playing();
+  const entry = { playerId: 'last', name: 'Last player', rank: 101, value: 30 };
+  state = { ...state, scoringLimit: 250, category: { ...category, entries: [entry] }, players: state.players.map((player, i) => ({ ...player, strikes: i === 0 ? 2 : 0 })) };
+  const result = applyAction(state, hostToken, { type: 'guess', guess: entry.name, expectedRevision: state.revision, requestId: 'foul-last' }, { id: entry.playerId, name: entry.name });
+  assert.equal(result.result?.kind, 'foul-tip');
+  assert.equal(result.result?.points, 0);
+  assert.equal(result.state.status, 'finished');
+});
+
+test('rank 101 follows the room cutoff when the guesser has fewer than two strikes', () => {
+  const entry = { playerId: 'deep', name: 'Deep rank', rank: 101, value: 1 };
+  for (const scoringLimit of [100, 250]) {
+    let { state } = playing();
+    state = { ...state, scoringLimit, category: { ...category, entries: [entry] }, players: state.players.map((player, i) => ({ ...player, strikes: i === 0 ? 1 : 0 })) };
+    const update = applyAction(state, hostToken, { type: 'guess', guess: entry.name, expectedRevision: state.revision, requestId: 'regular' }, { id: entry.playerId, name: entry.name });
+    assert.equal(update.result?.kind, 'guess');
+    assert.equal(update.result?.points, scoringLimit === 100 ? 0 : 101);
+    assert.equal(update.state.players[0].strikes, scoringLimit === 100 ? 2 : 1);
+  }
+});

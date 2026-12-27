@@ -14,7 +14,7 @@ type CreateInput = {
 };
 
 type JoinInput = { name: string; token: string; requestId: string };
-type ResolvedGuess = { id: string; name: string };
+type ResolvedGuess = { id: string; name: string; season?: number };
 type Transition = { state: PrivateGame; result?: Guess };
 
 export class GameError extends Error {
@@ -176,7 +176,7 @@ function takeTurn(
 
   const turnOrder = [...players.slice(playerIndex + 1), ...players.slice(0, playerIndex + 1)];
   const nextPlayer = turnOrder.find((candidate) => !candidate.eliminated);
-  const guessedScoringEntries = guesses.filter((guess) => !guess.strike).length;
+  const guessedScoringEntries = guesses.filter((guess) => guess.rank !== null && guess.rank <= state.scoringLimit).length;
   const scoringEntries = state.category.entries.filter((entry) => entry.rank <= state.scoringLimit).length;
   if (!nextPlayer || guessedScoringEntries === scoringEntries) {
     return { state: finish(next), result };
@@ -184,25 +184,29 @@ function takeTurn(
   return { state: { ...next, currentPlayerId: nextPlayer.id }, result };
 }
 
-function guessEvent(state: PrivateGame, input: unknown, resolved: ResolvedGuess | undefined) {
+function guessEvent(state: PrivateGame, player: Player, input: unknown, resolved: ResolvedGuess | undefined) {
   const guess = typeof input === 'string' ? cleanText(input) : '';
   if (!guess || guess.length > 160 || /[\p{Cc}\p{Cf}]/u.test(guess)) {
     throw new GameError(400, 'invalid_guess', 'Enter a player name between 1 and 160 characters.');
   }
-  const guessedId = resolved?.id ?? `unlisted:${comparisonKey(guess)}`;
-  if (state.guesses.some((event) => event.kind === 'guess' && event.guessedId === guessedId)) {
+  const season = resolved?.season;
+  const playerId = resolved?.id ?? `unlisted:${comparisonKey(guess)}`;
+  const guessedId = season === undefined ? playerId : `${playerId}:${season}`;
+  if (state.guesses.some((event) => event.kind !== 'forfeit' && event.guessedId === guessedId)) {
     throw new GameError(409, 'duplicate_guess', 'That player has already been guessed.');
   }
-  const entry = resolved && state.category.entries.find((candidate) => candidate.playerId === resolved.id);
-  const points = entry && entry.rank <= state.scoringLimit ? entry.rank : 0;
+  const entry = resolved && state.category.entries.find((candidate) => candidate.playerId === resolved.id && candidate.season === season);
+  const foulTip = player.strikes === 2 && !!entry && entry.rank >= 101 && entry.rank <= 110;
+  const points = !foulTip && entry && entry.rank <= state.scoringLimit ? entry.rank : 0;
+  const name = entry?.name ?? resolved?.name ?? guess;
   return {
-    kind: 'guess' as const,
+    kind: foulTip ? 'foul-tip' as const : 'guess' as const,
     guessedId,
-    name: entry?.name ?? resolved?.name ?? guess,
+    name: season === undefined ? name : `${name} ${season}`,
     rank: entry?.rank ?? null,
     value: entry?.value ?? null,
     points,
-    strike: points === 0,
+    strike: !foulTip && points === 0,
   };
 }
 
@@ -263,7 +267,7 @@ export function applyAction(
       if (target !== player.id) {
         throw new GameError(409, 'wrong_turn', 'This seat does not have the current turn.');
       }
-      update = takeTurn(state, player, guessEvent(state, action.guess, resolvedGuess), now);
+      update = takeTurn(state, player, guessEvent(state, player, action.guess, resolvedGuess), now);
       break;
     }
     default:

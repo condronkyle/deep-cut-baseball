@@ -16,7 +16,8 @@ export function Brand({ onHome }: { onHome: () => void }) {
               <li>Take turns naming MLB players.</li>
               <li>Within the scoring limit, a guess earns its rank in points.</li>
               <li>Outside the scoring ranks, a guess costs a strike. Three strikes put you out. A repeat guess keeps the turn.</li>
-              <li>Play until everyone is out or all scoring players are named. Highest score wins. Ties share the win.</li>
+              <li>With two strikes, ranks 101–110 are foul tips. Your turn ends with no points or strike.</li>
+              <li>Play until everyone is out or all scoring answers are named. Highest score wins. Ties share the win.</li>
             </ol>
           </div>
         </details>
@@ -70,7 +71,7 @@ export function SourceDetails({ category, allowRevealDetails = true }: { categor
       <div className="source-content">
         <dl>
           <div><dt>Scope</dt><dd>{category.description}</dd></div>
-          <div><dt>Players</dt><dd>{number(category.count)}</dd></div>
+          <div><dt>{category.guessFormat === "player-season" ? "Seasons" : "Players"}</dt><dd>{number(category.count)}</dd></div>
           <div><dt>Source</dt><dd>{category.source.label}</dd></div>
           <div><dt>Snapshot</dt><dd>{category.source.asOf ? category.source.asOf.split("T")[0] : "Date unavailable"}</dd></div>
           <div><dt>Validation</dt><dd>{queryLabel(category.validation.status)}</dd></div>

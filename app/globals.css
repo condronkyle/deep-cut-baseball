@@ -242,8 +242,8 @@ input[type="file"]::file-selector-button { min-height: 30px; margin: 0 10px 0 0;
 .search-icon { position: absolute; z-index: 1; left: 12px; top: 13px; color: var(--muted); pointer-events: none; }
 .guess-form > .field-hint { flex-basis: 100%; }
 .suggestions { position: absolute; z-index: 4; inset: calc(100% + 6px) 0 auto; max-height: 250px; overflow: auto; list-style: none; padding: 4px; background: var(--surface-raised); border: 1px solid var(--line-bright); border-radius: 8px; box-shadow: 0 9px 18px #0006; }
-.suggestions li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px; border-radius: 5px; cursor: pointer; }
-.suggestions li:hover, .suggestions li[aria-selected="true"] { background: var(--lime-dark); color: var(--lime); }
+.suggestions button { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 9px; color: inherit; text-align: left; background: transparent; border: 0; border-radius: 5px; cursor: pointer; }
+.suggestions button:hover, .suggestions button[aria-selected="true"] { background: var(--lime-dark); color: var(--lime); }
 .game-log { min-width: 0; }
 .log-header { border-bottom: 1px solid var(--line); }
 .log-empty { padding: 15px 17px; }
