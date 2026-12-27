@@ -78,7 +78,7 @@ test('fetches the complete player pool and ignores auxiliary tie rows',async()=>
   assert.equal(c.entries.length,12);assert.equal(new Set(c.entries.map(x=>x.playerId)).size,12);
 });
 test('built-in lists contain real unique players and truthful evidence',()=>{
-  const lists=getBuiltinCategories().filter(category=>category.guessFormat!=='player-season');assert(lists.length>=8);assert(getDirectory().length>6000);
+  const lists=getBuiltinCategories().filter(category=>category.query?.metric!==undefined);assert(lists.length>=8);assert(getDirectory().length>6000);
   for(const c of lists){assert(c.entries.length>100&&c.entries.length<=500);assert.equal(new Set(c.entries.map(x=>x.playerId)).size,c.entries.length);assert(c.validation.checkedPlayers>=3);assert(c.source.urls.every(x=>x.startsWith('https://statsapi.mlb.com/')));}
   const hr=lists.find(x=>x.query?.metric==='homeRuns'&&x.query?.group==='hitting')!;
   assert.equal(hr.entries.find(x=>x.name==='Albert Pujols')?.value,703);
@@ -116,4 +116,30 @@ test('the ready fWAR leaderboard verifies 100 distinct player-seasons and the pu
   }
   assert(category.source.urls.every(url => new URL(url).hostname === 'www.fangraphs.com'));
   assert(directory.get('122566')?.aliases?.includes('Tris Speaker'));
+});
+
+test('the career WAR minus career HR category contains 50 ranked MLB players', () => {
+  const list = getBuiltinCategories().find(category => category.id === 'career-war-minus-career-hr-2026');
+  assert(list);
+  assert.equal(list.guessFormat, undefined);
+  const { entries } = list;
+  const directory = new Map(getDirectory().map(player => [player.id, player.name]));
+  assert.equal(entries.length, 50);
+  assert.equal(new Set(entries.map(entry => entry.playerId)).size, 50);
+  assert.deepEqual(entries.slice(0, 3).map(({ name, value }) => [name, value]), [
+    ['Cy Young', 145.6], ['Walter Johnson', 144.4], ['Roger Clemens', 139.2],
+  ]);
+  assert.deepEqual(entries.slice(-2).map(({ name, rank, value }) => [name, rank, value]), [
+    ['Red Faber', 49, 60.8], ['Hal Newhouser', 49, 60.8],
+  ]);
+  assert.equal(list.validation.checkedPlayers, 203);
+  assert(list.source.urls.some(url => new URL(url).hostname === 'www.baseball-reference.com'));
+  assert(list.source.urls.some(url => new URL(url).hostname === 'www.mlb.com'));
+  for (const [i, entry] of entries.entries()) {
+    assert.equal(entry.name, directory.get(entry.playerId));
+    assert.equal(entry.season, undefined);
+    const previous = entries[i - 1];
+    assert(!previous || previous.value >= entry.value);
+    assert.equal(entry.rank, previous?.value === entry.value ? previous.rank : i + 1);
+  }
 });

@@ -1,0 +1,341 @@
+{
+  "id": "career-war-minus-career-hr-2026",
+  "title": "Career WAR minus Career HR",
+  "description": "Top 50 MLB players by career Baseball-Reference WAR minus career regular-season home runs.",
+  "source": {
+    "label": "Baseball-Reference WAR and MLB home runs",
+    "urls": [
+      "https://www.baseball-reference.com/leaders/WAR_career.shtml",
+      "https://en.wikipedia.org/w/index.php?title=List_of_Major_League_Baseball_career_WAR_leaders&oldid=1384584155",
+      "https://www.mlb.com/stats/home-runs/all-time-totals"
+    ],
+    "asOf": "2026-09-27"
+  },
+  "validation": {
+    "status": "verified",
+    "checkedPlayers": 203,
+    "notes": [
+      "Career bWAR uses the September 27, 2026 leaderboard snapshot. Home runs use official MLB regular-season batting totals.",
+      "Checked 203 players in descending career WAR. The first unscanned WAR was 59.5, below the 60.8 score at rank 50. Home runs cannot raise a score.",
+      "Scores use one decimal place. Equal scores share a competition rank."
+    ]
+  },
+  "entries": [
+    {
+      "playerId": "124692",
+      "name": "Cy Young",
+      "rank": 1,
+      "value": 145.6
+    },
+    {
+      "playerId": "116635",
+      "name": "Walter Johnson",
+      "rank": 2,
+      "value": 144.4
+    },
+    {
+      "playerId": "112388",
+      "name": "Roger Clemens",
+      "rank": 3,
+      "value": 139.2
+    },
+    {
+      "playerId": "110127",
+      "name": "Grover Alexander",
+      "rank": 4,
+      "value": 108.9,
+      "aliases": [
+        "Grover Cleveland Alexander",
+        "Pete Alexander"
+      ]
+    },
+    {
+      "playerId": "119761",
+      "name": "Kid Nichols",
+      "rank": 5,
+      "value": 102.2
+    },
+    {
+      "playerId": "118120",
+      "name": "Greg Maddux",
+      "rank": 6,
+      "value": 101.6
+    },
+    {
+      "playerId": "118422",
+      "name": "Christy Mathewson",
+      "rank": 7,
+      "value": 100.2
+    },
+    {
+      "playerId": "116615",
+      "name": "Randy Johnson",
+      "rank": 8,
+      "value": 100.1
+    },
+    {
+      "playerId": "121961",
+      "name": "Tom Seaver",
+      "rank": 9,
+      "value": 97.9
+    },
+    {
+      "playerId": "111126",
+      "name": "Bert Blyleven",
+      "rank": 10,
+      "value": 94.5
+    },
+    {
+      "playerId": "115201",
+      "name": "Lefty Grove",
+      "rank": 11,
+      "value": 91.8
+    },
+    {
+      "playerId": "119786",
+      "name": "Phil Niekro",
+      "rank": 12,
+      "value": 88.9
+    },
+    {
+      "playerId": "120616",
+      "name": "Eddie Plank",
+      "rank": 13,
+      "value": 88.5
+    },
+    {
+      "playerId": "120438",
+      "name": "Gaylord Perry",
+      "rank": 14,
+      "value": 84
+    },
+    {
+      "playerId": "118377",
+      "name": "Pedro Martínez",
+      "rank": 15,
+      "value": 83.9
+    },
+    {
+      "playerId": "119608",
+      "name": "Mike Mussina",
+      "rank": 16,
+      "value": 82.8
+    },
+    {
+      "playerId": "434378",
+      "name": "Justin Verlander",
+      "rank": 17,
+      "value": 81.9
+    },
+    {
+      "playerId": "121283",
+      "name": "Robin Roberts",
+      "rank": 18,
+      "value": 81.2
+    },
+    {
+      "playerId": "477132",
+      "name": "Clayton Kershaw",
+      "rank": 19,
+      "value": 79.9
+    },
+    {
+      "playerId": "114849",
+      "name": "Tom Glavine",
+      "rank": 20,
+      "value": 79.7
+    },
+    {
+      "playerId": "121811",
+      "name": "Curt Schilling",
+      "rank": 21,
+      "value": 79.5
+    },
+    {
+      "playerId": "121597",
+      "name": "Nolan Ryan Jr.",
+      "rank": 22,
+      "value": 79.3,
+      "aliases": [
+        "Nolan Ryan"
+      ]
+    },
+    {
+      "playerId": "112008",
+      "name": "Steve Carlton",
+      "rank": 23,
+      "value": 77.2
+    },
+    {
+      "playerId": "112506",
+      "name": "Eddie Collins Sr.",
+      "rank": 24,
+      "value": 76.7,
+      "aliases": [
+        "Eddie Collins"
+      ]
+    },
+    {
+      "playerId": "116888",
+      "name": "Tim Keefe",
+      "rank": 25,
+      "value": 74.9
+    },
+    {
+      "playerId": "453286",
+      "name": "Max Scherzer",
+      "rank": 26,
+      "value": 74.3
+    },
+    {
+      "playerId": "118595",
+      "name": "Jim McCormick",
+      "rank": 27,
+      "value": 72.2
+    },
+    {
+      "playerId": "116522",
+      "name": "Fergie Jenkins",
+      "rank": 28,
+      "value": 71.1,
+      "aliases": [
+        "Ferguson Jenkins"
+      ]
+    },
+    {
+      "playerId": "425844",
+      "name": "Zack Greinke",
+      "rank": 29,
+      "value": 68.4
+    },
+    {
+      "playerId": "114552",
+      "name": "Pud Galvin",
+      "rank": 29,
+      "value": 68.4
+    },
+    {
+      "playerId": "123006",
+      "name": "Don Sutton",
+      "rank": 31,
+      "value": 66.7
+    },
+    {
+      "playerId": "120867",
+      "name": "Old Hoss Radbourn",
+      "rank": 32,
+      "value": 66.4,
+      "aliases": [
+        "Charles Radbourn"
+      ]
+    },
+    {
+      "playerId": "111554",
+      "name": "Kevin Brown",
+      "rank": 33,
+      "value": 65.8
+    },
+    {
+      "playerId": "118055",
+      "name": "Ted Lyons",
+      "rank": 34,
+      "value": 65.7
+    },
+    {
+      "playerId": "121089",
+      "name": "Rick Reuschel",
+      "rank": 35,
+      "value": 65.5
+    },
+    {
+      "playerId": "120196",
+      "name": "Jim Palmer",
+      "rank": 35,
+      "value": 65.5
+    },
+    {
+      "playerId": "122557",
+      "name": "Warren Spahn",
+      "rank": 37,
+      "value": 65.2
+    },
+    {
+      "playerId": "114756",
+      "name": "Bob Gibson",
+      "rank": 37,
+      "value": 65.2
+    },
+    {
+      "playerId": "116249",
+      "name": "Carl Hubbell",
+      "rank": 39,
+      "value": 64.5
+    },
+    {
+      "playerId": "123878",
+      "name": "Ed Walsh",
+      "rank": 40,
+      "value": 64.2
+    },
+    {
+      "playerId": "136880",
+      "name": "Roy Halladay",
+      "rank": 40,
+      "value": 64.2
+    },
+    {
+      "playerId": "122477",
+      "name": "John Smoltz",
+      "rank": 42,
+      "value": 64
+    },
+    {
+      "playerId": "519242",
+      "name": "Chris Sale",
+      "rank": 43,
+      "value": 62.7
+    },
+    {
+      "playerId": "124364",
+      "name": "Vic Willis",
+      "rank": 44,
+      "value": 62.4
+    },
+    {
+      "playerId": "112552",
+      "name": "David Cone",
+      "rank": 45,
+      "value": 62.3
+    },
+    {
+      "playerId": "123331",
+      "name": "Luis Tiant",
+      "rank": 46,
+      "value": 61.1
+    },
+    {
+      "playerId": "112743",
+      "name": "Stan Coveleski",
+      "rank": 47,
+      "value": 60.9
+    },
+    {
+      "playerId": "111186",
+      "name": "Tommy Bond",
+      "rank": 47,
+      "value": 60.9
+    },
+    {
+      "playerId": "113965",
+      "name": "Red Faber",
+      "rank": 49,
+      "value": 60.8
+    },
+    {
+      "playerId": "119739",
+      "name": "Hal Newhouser",
+      "rank": 49,
+      "value": 60.8
+    }
+  ]
+}
