@@ -118,8 +118,8 @@ test('the ready fWAR leaderboard verifies 500 distinct player-seasons and the pu
   assert(directory.get('122566')?.aliases?.includes('Tris Speaker'));
 });
 
-test('the career WAR minus one-tenth of HR category contains 500 unique players through 2022', () => {
-  const list = getBuiltinCategories().find(category => category.id === 'career-war-minus-tenth-hr-1871-2022');
+test('the career position-player WAR minus one-tenth of HR category contains 500 unique players through 2022', () => {
+  const list = getBuiltinCategories().find(category => category.id === 'career-position-player-war-minus-tenth-hr-1871-2022');
   assert(list);
   assert.equal(list.guessFormat, undefined);
   const { entries } = list;
@@ -127,12 +127,14 @@ test('the career WAR minus one-tenth of HR category contains 500 unique players 
   assert.equal(entries.length, 500);
   assert.equal(new Set(entries.map(entry => entry.playerId)).size, 500);
   assert.deepEqual(entries.slice(0, 3).map(({ name, value }) => [name, value]), [
-    ['Walter Johnson', 162.7], ['Cy Young', 161.9], ['Ty Cobb', 140],
+    ['Ty Cobb', 139.7], ['Tristram Speaker', 123.1], ['Honus Wagner', 120.7],
   ]);
   assert.deepEqual(entries.slice(-3).map(({ name, rank, value }) => [name, rank, value]), [
-    ['Ed Brandt', 497, 31.6], ['Mike Boddicker', 499, 31.5], ['Larry Dierker', 500, 31.4],
+    ['Al Bridwell', 498, 18.9], ['Curt Welch', 498, 18.9], ['Don Money', 498, 18.9],
   ]);
-  assert.equal(entries.some(entry => entry.name === 'Placido Polanco'), false);
+  assert.equal(entries.some(entry => entry.name === 'Jim Piersall'), false);
+  assert.equal(entries.some(entry => entry.name === 'Walter Johnson'), false);
+  assert.equal(entries.find(entry => entry.name === 'Babe Ruth')?.value, 91.3);
   assert.equal(list.validation.checkedPlayers, 2240);
   assert.equal(list.source.asOf, '2022-12-31');
   assert(list.source.urls.includes('https://sabr.org/lahman-database'));
