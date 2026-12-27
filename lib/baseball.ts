@@ -79,11 +79,7 @@ function annualTotal(rows:SourceRow[],plan:QueryPlan):Stat {
   }
   const selected:Stat[]=[];
   for(const rowsForYear of seasons.values()){
-    if(plan.teamId!==undefined){
-      const stints=rowsForYear.filter(row=>row.team?.id===plan.teamId);
-      if(stints.length>1)throw new BaseballError('MLB player-year data contains duplicate team totals.');
-      selected.push(...stints.map(row=>row.stat!));continue;
-    }
+    if(plan.teamId!==undefined){selected.push(...rowsForYear.filter(row=>row.team?.id===plan.teamId).map(row=>row.stat!));continue;}
     const combined=rowsForYear.filter(row=>!row.team);
     if(combined.length>1)throw new BaseballError('MLB player-year data contains more than one combined total.');
     const picked=combined.length?combined:rowsForYear;

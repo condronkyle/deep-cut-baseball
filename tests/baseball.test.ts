@@ -97,7 +97,8 @@ function formulaFixture(mismatch = false, missing = false): typeof fetch {
     const stat = { ...rows.find(row => row.player.id === id)!.stat };
     if (mismatch) { stat.baseOnBalls += 2; stat.hitByPitch += 1; }
     return Response.json({ stats: [{ splits: [
-      { season: '2024', team: { id: 147 }, stat },
+      { season: '2024', team: { id: 147 }, stat: { ...stat, homeRuns: stat.homeRuns - 2, plateAppearances: stat.plateAppearances - 35 } },
+      { season: '2024', team: { id: 147 }, stat: { homeRuns: 2, baseOnBalls: 0, hitByPitch: 0, plateAppearances: 35 } },
       { season: '2024', team: { id: 121 }, stat: { ...stat, homeRuns: 300 } },
       { season: '2024', stat: { ...stat, homeRuns: stat.homeRuns + 300 } },
     ] }] });
