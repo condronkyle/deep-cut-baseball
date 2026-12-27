@@ -6,10 +6,14 @@ export class QueryError extends Error {
   }
 }
 
+export const FORMULA_SCALE = 1000;
+type FormulaTerm = { metric: string; weightMilli: number };
+
 export type QueryPlan = {
   prompt: string; metric: string; group: 'hitting'|'pitching'; label: string;
   startYear: number; endYear: number; direction: 'asc'|'desc';
   career?: boolean;
+  formula?: FormulaTerm[];
   teamId?: number; teamName?: string; minPlateAppearances?: number; minInningsPitched?: number;
   title: string; description: string;
 };
@@ -21,6 +25,8 @@ export const queryExamples = [
   'Lowest ERA since 2000 with at least 1000 innings',
   'Highest batting average since 2000 with at least 1000 plate appearances',
   'Highest OPS, minimum 1000 PAs, of all time',
+  'Most walks plus hit-by-pitches plus stolen bases from 2017 to 2026',
+  'Most stolen bases minus 0.3 times caught stealing from 2018 to 2025',
 ];
 
 const TEAMS: [number,string,string[]][] = [
@@ -68,6 +74,8 @@ const METRICS: Metric[] = [
   {key:'totalBases',label:'total bases',pattern:/\b(?:total bases|tb)\b/,group:'hitting'},
   {key:'rbi',label:'RBI',pattern:/\b(?:runs batted in|rbis?|rbi)\b/,group:'hitting'},
   {key:'stolenBases',label:'stolen bases',pattern:/\b(?:stolen bases|steals|sb)\b/,group:'hitting'},
+  {key:'caughtStealing',label:'caught stealing',pattern:/\b(?:caught stealing|cs)\b/,group:'hitting'},
+  {key:'hitByPitch',label:'hit-by-pitches',pattern:/\b(?:hit(?:\s*-\s*|\s+)by(?:\s*-\s*|\s+)pitch(?:es)?|hbp)\b/,group:'hitting'},
   {key:'doubles',label:'doubles',pattern:/\b(?:doubles|2b)\b/,group:'hitting'},
   {key:'triples',label:'triples',pattern:/\b(?:triples|3b)\b/,group:'hitting'},
   {key:'strikeOuts',label:'strikeouts',pattern:/\b(?:strikeouts|strike outs|strike outs|ks|k)\b/},
@@ -80,9 +88,34 @@ const METRICS: Metric[] = [
   {key:'gamesStarted',label:'games started',pattern:/\b(?:games started|starts)\b/,group:'pitching'},
 ];
 
+const countingMetrics = METRICS.filter(metric => !metric.rate && metric.key !== 'inningsPitched');
+const operand = `(?:(\\d{1,3}(?:\\.\\d{1,3})?|\\.\\d{1,3})\\s*(?:[×*]|times\\b)\\s*)?(${countingMetrics.map(metric => metric.pattern.source).join('|')})`;
+const operator = '(\\+|plus\\b|-|minus\\b)';
+const expression = new RegExp(`${operand}(?:\\s*${operator}\\s*${operand})+`);
+
+function findFormula(text: string) {
+  const match = expression.exec(text);
+  if (!match) return undefined;
+  const operands = [...match[0].matchAll(new RegExp(`(?:${operator}\\s*)?${operand}`, 'g'))].map(([, sign, coefficient = '1', label]) => {
+    const metric = countingMetrics.find(item => item.pattern.test(label))!;
+    const [whole = '0', fraction = ''] = coefficient.split('.');
+    const units = Number(whole) * FORMULA_SCALE + Number(fraction.padEnd(3, '0'));
+    if (units === 0) throw new QueryError('Use a non-zero multiplier for each statistic.');
+    return { metric, weightMilli: sign === '-' || sign === 'minus' ? -units : units };
+  });
+  if (operands.length > 6 || new Set(operands.map(term => term.metric.key)).size !== operands.length) {
+    throw new QueryError('Use two to six distinct counting statistics in a formula.');
+  }
+  const label = operands.map(({ metric, weightMilli }, index) => {
+    const weight = Math.abs(weightMilli) / FORMULA_SCALE;
+    return `${index === 0 ? '' : weightMilli < 0 ? ' − ' : ' + '}${weight === 1 ? '' : `${weight} × `}${metric.label}`;
+  }).join('');
+  return { operands, label, remaining: text.slice(0, match.index) + ' ' + text.slice(match.index + match[0].length) };
+}
+
 export function parseQuery(prompt: string, nowYear = new Date().getUTCFullYear()): QueryPlan {
   if (typeof prompt !== 'string' || !prompt.trim() || prompt.length > 400) throw new QueryError('Enter a category request with 1–400 characters.');
-  let text = prompt.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/\b\d{1,3}(?:,\d{3})+\b/g,value=>value.replace(/,/g,'')).replace(/[.,!?():;]/g,' ').replace(/[–—-]/g,' - ').replace(/\s+/g,' ').trim();
+  let text = prompt.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/\b\d{1,3}(?:,\d{3})+\b/g,value=>value.replace(/,/g,'')).replace(/\.(?!\d)|[,!?():;]/g,' ').replace(/[–—−-]/g,' - ').replace(/\s+/g,' ').trim();
   text=text.replace(/\btop\s+500\b/g,' ');
   const career=/\b(?:all\s*(?:-\s*)?time|career|ever)\b/.test(text);
   text=text.replace(/\b(?:all\s*(?:-\s*)?time|career|ever)\b/g,' ');
@@ -91,7 +124,7 @@ export function parseQuery(prompt: string, nowYear = new Date().getUTCFullYear()
   text = text.replace(/\b(?:with\s+)?(?:(?:at least|minimum(?: of)?|min(?:imum)?\.?|at a minimum of|a minimum of)\s+)(\d+(?:\.\d+)?)\s*(plate appearances?|pas?|innings?(?: pitched)?|ip)\b/g, (_, value, unit) => {
     const n = Number(value); if (!Number.isFinite(n) || n <= 0 || n > 100000) throw new QueryError('Use a positive PA or innings minimum.');
     if (/^(?:plate|pa)/.test(unit)) { if (minPlateAppearances !== undefined || !Number.isInteger(n)) throw new QueryError('Use one whole-number PA minimum.'); minPlateAppearances=n; }
-    else { if (minInningsPitched !== undefined) throw new QueryError('Use one innings minimum.'); minInningsPitched=n; }
+    else { if (minInningsPitched !== undefined || !Number.isInteger(n)) throw new QueryError('Use one whole-number innings minimum.'); minInningsPitched=n; }
     return ' ';
   });
   let startYear = 2000, endYear = nowYear, yearFound=false;
@@ -115,25 +148,32 @@ export function parseQuery(prompt: string, nowYear = new Date().getUTCFullYear()
   if(!career&&teamId===undefined&&startYear<=1948&&endYear>=1920)throw new QueryError('Year ranges overlapping 1920–1948 are unavailable. Try all time.','HISTORICAL_RANGE_UNAVAILABLE',422);
   const wantsPitching=/\b(?:pitchers?|pitching|allowed)\b/.test(text);
   const wantsHitting=/\b(?:hitters?|batters?|batting|hitting)\b/.test(text);
-  const metric=METRICS.find(x=>x.pattern.test(text));
+  const formula=findFormula(text);
+  if(formula&&/[()]/.test(prompt.normalize('NFKD')))throw new QueryError('Write formulas as a flat sum or difference without parentheses.');
+  const metric=formula?.operands[0].metric??METRICS.find(x=>x.pattern.test(text));
   if(!metric)throw new QueryError('Choose a supported batting or pitching statistic.');
+  if(formula&&(career||startYear<2000))throw new QueryError('Use seasons from 2000 onward for formulas. Earlier component coverage has not been verified.','FORMULA_SCOPE_UNAVAILABLE',422);
   if(career&&metric.rate&&metric.key!=='ops')throw new QueryError('All-time rates currently support OPS. Use a year range for other rates.','UNSUPPORTED_CAREER_RATE',422);
-  const group=metric.group??(wantsPitching?'pitching':'hitting');
+  const requestedGroup=wantsPitching?'pitching':wantsHitting?'hitting':undefined;
+  const formulaGroup=formula?.operands.find(term=>term.metric.group)?.metric.group;
+  const group=formula?requestedGroup??formulaGroup??'hitting':metric.group??requestedGroup??'hitting';
+  if(formula?.operands.some(term=>term.metric.group&&term.metric.group!==group))throw new QueryError('Use counting statistics from one group, either batting or pitching.');
+  if(formula&&group==='pitching'&&!wantsPitching&&formula.operands.some(term=>['homeRuns','hits'].includes(term.metric.key)))throw new QueryError('Specify pitching or allowed if hits or home runs in the formula are pitching totals.');
   if(career&&group==='pitching')throw new QueryError('All-time pitching coverage is incomplete. Use a year range.','UNSUPPORTED_CAREER_PITCHING',422);
   if(wantsPitching&&group!=='pitching')throw new QueryError('That statistic is supported for batting only.');
   if(wantsHitting&&group==='pitching')throw new QueryError('That statistic is supported for pitching only.');
-  text=text.replace(metric.pattern,' ');
-  if(METRICS.some(x=>x.pattern.test(text)))throw new QueryError('Use one statistic per category.');
+  text=formula?.remaining??text.replace(metric.pattern,' ');
+  if(METRICS.some(x=>x.pattern.test(text)))throw new QueryError('Use one statistic or join counting statistics with plus and minus.');
   if(group==='pitching'&&minPlateAppearances!==undefined||group==='hitting'&&minInningsPitched!==undefined)throw new QueryError('Use plate appearances for batting and innings for pitching.');
   if(metric.rate&&(group==='hitting'?minPlateAppearances===undefined:minInningsPitched===undefined))throw new QueryError(`Rate statistics require an explicit minimum ${group==='hitting'?'plate appearances':'innings pitched'}.`);
   const direction: 'asc'|'desc' = /\b(?:lowest|fewest|least)\b/.test(text)?'asc':/\b(?:most|highest)\b/.test(text)?'desc':metric.direction??'desc';
   const residual=text.replace(/\b(?:the|top|mlb|major|league|baseball|regular|season|seasons|only|all|players?|hitters?|batters?|pitchers?|pitching|batting|hitting|most|highest|lowest|fewest|least|leaders?|rank|ranked|ranking|list|of|in|for|with|and|from|through|between|since|at|minimum|a|an|to|total|totals|by|allowed|while|playing)\b/g,' ').replace(/\s+/g,' ').trim();
   if(residual)throw new QueryError(`Unsupported or unclear words: “${residual.slice(0,100)}”. Use the examples or import a researched CSV.`);
-  const label=metric.label+(group==='pitching'&&['homeRuns','hits','baseOnBalls'].includes(metric.key)?' allowed':'');
+  const label=formula?(group==='pitching'?'pitching ':'')+formula.label:metric.label+(group==='pitching'&&['homeRuns','hits','baseOnBalls'].includes(metric.key)?' allowed':'');
   const period=career?'all time':startYear===endYear?String(startYear):`${startYear}–${endYear}`;
   const minimum=minPlateAppearances!==undefined?` Minimum ${minPlateAppearances} PA across the full period.`:minInningsPitched!==undefined?` Minimum ${minInningsPitched} innings across the full period.`:'';
   const minimumTitle=metric.rate?(minPlateAppearances!==undefined?` · ${minPlateAppearances.toLocaleString('en-US')} PA min`:minInningsPitched!==undefined?` · ${minInningsPitched.toLocaleString('en-US')} IP min`:''):'';
   const title=`${metric.rate?(direction==='asc'?'Lowest':'Highest'):(direction==='asc'?'Fewest':'Most')} ${label}${teamName?` for ${teamName}`:''}, ${period}${minimumTitle}`;
   const scope=career?'Official MLB career regular-season records, including MLB-recognized historical leagues.':`MLB regular season, ${period} inclusive.`;
-  return {prompt:prompt.trim(),metric:metric.key,group,label,startYear,endYear,direction,...(career?{career:true}:{}),...(teamId!==undefined?{teamId,teamName}:{}),...(minPlateAppearances!==undefined?{minPlateAppearances}:{}),...(minInningsPitched!==undefined?{minInningsPitched}:{}),title,description:`${scope} ${teamName?`Only statistics earned for ${teamName} in that period. Franchise relocations and former team names follow MLB team IDs.`:'All MLB teams.'}${minimum} ${direction==='asc'?'Lower':'Higher'} values rank first; equal values share a competition rank.`};
+  return {prompt:prompt.trim(),metric:metric.key,group,label,startYear,endYear,direction,...(career?{career:true}:{}),...(formula?{formula:formula.operands.map(term=>({metric:term.metric.key,weightMilli:term.weightMilli}))}:{}),...(teamId!==undefined?{teamId,teamName}:{}),...(minPlateAppearances!==undefined?{minPlateAppearances}:{}),...(minInningsPitched!==undefined?{minInningsPitched}:{}),title,description:`${scope} ${teamName?`Only statistics earned for ${teamName} in that period. Franchise relocations and former team names follow MLB team IDs.`:'All MLB teams.'}${minimum} ${formula?`Formula: ${label}. `:''}${direction==='asc'?'Lower':'Higher'} values rank first; equal values share a competition rank.`};
 }
