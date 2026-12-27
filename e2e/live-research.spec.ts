@@ -97,7 +97,7 @@ test('a new weighted formula builds a playable top 500', async ({ page, request 
   const cutoff = ranked[499];
   const cutoffRank = ranked.findIndex((row: typeof cutoff) => row.score === cutoff.score) + 1;
 
-  await page.getByLabel('Scoring limit', { exact: true }).selectOption('500');
+  await page.getByRole('combobox', { name: 'Scoring limit', exact: true }).selectOption('500');
   await page.getByLabel('Your name', { exact: true }).fill('Formula verification');
   const created = page.waitForResponse(r => r.url().endsWith('/api/games') && r.request().method() === 'POST');
   await page.getByRole('button', { name: 'Create game', exact: true }).click();
