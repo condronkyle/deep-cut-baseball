@@ -1,4 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
+import careerWar from '../data/career-war-minus-hr.json' with { type: 'json' };
+import nonPlayoffWar from '../data/non-playoff-war-2026.json' with { type: 'json' };
+import free90 from '../data/free-90-club.json' with { type: 'json' };
 
 const namesakeList = [
   ['Billy Hamilton', '115386'],
@@ -140,41 +143,31 @@ test('the ready total fWAR category accepts separate seasons for the same player
   expect(second.guessedId).not.toBe(first.guessedId);
 });
 
-test('the ready career position-player WAR minus one-tenth of HR category scores the cutoff player', async ({ page, request }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Career Position-Player WAR − (HR × 0.1) through 2022', exact: true }).click();
-  await page.getByLabel('Scoring limit').selectOption('500');
-  await page.getByLabel('Your name', { exact: true }).fill('Host');
-  await page.getByRole('button', { name: 'Create game', exact: true }).click();
-  await expect(page).toHaveURL(/\?game=/);
-  await addLocalAndStart(page);
-  await page.getByRole('combobox', { name: 'MLB player' }).fill('Don Money');
-  await page.getByRole('button', { name: 'Submit guess', exact: true }).click();
-  await expect(page.locator('.game-log')).toContainText('Don Money');
-  const roomId = new URL(page.url()).searchParams.get('game');
-  const state = await request.get('/api/games/' + roomId).then(response => response.json());
-  expect(state.game.category.count).toBe(500);
-  expect(state.game.scoringLimit).toBe(500);
-  expect(state.game.answers).toBeUndefined();
-  expect(state.game.guesses[0]).toMatchObject({ name: 'Don Money', value: 18.9, points: 498, strike: false });
-});
-
-for (const title of ['The Free 90 Club (2017–2026)', '2026 WAR on Non-Playoff Teams (Nightly WAR)']) {
-  test(title + ' opens a 500-entry game and keeps answers private', async ({ page, request }) => {
+for (const { category, score, rank } of [
+  { category: careerWar, score: 19.08, rank: 499 },
+  { category: nonPlayoffWar, score: 0.08, rank: 498 },
+  { category: free90, score: 127, rank: 500 },
+]) {
+  test(category.title + ' scores the cutoff guess and keeps answers private', async ({ page, request }) => {
+    const cutoff = category.entries.at(-1)!;
     await page.goto('/');
-    await page.getByRole('button', { name: title, exact: true }).click();
+    await page.getByRole('button', { name: category.title, exact: true }).click();
     await page.getByLabel('Scoring limit').selectOption('500');
     await page.getByLabel('Your name', { exact: true }).fill('Host');
     await page.getByRole('button', { name: 'Create game', exact: true }).click();
     await expect(page).toHaveURL(/\?game=/);
     await addLocalAndStart(page);
+    await page.getByRole('combobox', { name: 'MLB player' }).fill(cutoff.name);
+    await page.getByRole('button', { name: 'Submit guess', exact: true }).click();
+    await expect(page.locator('.game-log')).toContainText(cutoff.name);
     const roomId = new URL(page.url()).searchParams.get('game');
     const state = await request.get('/api/games/' + roomId).then(response => response.json());
-    expect(state.game.category.title).toBe(title);
+    expect(state.game.category.title).toBe(category.title);
     expect(state.game.category.count).toBe(500);
     expect(state.game.scoringLimit).toBe(500);
     expect(state.game.answers).toBeUndefined();
     expect(state.game.category.entries).toBeUndefined();
+    expect(state.game.guesses[0]).toMatchObject({ name: cutoff.name, value: score, points: rank, strike: false });
   });
 }
 

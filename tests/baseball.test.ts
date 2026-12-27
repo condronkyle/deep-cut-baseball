@@ -118,25 +118,20 @@ test('the ready fWAR leaderboard verifies 500 distinct player-seasons and the pu
   assert(directory.get('122566')?.aliases?.includes('Tris Speaker'));
 });
 
-test('the career position-player WAR minus one-tenth of HR category contains 500 unique players through 2022', () => {
-  const list = getBuiltinCategories().find(category => category.id === 'career-position-player-war-minus-tenth-hr-1871-2022');
+test('the career position-player WAR minus one-tenth of HR category contains 500 unique players through 2026', () => {
+  const list = getBuiltinCategories().find(category => category.id === 'career-position-player-war-minus-tenth-hr-1871-2026');
   assert(list);
   assert.equal(list.guessFormat, undefined);
   const { entries } = list;
   const directory = new Map(getDirectory().map(player => [player.id, player.name]));
   assert.equal(entries.length, 500);
   assert.equal(new Set(entries.map(entry => entry.playerId)).size, 500);
-  assert.deepEqual(entries.slice(0, 3).map(({ name, value }) => [name, value]), [
-    ['Ty Cobb', 139.7], ['Tristram Speaker', 123.1], ['Honus Wagner', 120.7],
+  assert.deepEqual(entries.slice(-2).map(({ rank, value }) => [rank, value]), [
+    [499, 19.08], [499, 19.08],
   ]);
-  assert.deepEqual(entries.slice(-3).map(({ name, rank, value }) => [name, rank, value]), [
-    ['Al Bridwell', 498, 18.9], ['Curt Welch', 498, 18.9], ['Don Money', 498, 18.9],
-  ]);
-  assert.equal(entries.some(entry => entry.name === 'Jim Piersall'), false);
-  assert.equal(entries.some(entry => entry.name === 'Walter Johnson'), false);
-  assert.equal(entries.find(entry => entry.name === 'Babe Ruth')?.value, 91.3);
-  assert.equal(list.validation.checkedPlayers, 2240);
-  assert.equal(list.source.asOf, '2022-12-31');
+  assert.equal(list.validation.checkedPlayers, 21478);
+  assert.equal(list.source.asOf, '2026-11-06');
+  assert(list.source.urls.includes('https://www.baseball-reference.com/data/war_daily_bat.txt'));
   assert(list.source.urls.includes('https://sabr.org/lahman-database'));
   for (const [i, entry] of entries.entries()) {
     assert.equal(entry.name, directory.get(entry.playerId));
@@ -166,8 +161,8 @@ test('The Free 90 Club contains 500 ranked players from the ten completed season
   }
 });
 
-test('2026 non-playoff Nightly WAR has 500 players with consecutive positions and shared tie ranks', () => {
-  const category = getBuiltinCategories().find(list => list.id === 'non-playoff-nightly-war-2026');
+test('2026 non-playoff Baseball-Reference WAR has 500 players with consecutive positions and shared tie ranks', () => {
+  const category = getBuiltinCategories().find(list => list.id === 'non-playoff-bwar-2026');
   assert(category);
   const {entries} = category;
   assert.equal(entries.length, 500);
@@ -175,7 +170,10 @@ test('2026 non-playoff Nightly WAR has 500 players with consecutive positions an
   const directory = new Set(getDirectory().map(player => player.id));
   const cutoff = entries.at(-1);
   assert.equal(cutoff?.value, 0.08);
-  assert.equal(cutoff?.rank, entries.findIndex(entry => entry.value === 0.08) + 1);
+  assert.equal(cutoff?.rank, 498);
+  assert.equal(category.validation.checkedPlayers, 1472);
+  assert(category.source.urls.includes('https://www.baseball-reference.com/data/war_daily_bat.txt'));
+  assert(category.source.urls.includes('https://www.baseball-reference.com/data/war_daily_pitch.txt'));
   for (const [i, entry] of entries.entries()) {
     assert(directory.has(entry.playerId));
     const hundredths = Math.round(entry.value * 100);
