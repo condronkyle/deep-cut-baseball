@@ -1,0 +1,3530 @@
+{
+  "id": "top-500-total-fwar-seasons-1871-2026",
+  "title": "Top 500 total fWAR seasons",
+  "description": "FanGraphs Total WAR for completed major-league regular seasons, 1871–2026. Guess a player and year.",
+  "guessFormat": "player-season",
+  "source": {
+    "label": "FanGraphs Combined WAR",
+    "urls": [
+      "https://www.fangraphs.com/leaders/war",
+      "https://www.fangraphs.com/leaders/war?season=1884",
+      "https://www.fangraphs.com/leaders/war?season=1923",
+      "https://www.fangraphs.com/leaders/war?season=1977",
+      "https://www.fangraphs.com/leaders/war?season=1978",
+      "https://www.fangraphs.com/leaders/war?season=2004",
+      "https://www.fangraphs.com/leaders/war?season=2026"
+    ],
+    "asOf": "2026-12-27"
+  },
+  "validation": {
+    "status": "verified",
+    "checkedPlayers": 239,
+    "notes": [
+      "Checked 1,076 leading rows across 156 annual leaderboards. Each season was checked below the 7.7 fWAR cutoff.",
+      "Total WAR combines batting and FIP-based pitching WAR across all teams. Values use the published one-decimal precision.",
+      "Equal values share a rank. The 500-entry cutoff at 7.7 favors the most recent seasons, then the order shown on the year leaderboard."
+    ]
+  },
+  "entries": [
+    {
+      "playerId": "121578",
+      "name": "Babe Ruth",
+      "season": 1923,
+      "value": 14.7,
+      "rank": 1
+    },
+    {
+      "playerId": "121578",
+      "name": "Babe Ruth",
+      "season": 1921,
+      "value": 13.6,
+      "rank": 2
+    },
+    {
+      "playerId": "121578",
+      "name": "Babe Ruth",
+      "season": 1920,
+      "value": 13.2,
+      "rank": 3
+    },
+    {
+      "playerId": "121578",
+      "name": "Babe Ruth",
+      "season": 1927,
+      "value": 12.9,
+      "rank": 4
+    },
+    {
+      "playerId": "115688",
+      "name": "Guy Hecker",
+      "season": 1884,
+      "value": 12.8,
+      "rank": 5
+    },
+    {
+      "playerId": "111188",
+      "name": "Barry Bonds",
+      "season": 2002,
+      "value": 12.7,
+      "rank": 6
+    },
+    {
+      "playerId": "111188",
+      "name": "Barry Bonds",
+      "season": 2001,
+      "value": 12.5,
+      "rank": 7
+    },
+    {
+      "playerId": "114680",
+      "name": "Lou Gehrig",
+      "season": 1927,
+      "value": 12.4,
+      "rank": 8
+    },
+    {
+      "playerId": "121578",
+      "name": "Babe Ruth",
+      "season": 1924,
+      "value": 12.3,
+      "rank": 9
+    },
+    {
+      "playerId": "116156",
+      "name": "Rogers Hornsby",
+      "season": 1924,
+      "value": 12.2,
+      "rank": 10
+    },
+    {
+      "playerId": "111188",
+      "name": "Barry Bonds",
+      "season": 2004,
+      "value": 11.9,
+      "rank": 11
+    },
+    {
+      "playerId": "121578",
+      "name": "Babe Ruth",
+      "season": 1926,
+      "value": 11.8,
+      "rank": 12
+    },
+    {
+      "playerId": "123784",
+      "name": "Honus Wagner",
+      "season": 1908,
+      "value": 11.8,
+      "rank": 12
+    },
+    {
+      "playerId": "117073",
+      "name": "Silver King",
+      "season": 1888,
+      "value": 11.8,
+      "rank": 12
+    },
+    {
+      "playerId": "118377",
+      "name": "Pedro Martínez",
+      "season": 1999,
+      "value": 11.6,
+      "rank": 15
+    },
+    {
+      "playerId": "112008",
+      "name": "Steve Carlton",
+      "season": 1972,
+      "value": 11.6,
+      "rank": 15
+    },
+    {
+      "playerId": "124341",
+      "name": "Ted Williams",
+      "season": 1946,
+      "value": 11.6,
+      "rank": 15
+    },
+    {
+      "playerId": "113313",
+      "name": "Jim Devlin",
+      "season": 1876,
+      "value": 11.6,
+      "rank": 15
+    },
+    {
+      "playerId": "118258",
+      "name": "Mickey Mantle",
+      "season": 1956,
+      "value": 11.5,
+      "rank": 19
+    },
+    {
+      "playerId": "124341",
+      "name": "Ted Williams",
+      "season": 1942,
+      "value": 11.5,
+      "rank": 19
+    },
+    {
+      "playerId": "112431",
+      "name": "Ty Cobb",
+      "season": 1917,
+      "value": 11.5,
+      "rank": 19
+    },
+    {
+      "playerId": "120919",
+      "name": "Toad Ramsey",
+      "season": 1886,
+      "value": 11.5,
+      "rank": 19
+    },
+    {
+      "playerId": "118258",
+      "name": "Mickey Mantle",
+      "season": 1957,
+      "value": 11.4,
+      "rank": 23
+    },
+    {
+      "playerId": "114756",
+      "name": "Bob Gibson",
+      "season": 1970,
+      "value": 11.3,
+      "rank": 24
+    },
+    {
+      "playerId": "114367",
+      "name": "Jimmie Foxx",
+      "season": 1932,
+      "value": 11.3,
+      "rank": 24
+    },
+    {
+      "playerId": "592450",
+      "name": "Aaron Judge",
+      "season": 2024,
+      "value": 11.2,
+      "rank": 26
+    },
+    {
+      "playerId": "116522",
+      "name": "Fergie Jenkins",
+      "season": 1971,
+      "value": 11.2,
+      "rank": 26
+    },
+    {
+      "playerId": "116888",
+      "name": "Tim Keefe",
+      "season": 1883,
+      "value": 11.2,
+      "rank": 26
+    },
+    {
+      "playerId": "592450",
+      "name": "Aaron Judge",
+      "season": 2022,
+      "value": 11.1,
+      "rank": 29
+    },
+    {
+      "playerId": "124650",
+      "name": "Carl Yastrzemski",
+      "season": 1967,
+      "value": 11.1,
+      "rank": 29
+    },
+    {
+      "playerId": "116156",
+      "name": "Rogers Hornsby",
+      "season": 1921,
+      "value": 11.1,
+      "rank": 29
+    },
+    {
+      "playerId": "111672",
+      "name": "Charlie Buffinton",
+      "season": 1884,
+      "value": 11.1,
+      "rank": 29
+    },
+    {
+      "playerId": "124221",
+      "name": "Jim Whitney",
+      "season": 1883,
+      "value": 11.1,
+      "rank": 29
+    },
+    {
+      "playerId": "119371",
+      "name": "Joe Morgan",
+      "season": 1975,
+      "value": 11,
+      "rank": 34
+    },
+    {
+      "playerId": "119602",
+      "name": "Stan Musial",
+      "season": 1948,
+      "value": 11,
+      "rank": 34
+    },
+    {
+      "playerId": "124341",
+      "name": "Ted Williams",
+      "season": 1941,
+      "value": 11,
+      "rank": 34
+    },
+    {
+      "playerId": "116156",
+      "name": "Rogers Hornsby",
+      "season": 1929,
+      "value": 11,
+      "rank": 34
+    },
+    {
+      "playerId": "112431",
+      "name": "Ty Cobb",
+      "season": 1911,
+      "value": 11,
+      "rank": 34
+    },
+    {
+      "playerId": "120919",
+      "name": "Toad Ramsey",
+      "season": 1887,
+      "value": 11,
+      "rank": 34
+    },
+    {
+      "playerId": "111272",
+      "name": "Lou Boudreau",
+      "season": 1948,
+      "value": 10.9,
+      "rank": 40
+    },
+    {
+      "playerId": "112388",
+      "name": "Roger Clemens",
+      "season": 1997,
+      "value": 10.8,
+      "rank": 41
+    },
+    {
+      "playerId": "111126",
+      "name": "Bert Blyleven",
+      "season": 1973,
+      "value": 10.8,
+      "rank": 41
+    },
+    {
+      "playerId": "118422",
+      "name": "Christy Mathewson",
+      "season": 1908,
+      "value": 10.8,
+      "rank": 41
+    },
+    {
+      "playerId": "123784",
+      "name": "Honus Wagner",
+      "season": 1905,
+      "value": 10.8,
+      "rank": 41
+    },
+    {
+      "playerId": "112369",
+      "name": "John Clarkson",
+      "season": 1887,
+      "value": 10.8,
+      "rank": 41
+    },
+    {
+      "playerId": "118495",
+      "name": "Willie Mays",
+      "season": 1965,
+      "value": 10.7,
+      "rank": 46
+    },
+    {
+      "playerId": "114680",
+      "name": "Lou Gehrig",
+      "season": 1934,
+      "value": 10.7,
+      "rank": 46
+    },
+    {
+      "playerId": "121578",
+      "name": "Babe Ruth",
+      "season": 1931,
+      "value": 10.7,
+      "rank": 46
+    },
+    {
+      "playerId": "121578",
+      "name": "Babe Ruth",
+      "season": 1930,
+      "value": 10.7,
+      "rank": 46
+    },
+    {
+      "playerId": "116156",
+      "name": "Rogers Hornsby",
+      "season": 1925,
+      "value": 10.7,
+      "rank": 46
+    },
+    {
+      "playerId": "691718",
+      "name": "Pete Crow-Armstrong",
+      "season": 2026,
+      "value": 10.6,
+      "rank": 51
+    },
+    {
+      "playerId": "121222",
+      "name": "Cal Ripken Jr.",
+      "season": 1991,
+      "value": 10.6,
+      "rank": 51
+    },
+    {
+      "playerId": "122566",
+      "name": "Tristram Speaker",
+      "season": 1912,
+      "value": 10.6,
+      "rank": 51
+    },
+    {
+      "playerId": "677951",
+      "name": "Bobby Witt Jr.",
+      "season": 2024,
+      "value": 10.5,
+      "rank": 54
+    },
+    {
+      "playerId": "111188",
+      "name": "Barry Bonds",
+      "season": 1993,
+      "value": 10.5,
+      "rank": 54
+    },
+    {
+      "playerId": "117277",
+      "name": "Sandy Koufax",
+      "season": 1965,
+      "value": 10.5,
+      "rank": 54
+    },
+    {
+      "playerId": "118495",
+      "name": "Willie Mays",
+      "season": 1964,
+      "value": 10.5,
+      "rank": 54
+    },
+    {
+      "playerId": "118495",
+      "name": "Willie Mays",
+      "season": 1962,
+      "value": 10.5,
+      "rank": 54
+    },
+    {
+      "playerId": "121578",
+      "name": "Babe Ruth",
+      "season": 1928,
+      "value": 10.5,
+      "rank": 54
+    },
+    {
+      "playerId": "116156",
+      "name": "Rogers Hornsby",
+      "season": 1922,
+      "value": 10.5,
+      "rank": 54
+    },
+    {
+      "playerId": "116156",
+      "name": "Rogers Hornsby",
+      "season": 1927,
+      "value": 10.4,
+      "rank": 61
+    },
+    {
+      "playerId": "116635",
+      "name": "Walter Johnson",
+      "season": 1912,
+      "value": 10.4,
+      "rank": 61
+    },
+    {
+      "playerId": "116369",
+      "name": "William Hutchinson",
+      "season": 1892,
+      "value": 10.4,
+      "rank": 61
+    },
+    {
+      "playerId": "118258",
+      "name": "Mickey Mantle",
+      "season": 1961,
+      "value": 10.3,
+      "rank": 64
+    },
+    {
+      "playerId": "118495",
+      "name": "Willie Mays",
+      "season": 1954,
+      "value": 10.3,
+      "rank": 64
+    },
+    {
+      "playerId": "124341",
+      "name": "Ted Williams",
+      "season": 1947,
+      "value": 10.3,
+      "rank": 64
+    },
+    {
+      "playerId": "112431",
+      "name": "Ty Cobb",
+      "season": 1910,
+      "value": 10.3,
+      "rank": 64
+    },
+    {
+      "playerId": "605141",
+      "name": "Mookie Betts",
+      "season": 2018,
+      "value": 10.2,
+      "rank": 68
+    },
+    {
+      "playerId": "111188",
+      "name": "Barry Bonds",
+      "season": 2003,
+      "value": 10.2,
+      "rank": 68
+    },
+    {
+      "playerId": "115749",
+      "name": "Rickey Henderson",
+      "season": 1990,
+      "value": 10.2,
+      "rank": 68
+    },
+    {
+      "playerId": "112090",
+      "name": "Norm Cash",
+      "season": 1961,
+      "value": 10.2,
+      "rank": 68
+    },
+    {
+      "playerId": "116369",
+      "name": "William Hutchinson",
+      "season": 1890,
+      "value": 10.2,
+      "rank": 68
+    },
+    {
+      "playerId": "112072",
+      "name": "Bob Caruthers",
+      "season": 1887,
+      "value": 10.2,
+      "rank": 68
+    },
+    {
+      "playerId": "123034",
+      "name": "Charlie Sweeney",
+      "season": 1884,
+      "value": 10.2,
+      "rank": 68
+    },
+    {
+      "playerId": "113630",
+      "name": "Fred Dunlap",
+      "season": 1884,
+      "value": 10.2,
+      "rank": 68
+    },
+    {
+      "playerId": "545361",
+      "name": "Mike Trout",
+      "season": 2013,
+      "value": 10.1,
+      "rank": 76
+    },
+    {
+      "playerId": "545361",
+      "name": "Mike Trout",
+      "season": 2012,
+      "value": 10.1,
+      "rank": 76
+    },
+    {
+      "playerId": "112072",
+      "name": "Bob Caruthers",
+      "season": 1886,
+      "value": 10.1,
+      "rank": 76
+    },
+    {
+      "playerId": "112369",
+      "name": "John Clarkson",
+      "season": 1885,
+      "value": 10.1,
+      "rank": 76
+    },
+    {
+      "playerId": "119489",
+      "name": "Tony Mullane",
+      "season": 1884,
+      "value": 10.1,
+      "rank": 76
+    },
+    {
+      "playerId": "592450",
+      "name": "Aaron Judge",
+      "season": 2025,
+      "value": 10,
+      "rank": 81
+    },
+    {
+      "playerId": "121347",
+      "name": "Alex Rodriguez",
+      "season": 2002,
+      "value": 10,
+      "rank": 81
+    },
+    {
+      "playerId": "111554",
+      "name": "Kevin Brown",
+      "season": 1998,
+      "value": 10,
+      "rank": 81
+    },
+    {
+      "playerId": "112506",
+      "name": "Eddie Collins Sr.",
+      "season": 1909,
+      "value": 10,
+      "rank": 81
+    },
+    {
+      "playerId": "120867",
+      "name": "Old Hoss Radbourn",
+      "season": 1884,
+      "value": 10,
+      "rank": 81
+    },
+    {
+      "playerId": "116615",
+      "name": "Randy Johnson",
+      "season": 2001,
+      "value": 9.9,
+      "rank": 86
+    },
+    {
+      "playerId": "122544",
+      "name": "Sammy Sosa",
+      "season": 2001,
+      "value": 9.9,
+      "rank": 86
+    },
+    {
+      "playerId": "111188",
+      "name": "Barry Bonds",
+      "season": 1990,
+      "value": 9.9,
+      "rank": 86
+    },
+    {
+      "playerId": "124341",
+      "name": "Ted Williams",
+      "season": 1949,
+      "value": 9.9,
+      "rank": 86
+    },
+    {
+      "playerId": "122280",
+      "name": "George Sisler",
+      "season": 1920,
+      "value": 9.9,
+      "rank": 86
+    },
+    {
+      "playerId": "116860",
+      "name": "Benny Kauff",
+      "season": 1914,
+      "value": 9.9,
+      "rank": 86
+    },
+    {
+      "playerId": "116635",
+      "name": "Walter Johnson",
+      "season": 1910,
+      "value": 9.9,
+      "rank": 86
+    },
+    {
+      "playerId": "112369",
+      "name": "John Clarkson",
+      "season": 1889,
+      "value": 9.9,
+      "rank": 86
+    },
+    {
+      "playerId": "457763",
+      "name": "Buster Posey",
+      "season": 2012,
+      "value": 9.8,
+      "rank": 94
+    },
+    {
+      "playerId": "121222",
+      "name": "Cal Ripken Jr.",
+      "season": 1984,
+      "value": 9.8,
+      "rank": 94
+    },
+    {
+      "playerId": "124721",
+      "name": "Robin Yount",
+      "season": 1982,
+      "value": 9.8,
+      "rank": 94
+    },
+    {
+      "playerId": "114756",
+      "name": "Bob Gibson",
+      "season": 1969,
+      "value": 9.8,
+      "rank": 94
+    },
+    {
+      "playerId": "118495",
+      "name": "Willie Mays",
+      "season": 1963,
+      "value": 9.8,
+      "rank": 94
+    },
+    {
+      "playerId": "118258",
+      "name": "Mickey Mantle",
+      "season": 1955,
+      "value": 9.8,
+      "rank": 94
+    },
+    {
+      "playerId": "119602",
+      "name": "Stan Musial",
+      "season": 1943,
+      "value": 9.8,
+      "rank": 94
+    },
+    {
+      "playerId": "114367",
+      "name": "Jimmie Foxx",
+      "season": 1933,
+      "value": 9.8,
+      "rank": 94
+    },
+    {
+      "playerId": "121578",
+      "name": "Babe Ruth",
+      "season": 1919,
+      "value": 9.8,
+      "rank": 94
+    },
+    {
+      "playerId": "116635",
+      "name": "Walter Johnson",
+      "season": 1916,
+      "value": 9.8,
+      "rank": 94
+    },
+    {
+      "playerId": "112431",
+      "name": "Ty Cobb",
+      "season": 1915,
+      "value": 9.8,
+      "rank": 94
+    },
+    {
+      "playerId": "117059",
+      "name": "Matt Kilroy",
+      "season": 1886,
+      "value": 9.8,
+      "rank": 94
+    },
+    {
+      "playerId": "113313",
+      "name": "Jim Devlin",
+      "season": 1877,
+      "value": 9.8,
+      "rank": 94
+    },
+    {
+      "playerId": "134181",
+      "name": "Adrian Beltré",
+      "season": 2004,
+      "value": 9.7,
+      "rank": 107
+    },
+    {
+      "playerId": "115135",
+      "name": "Ken Griffey Jr.",
+      "season": 1996,
+      "value": 9.7,
+      "rank": 107
+    },
+    {
+      "playerId": "115749",
+      "name": "Rickey Henderson",
+      "season": 1985,
+      "value": 9.7,
+      "rank": 107
+    },
+    {
+      "playerId": "114947",
+      "name": "Dwight Gooden",
+      "season": 1985,
+      "value": 9.7,
+      "rank": 107
+    },
+    {
+      "playerId": "113935",
+      "name": "Darrell Evans",
+      "season": 1973,
+      "value": 9.7,
+      "rank": 107
+    },
+    {
+      "playerId": "121961",
+      "name": "Tom Seaver",
+      "season": 1971,
+      "value": 9.7,
+      "rank": 107
+    },
+    {
+      "playerId": "110533",
+      "name": "Ernie Banks",
+      "season": 1959,
+      "value": 9.7,
+      "rank": 107
+    },
+    {
+      "playerId": "118495",
+      "name": "Willie Mays",
+      "season": 1958,
+      "value": 9.7,
+      "rank": 107
+    },
+    {
+      "playerId": "124341",
+      "name": "Ted Williams",
+      "season": 1957,
+      "value": 9.7,
+      "rank": 107
+    },
+    {
+      "playerId": "113376",
+      "name": "Joe DiMaggio",
+      "season": 1941,
+      "value": 9.7,
+      "rank": 107
+    },
+    {
+      "playerId": "114448",
+      "name": "Frankie Frisch",
+      "season": 1927,
+      "value": 9.7,
+      "rank": 107
+    },
+    {
+      "playerId": "116156",
+      "name": "Rogers Hornsby",
+      "season": 1920,
+      "value": 9.7,
+      "rank": 107
+    },
+    {
+      "playerId": "112506",
+      "name": "Eddie Collins Sr.",
+      "season": 1910,
+      "value": 9.7,
+      "rank": 107
+    },
+    {
+      "playerId": "112431",
+      "name": "Ty Cobb",
+      "season": 1909,
+      "value": 9.7,
+      "rank": 107
+    },
+    {
+      "playerId": "123784",
+      "name": "Honus Wagner",
+      "season": 1909,
+      "value": 9.7,
+      "rank": 107
+    },
+    {
+      "playerId": "123878",
+      "name": "Ed Walsh",
+      "season": 1908,
+      "value": 9.7,
+      "rank": 107
+    },
+    {
+      "playerId": "121347",
+      "name": "Alex Rodriguez",
+      "season": 2007,
+      "value": 9.6,
+      "rank": 123
+    },
+    {
+      "playerId": "116615",
+      "name": "Randy Johnson",
+      "season": 2000,
+      "value": 9.6,
+      "rank": 123
+    },
+    {
+      "playerId": "111188",
+      "name": "Barry Bonds",
+      "season": 1992,
+      "value": 9.6,
+      "rank": 123
+    },
+    {
+      "playerId": "120475",
+      "name": "Rico Petrocelli",
+      "season": 1969,
+      "value": 9.6,
+      "rank": 123
+    },
+    {
+      "playerId": "121314",
+      "name": "Jackie Robinson",
+      "season": 1949,
+      "value": 9.6,
+      "rank": 123
+    },
+    {
+      "playerId": "114680",
+      "name": "Lou Gehrig",
+      "season": 1936,
+      "value": 9.6,
+      "rank": 123
+    },
+    {
+      "playerId": "114680",
+      "name": "Lou Gehrig",
+      "season": 1930,
+      "value": 9.6,
+      "rank": 123
+    },
+    {
+      "playerId": "114680",
+      "name": "Lou Gehrig",
+      "season": 1928,
+      "value": 9.6,
+      "rank": 123
+    },
+    {
+      "playerId": "492581",
+      "name": "Bullet Rogan",
+      "season": 1925,
+      "value": 9.6,
+      "rank": 123
+    },
+    {
+      "playerId": "110127",
+      "name": "Grover Alexander",
+      "season": 1917,
+      "value": 9.6,
+      "rank": 123
+    },
+    {
+      "playerId": "123784",
+      "name": "Honus Wagner",
+      "season": 1906,
+      "value": 9.6,
+      "rank": 123
+    },
+    {
+      "playerId": "453056",
+      "name": "Jacoby Ellsbury",
+      "season": 2011,
+      "value": 9.5,
+      "rank": 134
+    },
+    {
+      "playerId": "116615",
+      "name": "Randy Johnson",
+      "season": 2004,
+      "value": 9.5,
+      "rank": 134
+    },
+    {
+      "playerId": "405395",
+      "name": "Albert Pujols",
+      "season": 2003,
+      "value": 9.5,
+      "rank": 134
+    },
+    {
+      "playerId": "121347",
+      "name": "Alex Rodriguez",
+      "season": 2000,
+      "value": 9.5,
+      "rank": 134
+    },
+    {
+      "playerId": "116615",
+      "name": "Randy Johnson",
+      "season": 1995,
+      "value": 9.5,
+      "rank": 134
+    },
+    {
+      "playerId": "119371",
+      "name": "Joe Morgan",
+      "season": 1976,
+      "value": 9.5,
+      "rank": 134
+    },
+    {
+      "playerId": "119371",
+      "name": "Joe Morgan",
+      "season": 1973,
+      "value": 9.5,
+      "rank": 134
+    },
+    {
+      "playerId": "121697",
+      "name": "Ron Santo",
+      "season": 1967,
+      "value": 9.5,
+      "rank": 134
+    },
+    {
+      "playerId": "123671",
+      "name": "Arky Vaughan",
+      "season": 1935,
+      "value": 9.5,
+      "rank": 134
+    },
+    {
+      "playerId": "116156",
+      "name": "Rogers Hornsby",
+      "season": 1917,
+      "value": 9.5,
+      "rank": 134
+    },
+    {
+      "playerId": "110127",
+      "name": "Grover Alexander",
+      "season": 1915,
+      "value": 9.5,
+      "rank": 134
+    },
+    {
+      "playerId": "660271",
+      "name": "Shohei Ohtani",
+      "season": 2025,
+      "value": 9.4,
+      "rank": 145
+    },
+    {
+      "playerId": "545361",
+      "name": "Mike Trout",
+      "season": 2018,
+      "value": 9.4,
+      "rank": 145
+    },
+    {
+      "playerId": "594798",
+      "name": "Jacob deGrom",
+      "season": 2018,
+      "value": 9.4,
+      "rank": 145
+    },
+    {
+      "playerId": "118377",
+      "name": "Pedro Martínez",
+      "season": 2000,
+      "value": 9.4,
+      "rank": 145
+    },
+    {
+      "playerId": "121836",
+      "name": "Mike Schmidt",
+      "season": 1974,
+      "value": 9.4,
+      "rank": 145
+    },
+    {
+      "playerId": "117414",
+      "name": "Nap Lajoie",
+      "season": 1906,
+      "value": 9.4,
+      "rank": 145
+    },
+    {
+      "playerId": "112233",
+      "name": "Jack Chesbro",
+      "season": 1904,
+      "value": 9.4,
+      "rank": 145
+    },
+    {
+      "playerId": "114552",
+      "name": "Pud Galvin",
+      "season": 1884,
+      "value": 9.4,
+      "rank": 145
+    },
+    {
+      "playerId": "547180",
+      "name": "Bryce Harper",
+      "season": 2015,
+      "value": 9.3,
+      "rank": 153
+    },
+    {
+      "playerId": "545361",
+      "name": "Mike Trout",
+      "season": 2015,
+      "value": 9.3,
+      "rank": 153
+    },
+    {
+      "playerId": "121811",
+      "name": "Curt Schilling",
+      "season": 2002,
+      "value": 9.3,
+      "rank": 153
+    },
+    {
+      "playerId": "110987",
+      "name": "Craig Biggio",
+      "season": 1997,
+      "value": 9.3,
+      "rank": 153
+    },
+    {
+      "playerId": "124650",
+      "name": "Carl Yastrzemski",
+      "season": 1968,
+      "value": 9.3,
+      "rank": 153
+    },
+    {
+      "playerId": "114055",
+      "name": "Bob Feller",
+      "season": 1946,
+      "value": 9.3,
+      "rank": 153
+    },
+    {
+      "playerId": "119602",
+      "name": "Stan Musial",
+      "season": 1944,
+      "value": 9.3,
+      "rank": 153
+    },
+    {
+      "playerId": "112506",
+      "name": "Eddie Collins Sr.",
+      "season": 1915,
+      "value": 9.3,
+      "rank": 153
+    },
+    {
+      "playerId": "122566",
+      "name": "Tristram Speaker",
+      "season": 1914,
+      "value": 9.3,
+      "rank": 153
+    },
+    {
+      "playerId": "116432",
+      "name": "Joe Jackson",
+      "season": 1911,
+      "value": 9.3,
+      "rank": 153
+    },
+    {
+      "playerId": "117414",
+      "name": "Nap Lajoie",
+      "season": 1910,
+      "value": 9.3,
+      "rank": 153
+    },
+    {
+      "playerId": "122859",
+      "name": "Scott Stratton",
+      "season": 1890,
+      "value": 9.3,
+      "rank": 153
+    },
+    {
+      "playerId": "114346",
+      "name": "Dave Foutz",
+      "season": 1886,
+      "value": 9.3,
+      "rank": 153
+    },
+    {
+      "playerId": "120867",
+      "name": "Old Hoss Radbourn",
+      "season": 1883,
+      "value": 9.3,
+      "rank": 153
+    },
+    {
+      "playerId": "660271",
+      "name": "Shohei Ohtani",
+      "season": 2022,
+      "value": 9.2,
+      "rank": 167
+    },
+    {
+      "playerId": "121347",
+      "name": "Alex Rodriguez",
+      "season": 2003,
+      "value": 9.2,
+      "rank": 167
+    },
+    {
+      "playerId": "114739",
+      "name": "Jason Giambi",
+      "season": 2001,
+      "value": 9.2,
+      "rank": 167
+    },
+    {
+      "playerId": "121347",
+      "name": "Alex Rodriguez",
+      "season": 1996,
+      "value": 9.2,
+      "rank": 167
+    },
+    {
+      "playerId": "111188",
+      "name": "Barry Bonds",
+      "season": 1996,
+      "value": 9.2,
+      "rank": 167
+    },
+    {
+      "playerId": "112388",
+      "name": "Roger Clemens",
+      "season": 1988,
+      "value": 9.2,
+      "rank": 167
+    },
+    {
+      "playerId": "121836",
+      "name": "Mike Schmidt",
+      "season": 1977,
+      "value": 9.2,
+      "rank": 167
+    },
+    {
+      "playerId": "110849",
+      "name": "Johnny Bench",
+      "season": 1972,
+      "value": 9.2,
+      "rank": 167
+    },
+    {
+      "playerId": "118659",
+      "name": "Sam McDowell",
+      "season": 1969,
+      "value": 9.2,
+      "rank": 167
+    },
+    {
+      "playerId": "119602",
+      "name": "Stan Musial",
+      "season": 1949,
+      "value": 9.2,
+      "rank": 167
+    },
+    {
+      "playerId": "123784",
+      "name": "Honus Wagner",
+      "season": 1907,
+      "value": 9.2,
+      "rank": 167
+    },
+    {
+      "playerId": "111524",
+      "name": "Dan Brouthers",
+      "season": 1892,
+      "value": 9.2,
+      "rank": 167
+    },
+    {
+      "playerId": "663728",
+      "name": "Cal Raleigh",
+      "season": 2025,
+      "value": 9.1,
+      "rank": 179
+    },
+    {
+      "playerId": "660670",
+      "name": "Ronald Acuña Jr.",
+      "season": 2023,
+      "value": 9.1,
+      "rank": 179
+    },
+    {
+      "playerId": "121347",
+      "name": "Alex Rodriguez",
+      "season": 2005,
+      "value": 9.1,
+      "rank": 179
+    },
+    {
+      "playerId": "123833",
+      "name": "Larry Walker",
+      "season": 1997,
+      "value": 9.1,
+      "rank": 179
+    },
+    {
+      "playerId": "120536",
+      "name": "Mike Piazza",
+      "season": 1997,
+      "value": 9.1,
+      "rank": 179
+    },
+    {
+      "playerId": "111437",
+      "name": "George Brett",
+      "season": 1980,
+      "value": 9.1,
+      "rank": 179
+    },
+    {
+      "playerId": "119786",
+      "name": "Phil Niekro",
+      "season": 1978,
+      "value": 9.1,
+      "rank": 179
+    },
+    {
+      "playerId": "115228",
+      "name": "Ron Guidry",
+      "season": 1978,
+      "value": 9.1,
+      "rank": 179
+    },
+    {
+      "playerId": "114756",
+      "name": "Bob Gibson",
+      "season": 1968,
+      "value": 9.1,
+      "rank": 179
+    },
+    {
+      "playerId": "121461",
+      "name": "Al Rosen",
+      "season": 1953,
+      "value": 9.1,
+      "rank": 179
+    },
+    {
+      "playerId": "114680",
+      "name": "Lou Gehrig",
+      "season": 1931,
+      "value": 9.1,
+      "rank": 179
+    },
+    {
+      "playerId": "116635",
+      "name": "Walter Johnson",
+      "season": 1913,
+      "value": 9.1,
+      "rank": 179
+    },
+    {
+      "playerId": "116432",
+      "name": "Joe Jackson",
+      "season": 1912,
+      "value": 9.1,
+      "rank": 179
+    },
+    {
+      "playerId": "112431",
+      "name": "Ty Cobb",
+      "season": 1912,
+      "value": 9.1,
+      "rank": 179
+    },
+    {
+      "playerId": "110480",
+      "name": "Home Run Baker",
+      "season": 1912,
+      "value": 9.1,
+      "rank": 179
+    },
+    {
+      "playerId": "121409",
+      "name": "Scott Rolen",
+      "season": 2004,
+      "value": 9,
+      "rank": 194
+    },
+    {
+      "playerId": "116615",
+      "name": "Randy Johnson",
+      "season": 1999,
+      "value": 9,
+      "rank": 194
+    },
+    {
+      "playerId": "115135",
+      "name": "Ken Griffey Jr.",
+      "season": 1997,
+      "value": 9,
+      "rank": 194
+    },
+    {
+      "playerId": "122477",
+      "name": "John Smoltz",
+      "season": 1996,
+      "value": 9,
+      "rank": 194
+    },
+    {
+      "playerId": "113686",
+      "name": "Lenny Dykstra",
+      "season": 1990,
+      "value": 9,
+      "rank": 194
+    },
+    {
+      "playerId": "121836",
+      "name": "Mike Schmidt",
+      "season": 1980,
+      "value": 9,
+      "rank": 194
+    },
+    {
+      "playerId": "116522",
+      "name": "Fergie Jenkins",
+      "season": 1970,
+      "value": 9,
+      "rank": 194
+    },
+    {
+      "playerId": "118495",
+      "name": "Willie Mays",
+      "season": 1955,
+      "value": 9,
+      "rank": 194
+    },
+    {
+      "playerId": "121314",
+      "name": "Jackie Robinson",
+      "season": 1951,
+      "value": 9,
+      "rank": 194
+    },
+    {
+      "playerId": "119739",
+      "name": "Hal Newhouser",
+      "season": 1946,
+      "value": 9,
+      "rank": 194
+    },
+    {
+      "playerId": "122806",
+      "name": "Snuffy Stirnweiss",
+      "season": 1944,
+      "value": 9,
+      "rank": 194
+    },
+    {
+      "playerId": "113376",
+      "name": "Joe DiMaggio",
+      "season": 1937,
+      "value": 9,
+      "rank": 194
+    },
+    {
+      "playerId": "115705",
+      "name": "Harry Heilmann",
+      "season": 1923,
+      "value": 9,
+      "rank": 194
+    },
+    {
+      "playerId": "112506",
+      "name": "Eddie Collins Sr.",
+      "season": 1913,
+      "value": 9,
+      "rank": 194
+    },
+    {
+      "playerId": "123784",
+      "name": "Honus Wagner",
+      "season": 1904,
+      "value": 9,
+      "rank": 194
+    },
+    {
+      "playerId": "118726",
+      "name": "John McGraw",
+      "season": 1899,
+      "value": 9,
+      "rank": 194
+    },
+    {
+      "playerId": "124692",
+      "name": "Cy Young",
+      "season": 1896,
+      "value": 9,
+      "rank": 194
+    },
+    {
+      "playerId": "660271",
+      "name": "Shohei Ohtani",
+      "season": 2024,
+      "value": 8.9,
+      "rank": 211
+    },
+    {
+      "playerId": "660271",
+      "name": "Shohei Ohtani",
+      "season": 2023,
+      "value": 8.9,
+      "rank": 211
+    },
+    {
+      "playerId": "114935",
+      "name": "Luis Gonzalez",
+      "season": 2001,
+      "value": 8.9,
+      "rank": 211
+    },
+    {
+      "playerId": "111188",
+      "name": "Barry Bonds",
+      "season": 1997,
+      "value": 8.9,
+      "rank": 211
+    },
+    {
+      "playerId": "111153",
+      "name": "Wade Boggs",
+      "season": 1987,
+      "value": 8.9,
+      "rank": 211
+    },
+    {
+      "playerId": "121145",
+      "name": "J.R. Richard",
+      "season": 1979,
+      "value": 8.9,
+      "rank": 211
+    },
+    {
+      "playerId": "114333",
+      "name": "George Foster",
+      "season": 1977,
+      "value": 8.9,
+      "rank": 211
+    },
+    {
+      "playerId": "124650",
+      "name": "Carl Yastrzemski",
+      "season": 1970,
+      "value": 8.9,
+      "rank": 211
+    },
+    {
+      "playerId": "116439",
+      "name": "Reggie Jackson",
+      "season": 1969,
+      "value": 8.9,
+      "rank": 211
+    },
+    {
+      "playerId": "110001",
+      "name": "Hank Aaron",
+      "season": 1961,
+      "value": 8.9,
+      "rank": 211
+    },
+    {
+      "playerId": "123479",
+      "name": "Dizzy Trout",
+      "season": 1944,
+      "value": 8.9,
+      "rank": 211
+    },
+    {
+      "playerId": "116156",
+      "name": "Rogers Hornsby",
+      "season": 1928,
+      "value": 8.9,
+      "rank": 211
+    },
+    {
+      "playerId": "122825",
+      "name": "George Stone",
+      "season": 1906,
+      "value": 8.9,
+      "rank": 211
+    },
+    {
+      "playerId": "117414",
+      "name": "Nap Lajoie",
+      "season": 1901,
+      "value": 8.9,
+      "rank": 211
+    },
+    {
+      "playerId": "123162",
+      "name": "Billy Taylor",
+      "season": 1884,
+      "value": 8.9,
+      "rank": 211
+    },
+    {
+      "playerId": "111153",
+      "name": "Wade Boggs",
+      "season": 1985,
+      "value": 8.8,
+      "rank": 226
+    },
+    {
+      "playerId": "112008",
+      "name": "Steve Carlton",
+      "season": 1982,
+      "value": 8.8,
+      "rank": 226
+    },
+    {
+      "playerId": "112008",
+      "name": "Steve Carlton",
+      "season": 1980,
+      "value": 8.8,
+      "rank": 226
+    },
+    {
+      "playerId": "121961",
+      "name": "Tom Seaver",
+      "season": 1970,
+      "value": 8.8,
+      "rank": 226
+    },
+    {
+      "playerId": "118258",
+      "name": "Mickey Mantle",
+      "season": 1958,
+      "value": 8.8,
+      "rank": 226
+    },
+    {
+      "playerId": "122488",
+      "name": "Duke Snider",
+      "season": 1953,
+      "value": 8.8,
+      "rank": 226
+    },
+    {
+      "playerId": "122806",
+      "name": "Snuffy Stirnweiss",
+      "season": 1945,
+      "value": 8.8,
+      "rank": 226
+    },
+    {
+      "playerId": "114367",
+      "name": "Jimmie Foxx",
+      "season": 1934,
+      "value": 8.8,
+      "rank": 226
+    },
+    {
+      "playerId": "113990",
+      "name": "Cy Falkenberg",
+      "season": 1914,
+      "value": 8.8,
+      "rank": 226
+    },
+    {
+      "playerId": "117414",
+      "name": "Nap Lajoie",
+      "season": 1904,
+      "value": 8.8,
+      "rank": 226
+    },
+    {
+      "playerId": "116528",
+      "name": "Hughie Jennings",
+      "season": 1896,
+      "value": 8.8,
+      "rank": 226
+    },
+    {
+      "playerId": "114552",
+      "name": "Pud Galvin",
+      "season": 1883,
+      "value": 8.8,
+      "rank": 226
+    },
+    {
+      "playerId": "592450",
+      "name": "Aaron Judge",
+      "season": 2017,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "545361",
+      "name": "Mike Trout",
+      "season": 2016,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "518626",
+      "name": "Josh Donaldson",
+      "season": 2015,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "425844",
+      "name": "Zack Greinke",
+      "season": 2009,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "450314",
+      "name": "Ben Zobrist",
+      "season": 2009,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "405395",
+      "name": "Albert Pujols",
+      "season": 2008,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "113889",
+      "name": "Darin Erstad",
+      "season": 2000,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "111153",
+      "name": "Wade Boggs",
+      "season": 1988,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "121597",
+      "name": "Nolan Ryan Jr.",
+      "season": 1973,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "119371",
+      "name": "Joe Morgan",
+      "season": 1972,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "121697",
+      "name": "Ron Santo",
+      "season": 1964,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "110533",
+      "name": "Ernie Banks",
+      "season": 1958,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "118416",
+      "name": "Eddie Mathews",
+      "season": 1953,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "119739",
+      "name": "Hal Newhouser",
+      "season": 1945,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "114967",
+      "name": "Joe Gordon",
+      "season": 1942,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "121578",
+      "name": "Babe Ruth",
+      "season": 1932,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "123878",
+      "name": "Ed Walsh",
+      "season": 1910,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "122034",
+      "name": "Cy Seymour",
+      "season": 1905,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "123921",
+      "name": "John Ward",
+      "season": 1879,
+      "value": 8.7,
+      "rank": 238
+    },
+    {
+      "playerId": "477132",
+      "name": "Clayton Kershaw",
+      "season": 2015,
+      "value": 8.6,
+      "rank": 257
+    },
+    {
+      "playerId": "408234",
+      "name": "Miguel Cabrera",
+      "season": 2013,
+      "value": 8.6,
+      "rank": 257
+    },
+    {
+      "playerId": "136770",
+      "name": "J.D. Drew",
+      "season": 2004,
+      "value": 8.6,
+      "rank": 257
+    },
+    {
+      "playerId": "118040",
+      "name": "Fred Lynn",
+      "season": 1979,
+      "value": 8.6,
+      "rank": 257
+    },
+    {
+      "playerId": "111986",
+      "name": "Rod Carew",
+      "season": 1977,
+      "value": 8.6,
+      "rank": 257
+    },
+    {
+      "playerId": "119371",
+      "name": "Joe Morgan",
+      "season": 1974,
+      "value": 8.6,
+      "rank": 257
+    },
+    {
+      "playerId": "117277",
+      "name": "Sandy Koufax",
+      "season": 1963,
+      "value": 8.6,
+      "rank": 257
+    },
+    {
+      "playerId": "119602",
+      "name": "Stan Musial",
+      "season": 1951,
+      "value": 8.6,
+      "rank": 257
+    },
+    {
+      "playerId": "119602",
+      "name": "Stan Musial",
+      "season": 1946,
+      "value": 8.6,
+      "rank": 257
+    },
+    {
+      "playerId": "116106",
+      "name": "Tommy Holmes",
+      "season": 1945,
+      "value": 8.6,
+      "rank": 257
+    },
+    {
+      "playerId": "820313",
+      "name": "Ray Brown",
+      "season": 1940,
+      "value": 8.6,
+      "rank": 257
+    },
+    {
+      "playerId": "120117",
+      "name": "Mel Ott",
+      "season": 1938,
+      "value": 8.6,
+      "rank": 257
+    },
+    {
+      "playerId": "114680",
+      "name": "Lou Gehrig",
+      "season": 1935,
+      "value": 8.6,
+      "rank": 257
+    },
+    {
+      "playerId": "122566",
+      "name": "Tristram Speaker",
+      "season": 1923,
+      "value": 8.6,
+      "rank": 257
+    },
+    {
+      "playerId": "122566",
+      "name": "Tristram Speaker",
+      "season": 1920,
+      "value": 8.6,
+      "rank": 257
+    },
+    {
+      "playerId": "122566",
+      "name": "Tristram Speaker",
+      "season": 1913,
+      "value": 8.6,
+      "rank": 257
+    },
+    {
+      "playerId": "123517",
+      "name": "Terry Turner",
+      "season": 1906,
+      "value": 8.6,
+      "rank": 257
+    },
+    {
+      "playerId": "136880",
+      "name": "Roy Halladay",
+      "season": 2011,
+      "value": 8.5,
+      "rank": 274
+    },
+    {
+      "playerId": "111188",
+      "name": "Barry Bonds",
+      "season": 1998,
+      "value": 8.5,
+      "rank": 274
+    },
+    {
+      "playerId": "118743",
+      "name": "Mark McGwire",
+      "season": 1998,
+      "value": 8.5,
+      "rank": 274
+    },
+    {
+      "playerId": "112388",
+      "name": "Roger Clemens",
+      "season": 1991,
+      "value": 8.5,
+      "rank": 274
+    },
+    {
+      "playerId": "121222",
+      "name": "Cal Ripken Jr.",
+      "season": 1983,
+      "value": 8.5,
+      "rank": 274
+    },
+    {
+      "playerId": "117875",
+      "name": "Mickey Lolich",
+      "season": 1971,
+      "value": 8.5,
+      "rank": 274
+    },
+    {
+      "playerId": "118495",
+      "name": "Willie Mays",
+      "season": 1966,
+      "value": 8.5,
+      "rank": 274
+    },
+    {
+      "playerId": "121697",
+      "name": "Ron Santo",
+      "season": 1966,
+      "value": 8.5,
+      "rank": 274
+    },
+    {
+      "playerId": "121283",
+      "name": "Robin Roberts",
+      "season": 1953,
+      "value": 8.5,
+      "rank": 274
+    },
+    {
+      "playerId": "124341",
+      "name": "Ted Williams",
+      "season": 1948,
+      "value": 8.5,
+      "rank": 274
+    },
+    {
+      "playerId": "113376",
+      "name": "Joe DiMaggio",
+      "season": 1939,
+      "value": 8.5,
+      "rank": 274
+    },
+    {
+      "playerId": "123671",
+      "name": "Arky Vaughan",
+      "season": 1938,
+      "value": 8.5,
+      "rank": 274
+    },
+    {
+      "playerId": "114682",
+      "name": "Charlie Gehringer",
+      "season": 1934,
+      "value": 8.5,
+      "rank": 274
+    },
+    {
+      "playerId": "116635",
+      "name": "Walter Johnson",
+      "season": 1915,
+      "value": 8.5,
+      "rank": 274
+    },
+    {
+      "playerId": "123784",
+      "name": "Honus Wagner",
+      "season": 1912,
+      "value": 8.5,
+      "rank": 274
+    },
+    {
+      "playerId": "123767",
+      "name": "Rube Waddell",
+      "season": 1904,
+      "value": 8.5,
+      "rank": 274
+    },
+    {
+      "playerId": "124221",
+      "name": "Jim Whitney",
+      "season": 1882,
+      "value": 8.5,
+      "rank": 274
+    },
+    {
+      "playerId": "477132",
+      "name": "Clayton Kershaw",
+      "season": 2014,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "285078",
+      "name": "Josh Hamilton",
+      "season": 2010,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "434378",
+      "name": "Justin Verlander",
+      "season": 2009,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "405395",
+      "name": "Albert Pujols",
+      "season": 2009,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "431151",
+      "name": "David Wright",
+      "season": 2007,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "407578",
+      "name": "Mark Prior",
+      "season": 2003,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "118377",
+      "name": "Pedro Martínez",
+      "season": 1997,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "115135",
+      "name": "Ken Griffey Jr.",
+      "season": 1993,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "115749",
+      "name": "Rickey Henderson",
+      "season": 1989,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "112388",
+      "name": "Roger Clemens",
+      "season": 1987,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "121941",
+      "name": "Mike Scott",
+      "season": 1986,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "114947",
+      "name": "Dwight Gooden",
+      "season": 1984,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "112061",
+      "name": "Gary Carter",
+      "season": 1982,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "111119",
+      "name": "Vida Blue",
+      "season": 1971,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "117277",
+      "name": "Sandy Koufax",
+      "season": 1966,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "110001",
+      "name": "Hank Aaron",
+      "season": 1963,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "120266",
+      "name": "Camilo Pascual",
+      "season": 1959,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "118495",
+      "name": "Willie Mays",
+      "season": 1957,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "124341",
+      "name": "Ted Williams",
+      "season": 1954,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "114680",
+      "name": "Lou Gehrig",
+      "season": 1937,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "114367",
+      "name": "Jimmie Foxx",
+      "season": 1935,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "112854",
+      "name": "Joe Cronin",
+      "season": 1930,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "110127",
+      "name": "Grover Alexander",
+      "season": 1916,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "116860",
+      "name": "Benny Kauff",
+      "season": 1915,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "118422",
+      "name": "Christy Mathewson",
+      "season": 1905,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "123784",
+      "name": "Honus Wagner",
+      "season": 1903,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "118817",
+      "name": "Sadie McMahon",
+      "season": 1890,
+      "value": 8.4,
+      "rank": 291
+    },
+    {
+      "playerId": "608324",
+      "name": "Alex Bregman",
+      "season": 2019,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "545361",
+      "name": "Mike Trout",
+      "season": 2014,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "461314",
+      "name": "Matt Kemp",
+      "season": 2011,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "408045",
+      "name": "Joe Mauer",
+      "season": 2009,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "435263",
+      "name": "Brian McCann",
+      "season": 2008,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "113744",
+      "name": "Jim Edmonds",
+      "season": 2004,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "115732",
+      "name": "Todd Helton",
+      "season": 2000,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "111153",
+      "name": "Wade Boggs",
+      "season": 1989,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "111437",
+      "name": "George Brett",
+      "season": 1985,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "111437",
+      "name": "George Brett",
+      "season": 1979,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "121836",
+      "name": "Mike Schmidt",
+      "season": 1976,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "118659",
+      "name": "Sam McDowell",
+      "season": 1965,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "118495",
+      "name": "Willie Mays",
+      "season": 1961,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "118495",
+      "name": "Willie Mays",
+      "season": 1960,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "118416",
+      "name": "Eddie Mathews",
+      "season": 1959,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "122488",
+      "name": "Duke Snider",
+      "season": 1954,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "115201",
+      "name": "Lefty Grove",
+      "season": 1930,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "492581",
+      "name": "Bullet Rogan",
+      "season": 1922,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "112506",
+      "name": "Eddie Collins Sr.",
+      "season": 1914,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "124535",
+      "name": "Joe Wood",
+      "season": 1912,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "112506",
+      "name": "Eddie Collins Sr.",
+      "season": 1912,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "118422",
+      "name": "Christy Mathewson",
+      "season": 1910,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "113218",
+      "name": "Ed Delahanty",
+      "season": 1899,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "115386",
+      "name": "Billy Hamilton",
+      "season": 1894,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "111524",
+      "name": "Dan Brouthers",
+      "season": 1886,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "122077",
+      "name": "Dupee Shaw",
+      "season": 1884,
+      "value": 8.3,
+      "rank": 318
+    },
+    {
+      "playerId": "665742",
+      "name": "Juan Soto",
+      "season": 2024,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "453286",
+      "name": "Max Scherzer",
+      "season": 2018,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "400284",
+      "name": "Chase Utley",
+      "season": 2009,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "400284",
+      "name": "Chase Utley",
+      "season": 2008,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "136267",
+      "name": "Troy Glaus",
+      "season": 2000,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "112388",
+      "name": "Roger Clemens",
+      "season": 1998,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "121811",
+      "name": "Curt Schilling",
+      "season": 1997,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "123608",
+      "name": "John Valentin",
+      "season": 1995,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "112388",
+      "name": "Roger Clemens",
+      "season": 1990,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "121961",
+      "name": "Tom Seaver",
+      "season": 1975,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "120438",
+      "name": "Gaylord Perry",
+      "season": 1972,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "122685",
+      "name": "Willie Stargell",
+      "season": 1971,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "120404",
+      "name": "Tony Perez",
+      "season": 1970,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "121311",
+      "name": "Frank Robinson",
+      "season": 1966,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "110157",
+      "name": "Dick Allen",
+      "season": 1964,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "121311",
+      "name": "Frank Robinson",
+      "season": 1962,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "110001",
+      "name": "Hank Aaron",
+      "season": 1959,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "111272",
+      "name": "Lou Boudreau",
+      "season": 1944,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "114367",
+      "name": "Jimmie Foxx",
+      "season": 1938,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "118904",
+      "name": "Joe Medwick",
+      "season": 1937,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "115096",
+      "name": "Hank Greenberg",
+      "season": 1937,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "123203",
+      "name": "Bill Terry",
+      "season": 1930,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "122280",
+      "name": "George Sisler",
+      "season": 1922,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "116528",
+      "name": "Hughie Jennings",
+      "season": 1895,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "120022",
+      "name": "Tip O'Neill",
+      "season": 1887,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "117059",
+      "name": "Matt Kilroy",
+      "season": 1887,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "112369",
+      "name": "John Clarkson",
+      "season": 1886,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "118419",
+      "name": "Bobby Mathews",
+      "season": 1885,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "112589",
+      "name": "Roger Connor",
+      "season": 1885,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "113000",
+      "name": "Hugh Daily",
+      "season": 1884,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "122558",
+      "name": "Al Spalding",
+      "season": 1874,
+      "value": 8.2,
+      "rank": 344
+    },
+    {
+      "playerId": "457705",
+      "name": "Andrew McCutchen",
+      "season": 2013,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "430832",
+      "name": "José Bautista",
+      "season": 2011,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "405395",
+      "name": "Albert Pujols",
+      "season": 2006,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "119976",
+      "name": "John Olerud",
+      "season": 1998,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "118120",
+      "name": "Greg Maddux",
+      "season": 1998,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "121811",
+      "name": "Curt Schilling",
+      "season": 1998,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "117197",
+      "name": "Chuck Knoblauch",
+      "season": 1996,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "119976",
+      "name": "John Olerud",
+      "season": 1993,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "122430",
+      "name": "Lonnie Smith",
+      "season": 1989,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "112345",
+      "name": "Will Clark",
+      "season": 1989,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "119720",
+      "name": "Graig Nettles",
+      "season": 1976,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "111126",
+      "name": "Bert Blyleven",
+      "season": 1974,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "116522",
+      "name": "Fergie Jenkins",
+      "season": 1969,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "121301",
+      "name": "Brooks Robinson",
+      "season": 1964,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "110001",
+      "name": "Hank Aaron",
+      "season": 1962,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "117072",
+      "name": "Ralph Kiner",
+      "season": 1947,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "492568",
+      "name": "Josh Gibson",
+      "season": 1943,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "114680",
+      "name": "Lou Gehrig",
+      "season": 1932,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "120117",
+      "name": "Mel Ott",
+      "season": 1932,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "816489",
+      "name": "Nip Winters",
+      "season": 1924,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "492581",
+      "name": "Bullet Rogan",
+      "season": 1923,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "112506",
+      "name": "Eddie Collins Sr.",
+      "season": 1920,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "124692",
+      "name": "Cy Young",
+      "season": 1904,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "119761",
+      "name": "Kid Nichols",
+      "season": 1890,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "112072",
+      "name": "Bob Caruthers",
+      "season": 1885,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "117504",
+      "name": "Terry Larkin",
+      "season": 1878,
+      "value": 8.1,
+      "rank": 375
+    },
+    {
+      "playerId": "677951",
+      "name": "Bobby Witt Jr.",
+      "season": 2025,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "660271",
+      "name": "Shohei Ohtani",
+      "season": 2021,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "120044",
+      "name": "Magglio Ordonez",
+      "season": 2007,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "110432",
+      "name": "Jeff Bagwell",
+      "season": 1997,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "121206",
+      "name": "Jose Rijo",
+      "season": 1993,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "121665",
+      "name": "Ryne Sandberg",
+      "season": 1984,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "110849",
+      "name": "Johnny Bench",
+      "season": 1974,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "110157",
+      "name": "Dick Allen",
+      "season": 1972,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "112455",
+      "name": "Rocky Colavito",
+      "season": 1961,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "114696",
+      "name": "Jim Gentile",
+      "season": 1961,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "114087",
+      "name": "Wes Ferrell",
+      "season": 1935,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "124412",
+      "name": "Hack Wilson",
+      "season": 1930,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "114367",
+      "name": "Jimmie Foxx",
+      "season": 1929,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "120117",
+      "name": "Mel Ott",
+      "season": 1929,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "116635",
+      "name": "Walter Johnson",
+      "season": 1917,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "122566",
+      "name": "Tristram Speaker",
+      "season": 1916,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "116635",
+      "name": "Walter Johnson",
+      "season": 1914,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "118422",
+      "name": "Christy Mathewson",
+      "season": 1903,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "124692",
+      "name": "Cy Young",
+      "season": 1901,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "116528",
+      "name": "Hughie Jennings",
+      "season": 1898,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "114346",
+      "name": "Dave Foutz",
+      "season": 1887,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "121171",
+      "name": "Lee Richmond",
+      "season": 1880,
+      "value": 8,
+      "rank": 401
+    },
+    {
+      "playerId": "683002",
+      "name": "Gunnar Henderson",
+      "season": 2024,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "608324",
+      "name": "Alex Bregman",
+      "season": 2018,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "456030",
+      "name": "Dustin Pedroia",
+      "season": 2011,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "434158",
+      "name": "Curtis Granderson",
+      "season": 2007,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "429713",
+      "name": "Grady Sizemore",
+      "season": 2006,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "116662",
+      "name": "Andruw Jones",
+      "season": 2005,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "282656",
+      "name": "Ben Sheets",
+      "season": 2004,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "116615",
+      "name": "Randy Johnson",
+      "season": 2002,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "121347",
+      "name": "Alex Rodriguez",
+      "season": 1998,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "118120",
+      "name": "Greg Maddux",
+      "season": 1997,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "118120",
+      "name": "Greg Maddux",
+      "season": 1995,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "117687",
+      "name": "Dennis Leonard",
+      "season": 1977,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "121836",
+      "name": "Mike Schmidt",
+      "season": 1975,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "124543",
+      "name": "Wilbur Wood",
+      "season": 1971,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "110849",
+      "name": "Johnny Bench",
+      "season": 1970,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "118605",
+      "name": "Willie McCovey",
+      "season": 1969,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "118416",
+      "name": "Eddie Mathews",
+      "season": 1963,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "118416",
+      "name": "Eddie Mathews",
+      "season": 1954,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "120117",
+      "name": "Mel Ott",
+      "season": 1936,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "122240",
+      "name": "Al Simmons",
+      "season": 1931,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "122240",
+      "name": "Al Simmons",
+      "season": 1929,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "110480",
+      "name": "Home Run Baker",
+      "season": 1913,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "113312",
+      "name": "Art Devlin",
+      "season": 1906,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "124692",
+      "name": "Cy Young",
+      "season": 1905,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "124692",
+      "name": "Cy Young",
+      "season": 1902,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "110497",
+      "name": "Lady Baldwin",
+      "season": 1886,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "115688",
+      "name": "Guy Hecker",
+      "season": 1885,
+      "value": 7.9,
+      "rank": 423
+    },
+    {
+      "playerId": "641355",
+      "name": "Cody Bellinger",
+      "season": 2019,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "596019",
+      "name": "Francisco Lindor",
+      "season": 2018,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "477132",
+      "name": "Clayton Kershaw",
+      "season": 2013,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "477132",
+      "name": "Clayton Kershaw",
+      "season": 2011,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "453311",
+      "name": "Tim Lincecum",
+      "season": 2009,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "282332",
+      "name": "CC Sabathia",
+      "season": 2008,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "136860",
+      "name": "Carlos Beltrán",
+      "season": 2006,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "405395",
+      "name": "Albert Pujols",
+      "season": 2004,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "121347",
+      "name": "Alex Rodriguez",
+      "season": 2001,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "111214",
+      "name": "Bret Boone",
+      "season": 2001,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "110432",
+      "name": "Jeff Bagwell",
+      "season": 1999,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "118120",
+      "name": "Greg Maddux",
+      "season": 1996,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "110432",
+      "name": "Jeff Bagwell",
+      "season": 1994,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "111188",
+      "name": "Barry Bonds",
+      "season": 1991,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "115108",
+      "name": "Mike Greenwell",
+      "season": 1988,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "115222",
+      "name": "Pedro Guerrero",
+      "season": 1985,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "112008",
+      "name": "Steve Carlton",
+      "season": 1983,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "121836",
+      "name": "Mike Schmidt",
+      "season": 1981,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "115749",
+      "name": "Rickey Henderson",
+      "season": 1980,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "124448",
+      "name": "Dave Winfield",
+      "season": 1979,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "115130",
+      "name": "Bobby Grich",
+      "season": 1973,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "112153",
+      "name": "Cesar Cedeno",
+      "season": 1972,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "110533",
+      "name": "Ernie Banks",
+      "season": 1955,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "119176",
+      "name": "Minnie Minoso",
+      "season": 1954,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "121314",
+      "name": "Jackie Robinson",
+      "season": 1952,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "119602",
+      "name": "Stan Musial",
+      "season": 1952,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "117072",
+      "name": "Ralph Kiner",
+      "season": 1949,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "119739",
+      "name": "Hal Newhouser",
+      "season": 1944,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "112431",
+      "name": "Ty Cobb",
+      "season": 1916,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "118422",
+      "name": "Christy Mathewson",
+      "season": 1909,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "118726",
+      "name": "John McGraw",
+      "season": 1898,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "116926",
+      "name": "Joe Kelley",
+      "season": 1896,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "122807",
+      "name": "Jack Stivetts",
+      "season": 1890,
+      "value": 7.8,
+      "rank": 450
+    },
+    {
+      "playerId": "518692",
+      "name": "Freddie Freeman",
+      "season": 2023,
+      "value": 7.7,
+      "rank": 483
+    },
+    {
+      "playerId": "592885",
+      "name": "Christian Yelich",
+      "season": 2018,
+      "value": 7.7,
+      "rank": 483
+    },
+    {
+      "playerId": "514888",
+      "name": "Jose Altuve",
+      "season": 2017,
+      "value": 7.7,
+      "rank": 483
+    },
+    {
+      "playerId": "519242",
+      "name": "Chris Sale",
+      "season": 2017,
+      "value": 7.7,
+      "rank": 483
+    },
+    {
+      "playerId": "408307",
+      "name": "Carl Crawford",
+      "season": 2010,
+      "value": 7.7,
+      "rank": 483
+    },
+    {
+      "playerId": "204020",
+      "name": "Lance Berkman",
+      "season": 2008,
+      "value": 7.7,
+      "rank": 483
+    },
+    {
+      "playerId": "405395",
+      "name": "Albert Pujols",
+      "season": 2007,
+      "value": 7.7,
+      "rank": 483
+    },
+    {
+      "playerId": "400284",
+      "name": "Chase Utley",
+      "season": 2007,
+      "value": 7.7,
+      "rank": 483
+    },
+    {
+      "playerId": "405395",
+      "name": "Albert Pujols",
+      "season": 2005,
+      "value": 7.7,
+      "rank": 483
+    },
+    {
+      "playerId": "114739",
+      "name": "Jason Giambi",
+      "season": 2000,
+      "value": 7.7,
+      "rank": 483
+    },
+    {
+      "playerId": "116662",
+      "name": "Andruw Jones",
+      "season": 2000,
+      "value": 7.7,
+      "rank": 483
+    },
+    {
+      "playerId": "110432",
+      "name": "Jeff Bagwell",
+      "season": 1996,
+      "value": 7.7,
+      "rank": 483
+    },
+    {
+      "playerId": "111188",
+      "name": "Barry Bonds",
+      "season": 1995,
+      "value": 7.7,
+      "rank": 483
+    },
+    {
+      "playerId": "118120",
+      "name": "Greg Maddux",
+      "season": 1994,
+      "value": 7.7,
+      "rank": 483
+    },
+    {
+      "playerId": "123437",
+      "name": "Alan Trammell",
+      "season": 1987,
+      "value": 7.7,
+      "rank": 483
+    },
+    {
+      "playerId": "111153",
+      "name": "Wade Boggs",
+      "season": 1986,
+      "value": 7.7,
+      "rank": 483
+    },
+    {
+      "playerId": "111153",
+      "name": "Wade Boggs",
+      "season": 1983,
+      "value": 7.7,
+      "rank": 483
+    },
+    {
+      "playerId": "121140",
+      "name": "Jim Rice",
+      "season": 1978,
+      "value": 7.7,
+      "rank": 483
+    }
+  ]
+}
