@@ -77,6 +77,48 @@ test('fetches the complete player pool and ignores auxiliary tie rows',async()=>
   const c=await generateCategory('home runs since 2000',{fetcher,now:new Date('2026-12-24T00:00:00Z')});
   assert.equal(c.entries.length,12);assert.equal(new Set(c.entries.map(x=>x.playerId)).size,12);
 });
+function formulaFixture(mismatch = false, missing = false): typeof fetch {
+  const rows = Array.from({ length: 13 }, (_, i) => ({
+    player: { id: 100 + i, fullName: `Formula Player ${i}` },
+    stat: { homeRuns: i < 2 ? 10 : i === 12 ? 50 : 9, baseOnBalls: i === 1 ? 3 : 1,
+      hitByPitch: i === 1 ? 1 : 0, plateAppearances: i === 12 ? 99 : 100 },
+  }));
+  return async input => {
+    const url = new URL(String(input));
+    if (url.pathname === '/api/v1/stats') {
+      assert.equal(url.searchParams.get('sortStat'), 'homeRuns');
+      assert.equal(url.searchParams.get('teamIds'), '147');
+      const offset = Number(url.searchParams.get('offset'));
+      const splits = structuredClone(rows.slice(offset, offset + 5));
+      if (missing && offset === 0) Reflect.deleteProperty(splits[0].stat, 'hitByPitch');
+      return Response.json({ stats: [{ totalSplits: rows.length, splits }] });
+    }
+    const id = Number(url.pathname.split('/')[4]);
+    const stat = { ...rows.find(row => row.player.id === id)!.stat };
+    if (mismatch) { stat.baseOnBalls += 2; stat.hitByPitch += 1; }
+    return Response.json({ stats: [{ splits: [
+      { season: '2024', team: { id: 147 }, stat: { ...stat, homeRuns: stat.homeRuns - 2, plateAppearances: stat.plateAppearances - 35 } },
+      { season: '2024', team: { id: 147 }, stat: { homeRuns: 2, baseOnBalls: 0, hitByPitch: 0, plateAppearances: 35 } },
+      { season: '2024', team: { id: 121 }, stat: { ...stat, homeRuns: 300 } },
+      { season: '2024', stat: { ...stat, homeRuns: stat.homeRuns + 300 } },
+    ] }] });
+  };
+}
+const formulaPrompt = 'Yankees most home runs + 0.1 times walks minus 0.2 times HBP from 2014 to 2024, minimum 100 PA';
+test('ranks the entire qualified team pool with exact formula ties and private samples', async () => {
+  const category = await generateCategory(formulaPrompt, { fetcher: formulaFixture() });
+  assert.equal(category.entries.length, 12);
+  assert.deepEqual(category.entries.slice(0, 3).map(({ value, rank }) => [value, rank]),
+    [[10.1, 1], [10.1, 1], [9.1, 3]]);
+  assert.equal(category.validation.checkedPlayers, 3);
+  assert.match(category.validation.notes.join(' '), /each formula component/);
+  assert.doesNotMatch(category.validation.notes.join(' '), /Formula Player/);
+  assert(category.source.urls.every(url => !url.includes('/people/')));
+});
+test('rejects missing formula inputs and discrepancies that cancel in the final score', async () => {
+  await assert.rejects(generateCategory(formulaPrompt, { fetcher: formulaFixture(false, true) }), /missing.*hitByPitch/i);
+  await assert.rejects(generateCategory(formulaPrompt, { fetcher: formulaFixture(true) }), /formula components.*disagree/i);
+});
 test('built-in lists contain real unique players and truthful evidence',()=>{
   const lists=getBuiltinCategories().filter(category=>category.query?.metric!==undefined);assert(lists.length>=8);assert(getDirectory().length>6000);
   for(const c of lists){assert(c.entries.length>100&&c.entries.length<=500);assert.equal(new Set(c.entries.map(x=>x.playerId)).size,c.entries.length);assert(c.validation.checkedPlayers>=3);assert(c.source.urls.every(x=>x.startsWith('https://statsapi.mlb.com/')));}

@@ -1,5 +1,5 @@
 import type {Category,DirectoryPlayer,Entry} from './types.ts';
-import {parseQuery,QueryError} from './query.ts';
+import {FORMULA_SCALE,parseQuery,QueryError} from './query.ts';
 import type {QueryPlan} from './query.ts';
 import builtinData from '../data/builtins.json' with {type:'json'};
 import fwarData from '../data/fwar-seasons.json' with {type:'json'};
@@ -14,7 +14,7 @@ type Ratio={value:number;n:bigint;d:bigint};
 type Candidate={row:SourceRow;ratio:Ratio};
 function validName(value:unknown):value is string{return typeof value==='string'&&Boolean(value.trim())&&value.length<=100;}
 const API='https://statsapi.mlb.com/api/v1/';
-const FIELDS='stats,type,displayName,group,totalSplits,splits,season,player,id,fullName,stat,homeRuns,hits,rbi,baseOnBalls,stolenBases,doubles,triples,runs,totalBases,strikeOuts,wins,saves,inningsPitched,outsPitched,outs,gamesStarted,atBats,plateAppearances,hitByPitch,sacFlies,earnedRuns,ops,obp,slg,team,numTeams';
+const FIELDS='stats,type,displayName,group,totalSplits,splits,season,player,id,fullName,stat,homeRuns,hits,rbi,baseOnBalls,stolenBases,caughtStealing,doubles,triples,runs,totalBases,strikeOuts,wins,saves,inningsPitched,outsPitched,outs,gamesStarted,atBats,plateAppearances,hitByPitch,sacFlies,earnedRuns,ops,obp,slg,team,numTeams';
 
 export class BaseballError extends Error {
   code:string;status:number;
@@ -22,7 +22,7 @@ export class BaseballError extends Error {
 }
 function count(stat:Stat,key:string):number {
   const value=stat[key];
-  if(typeof value!=='number'||!Number.isFinite(value)||!Number.isInteger(value)||value<0)throw new BaseballError(`MLB data has a missing or invalid ${key} value. No list was published.`);
+  if(typeof value!=='number'||!Number.isSafeInteger(value)||value<0)throw new BaseballError(`MLB data has a missing or invalid ${key} value. No list was published.`);
   return value;
 }
 function outs(stat:Stat):number {
@@ -31,7 +31,11 @@ function outs(stat:Stat):number {
   if(typeof stat.inningsPitched!=='string'||!/^\d+\.[012]$/.test(stat.inningsPitched))throw new BaseballError('MLB data has missing innings pitched. No list was published.');
   const [whole,part]=stat.inningsPitched.split('.').map(Number);return whole*3+part;
 }
-function ratio(stat:Stat,metric:string):Ratio {
+function ratio(stat:Stat,metric:string,formula?:QueryPlan['formula']):Ratio {
+  if(formula){
+    const n=formula.reduce((sum,term)=>sum+BigInt(count(stat,term.metric))*BigInt(term.weightMilli),0n);
+    return {value:Number(n)/FORMULA_SCALE,n,d:BigInt(FORMULA_SCALE)};
+  }
   let n:number,d=1;
   switch(metric){
     case 'avg':n=count(stat,'hits');d=count(stat,'atBats');break;
@@ -83,7 +87,7 @@ function annualTotal(rows:SourceRow[],plan:QueryPlan):Stat {
     selected.push(...picked.map(row=>row.stat!));
   }
   if(!selected.length)throw new BaseballError('A selected player could not be checked in MLB year-by-year data. No list was published.');
-  const keys=plan.career&&plan.metric==='ops'?['hits','atBats','baseOnBalls','totalBases','plateAppearances']:plan.metric==='avg'?['hits','atBats']:plan.metric==='obp'?['hits','baseOnBalls','hitByPitch','atBats','sacFlies']:plan.metric==='slg'?['totalBases','atBats']:plan.metric==='ops'?['hits','baseOnBalls','hitByPitch','atBats','sacFlies','totalBases']:plan.metric==='era'?['earnedRuns']:plan.metric==='whip'?['hits','baseOnBalls']:plan.metric==='strikeoutsPer9Inn'?['strikeOuts']:plan.metric==='inningsPitched'?[]:[plan.metric];
+  const keys=plan.formula?.map(term=>term.metric)??(plan.career&&plan.metric==='ops'?['hits','atBats','baseOnBalls','totalBases','plateAppearances']:plan.metric==='avg'?['hits','atBats']:plan.metric==='obp'?['hits','baseOnBalls','hitByPitch','atBats','sacFlies']:plan.metric==='slg'?['totalBases','atBats']:plan.metric==='ops'?['hits','baseOnBalls','hitByPitch','atBats','sacFlies','totalBases']:plan.metric==='era'?['earnedRuns']:plan.metric==='whip'?['hits','baseOnBalls']:plan.metric==='strikeoutsPer9Inn'?['strikeOuts']:plan.metric==='inningsPitched'?[]:[plan.metric]);
   if(plan.minPlateAppearances!==undefined)keys.push('plateAppearances');
   const total:Stat={};for(const key of new Set(keys))total[key]=selected.reduce((sum,stat)=>sum+count(stat,key),0);
   if(['era','whip','strikeoutsPer9Inn','inningsPitched'].includes(plan.metric)||plan.minInningsPitched!==undefined)total.outs=selected.reduce((sum,stat)=>sum+outs(stat),0);
@@ -98,7 +102,7 @@ export function getDirectory():DirectoryPlayer[]{return structuredClone(director
 
 export async function generateCategory(prompt:string,options?:{fetcher?:typeof fetch;now?:Date}):Promise<Category>{
   const now=options?.now??new Date();const plan=parseQuery(prompt,now.getUTCFullYear());
-  if(!plan.career&&!options?.fetcher){
+  if(!plan.career&&!plan.formula&&!options?.fetcher){
     const cached=(builtinData as Category[]).find(c=>c.query?.metric===plan.metric&&c.query?.group===plan.group&&c.query?.startYear===plan.startYear&&c.query?.endYear===plan.endYear&&plan.direction==='desc'&&plan.teamId===undefined&&plan.minInningsPitched===undefined&&plan.minPlateAppearances===undefined);
     if(cached)return structuredClone(cached);
   }
@@ -154,7 +158,7 @@ export async function generateCategory(prompt:string,options?:{fetcher?:typeof f
     if(seen.has(id))throw new BaseballError('MLB returned duplicate player totals. No list was published.');seen.add(id);
     if(!passesMinimum(row.stat,plan))continue;
     if(officialCareerOPS){const value=publishedOPS(row.stat);if(value)candidates.push({row,ratio:value});else missingOPS++;}
-    else if(rateIsDefined(row.stat,plan.metric))candidates.push({row,ratio:ratio(row.stat,plan.metric)});
+    else if(rateIsDefined(row.stat,plan.metric))candidates.push({row,ratio:ratio(row.stat,plan.metric,plan.formula)});
   }
   if(plan.career&&plan.group==='hitting'&&[492568,121578,110284].some(id=>!seen.has(id)))throw new BaseballError('MLB career data is missing a checked historical coverage anchor. No all-time list was published.','HISTORICAL_COVERAGE_FAILED');
   if(candidates.length<10)throw new QueryError(`Only ${candidates.length} players qualify. Use a wider interval or a lower minimum; games need at least 10 players.`,'TOO_FEW_PLAYERS',422);
@@ -184,12 +188,15 @@ export async function generateCategory(prompt:string,options?:{fetcher?:typeof f
       if(!direct?.stat||!directValue||compare(directValue,candidates[index].ratio)!==0||keys.some(key=>count(direct.stat!,key)!==count(aggregate,key)))throw new BaseballError(`MLB career sources disagree for ${entry.name}. No list was published.`);
       return {urls:[url,careerURL],name:entry.name,value:entry.value};
     }
-    const checked=ratio(total,plan.metric);
-    if(compare(checked,candidates[index].ratio)!==0||plan.minPlateAppearances!==undefined&&count(total,'plateAppearances')!==count(aggregate,'plateAppearances')||plan.minInningsPitched!==undefined&&outs(total)!==outs(aggregate))throw new BaseballError(`MLB aggregate and annual data disagree for ${entry.name}. No list was published.`);
+    if(plan.formula?.some(term=>count(total,term.metric)!==count(aggregate,term.metric)))throw new BaseballError('MLB aggregate and annual formula components disagree. No list was published.');
+    const checked=ratio(total,plan.metric,plan.formula);
+    if(compare(checked,candidates[index].ratio)!==0||plan.minPlateAppearances!==undefined&&count(total,'plateAppearances')!==count(aggregate,'plateAppearances')||plan.minInningsPitched!==undefined&&outs(total)!==outs(aggregate))throw new BaseballError('MLB aggregate and annual data disagree. No list was published.');
     return{urls:[url],name:entry.name,value:entry.value};
   }));
-  urls.push(...checks.flatMap(x=>x.urls));
-  const notes=[`Complete source pool: ${all.length} unique MLB players; ${candidates.length} meet the stated minimum and have a defined statistic.`,officialCareerOPS?`${checks.length} sampled players matched published per-player career OPS and independent annual PA, H, AB, BB and TB totals: ${checks.map(x=>x.name).join(', ')}. Combined seasonal rows are counted once.`:`${checks.length} sampled players matched an independent sum of MLB year-by-year rows: ${checks.map(x=>x.name).join(', ')}. Combined seasonal rows are counted once.`, 'Validation uses official MLB API paths; it is not an external-publisher verification.',officialCareerOPS?'All-time OPS uses MLB-published career values and source-precision ties. Missing historical HBP or sacrifice-fly counts are not invented as zero, and OPS is not reconstructed from incomplete fields.':'Rates are computed from underlying totals and ranked before display rounding. Zero-denominator rates are undefined and excluded. Equal values share a competition rank.'];
+  if(!plan.formula)urls.push(...checks.flatMap(x=>x.urls));
+  const validationSummary=plan.formula?`${checks.length} sampled players matched independent MLB year-by-year totals for each formula component and any playing-time minimum. Combined seasonal rows are counted once.`:officialCareerOPS?`${checks.length} sampled players matched published per-player career OPS and independent annual PA, H, AB, BB and TB totals: ${checks.map(x=>x.name).join(', ')}. Combined seasonal rows are counted once.`:`${checks.length} sampled players matched an independent sum of MLB year-by-year rows: ${checks.map(x=>x.name).join(', ')}. Combined seasonal rows are counted once.`;
+  const formulaMethod='Rankings use exact decimal arithmetic on the published counts. Equal values share a competition rank.';
+  const notes=[`Complete source pool: ${all.length} unique MLB players; ${candidates.length} meet the stated minimum and have a defined statistic.`,validationSummary,'Validation checks two official MLB API paths.',plan.formula?formulaMethod:officialCareerOPS?'All-time OPS uses MLB-published career values and source-precision ties. Missing historical HBP or sacrifice-fly counts are not invented as zero, and OPS is not reconstructed from incomplete fields.':'Rates are computed from underlying totals and ranked before display rounding. Zero-denominator rates are undefined and excluded. Equal values share a competition rank.'];
   if(officialCareerOPS)notes.push(`${missingOPS} players meet the PA minimum but have no recorded OPS; they are excluded. All-time means official MLB records, including MLB-recognized Negro Leagues; historical records can be revised as additional data is recovered.`);
   if(candidates.length>500&&compare(candidates[499].ratio,candidates[500].ratio)===0)notes.push('The fixed 500-row boundary splits a statistical tie. Boundary ties use player name, then MLB ID; some equal-value players are outside this list.');
   if(entries.length<500)notes.push(`This scope has only ${entries.length} eligible players. The list is not padded to 500.`);

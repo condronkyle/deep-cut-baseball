@@ -68,3 +68,54 @@ test('the exact all-time OPS request includes historical MLB records',async({pag
   ]);
   console.log(JSON.stringify({prompt:'Highest OPS, minimum 1000 PAs, of all time',researchStatus:response.status(),cached:body.cached??false,count:body.category.count,validation:body.category.validation,leaders:finished.game.answers.slice(0,6),roomUrl:page.url()}));
 });
+
+test('a new weighted formula builds a playable top 500', async ({ page, request }) => {
+  test.skip(process.env.LIVE_MLB !== '1', 'Opt in to a real MLB source request');
+  test.setTimeout(100000);
+  const prompt = 'Most stolen bases minus 0.3 times caught stealing plus 0.1 times hit-by-pitches in 2024';
+  await page.goto('/');
+  await page.getByRole('textbox', { name: 'Category request', exact: true }).fill(prompt);
+  const built = page.waitForResponse(r => r.url().endsWith('/api/lists/generate') && r.request().method() === 'POST', { timeout: 70000 });
+  await page.getByRole('button', { name: 'Build category', exact: true }).click();
+  const response = await built;
+  expect(response.ok(), `Generation HTTP ${response.status()}`).toBeTruthy();
+  const body = await response.json();
+  if (process.env.LIVE_UNCACHED === '1') expect(body.cached).not.toBe(true);
+  expect(body.category.count).toBe(500);
+  expect(body.category.validation.checkedPlayers).toBe(3);
+  expect(body.category.entries).toBeUndefined();
+  expect(body.category.source.urls.every((url: string) => !url.includes('/people/'))).toBe(true);
+  await expect(page.locator('.selected-list')).toContainText(/0\.3 × caught stealing/);
+
+  const independent = await request.get('https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2024&sportIds=1&gameType=R&playerPool=ALL&limit=1000');
+  expect(independent.ok()).toBeTruthy();
+  const season = (await independent.json()).stats[0];
+  expect(season.splits.length).toBe(season.totalSplits);
+  const ranked = season.splits.map(({ player, stat }: { player: { id: number; fullName: string }; stat: { stolenBases: number; caughtStealing: number; hitByPitch: number } }) => ({
+    id: String(player.id), name: player.fullName, score: 10 * stat.stolenBases - 3 * stat.caughtStealing + stat.hitByPitch,
+  })).sort((a: { score: number; name: string; id: string }, b: { score: number; name: string; id: string }) => b.score - a.score || (a.name < b.name ? -1 : a.name > b.name ? 1 : Number(a.id) - Number(b.id)));
+  const cutoff = ranked[499];
+  const cutoffRank = ranked.findIndex((row: typeof cutoff) => row.score === cutoff.score) + 1;
+
+  await page.getByRole('combobox', { name: 'Scoring limit', exact: true }).selectOption('500');
+  await page.getByLabel('Your name', { exact: true }).fill('Formula verification');
+  const created = page.waitForResponse(r => r.url().endsWith('/api/games') && r.request().method() === 'POST');
+  await page.getByRole('button', { name: 'Create game', exact: true }).click();
+  const { game, token } = await (await created).json();
+  await page.getByRole('button', { name: 'Add local player', exact: true }).click();
+  await page.getByLabel('Local player name', { exact: true }).fill('Second seat');
+  await page.getByRole('button', { name: 'Add local player', exact: true }).click();
+  await page.getByRole('button', { name: 'Start game', exact: true }).click();
+  await expect(page.getByText('Game in progress', { exact: true })).toBeVisible();
+  const room = `/api/games/${game.id}`;
+  const current = (await (await request.get(room)).json()).game;
+  expect(current.answers).toBeUndefined();
+  const scored = await request.post(`${room}/actions`, { headers: { Authorization: `Bearer ${token}` }, data: {
+    type: 'guess', guess: cutoff.id, expectedRevision: current.revision, requestId: crypto.randomUUID(),
+  } });
+  expect(scored.ok()).toBeTruthy();
+  const { result } = await scored.json();
+  expect(result.value).toBe(cutoff.score / 10);
+  expect(result.points).toBe(cutoffRank);
+  console.log(JSON.stringify({ cached: body.cached ?? false, count: body.category.count, checkedPlayers: body.category.validation.checkedPlayers, sourceCount: season.totalSplits }));
+});

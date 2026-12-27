@@ -260,7 +260,7 @@ function ListBuilder({ examples, onBuilt, ready }: { examples: string[]; onBuilt
           </button>
           {examples.length > 0 && <details className="builder-help">
             <summary>Examples &amp; help <ChevronDown size={15} className="disclosure-arrow" /></summary>
-            <p className="field-hint">Use MLB batting or pitching stats. Add seasons, a team, or a playing-time minimum. Research can take up to a minute.</p>
+            <p className="field-hint">Add seasons, a team, or a playing-time minimum. For seasons from 2000 onward, combine counting stats with plus, minus, and decimal multipliers. Research can take up to a minute.</p>
             <div className="example-row" aria-label="Example requests">
               {examples.map((example) => <button type="button" key={example} className="example-chip" onClick={() => { setPrompt(example); promptInput.current?.focus(); }}>{example}</button>)}
             </div>

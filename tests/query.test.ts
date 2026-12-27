@@ -50,6 +50,35 @@ test('each advertised example is supported', () => {
   assert(queryExamples.length >= 5);
   for (const prompt of queryExamples) assert(parseQuery(prompt, 2026).title.length > 5, prompt);
 });
+test('compiles counting-stat formulas and keeps their scope and qualifiers', () => {
+  const q = parseQuery('Yankees most home runs + 0.1 × walks − 0.2 times HBP from 2019 to 2024 with at least 250 PA', 2026);
+  assert.deepEqual(q.formula, [
+    { metric: 'homeRuns', weightMilli: 1000 },
+    { metric: 'baseOnBalls', weightMilli: 100 },
+    { metric: 'hitByPitch', weightMilli: -200 },
+  ]);
+  assert.equal(q.teamId, 147);
+  assert.equal(q.startYear, 2019);
+  assert.equal(q.endYear, 2024);
+  assert.equal(q.minPlateAppearances, 250);
+  assert.match(q.title, /home runs \+ 0\.1 × walks − 0\.2 × hit-by-pitches/);
+  const p = parseQuery('Fewest pitcher strikeouts minus walks between 2017 and 2023', 2026);
+  assert.equal(p.group, 'pitching');
+  assert.equal(p.direction, 'asc');
+  assert.deepEqual(p.formula?.map(term => term.weightMilli), [1000, -1000]);
+  assert.equal(parseQuery('Most strikeouts plus saves in 2024', 2026).group, 'pitching');
+  assert.equal(parseQuery('Most saves plus strikeouts in 2024', 2026).group, 'pitching');
+});
+test('rejects ambiguous, unverified or mixed-stat formulas', () => {
+  for (const prompt of [
+    'most home runs and walks since 2017', 'most home runs plus saves since 2017',
+    'most hits plus OPS since 2017 minimum 200 PA', 'most walks plus stolen bases all time',
+    'most walks plus stolen bases from 1980 to 1999', 'most walks plus 0 times steals since 2017',
+    'most walks plus .1257 times steals since 2017', 'most walks plus walks since 2017',
+    'most home runs minus (walks plus strikeouts) from 2023 to 2024', 'most 2 × (walks plus steals) in 2024',
+    'most walks divided by steals since 2017', 'most walks + steals since 2017 before leaving the Cubs',
+  ]) assert.throws(() => parseQuery(prompt, 2026), QueryError, prompt);
+});
 test('does not drop a numeric home-run threshold as the top-500 list size',()=>{
   assert.throws(()=>parseQuery('Top 500 MLB players with 500 home runs since 2000',2026),QueryError);
   assert.throws(()=>parseQuery('players with 500 hits since 2000',2026),QueryError);
