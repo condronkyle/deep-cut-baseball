@@ -189,19 +189,34 @@ test('player-season guesses match by stable player identity and season', async (
 test('every player-season on the ready fWAR list is playable in a complete game', async () => {
   const {db,close}=testDatabase();
   try {
-    const invoke = async (path:string, body?:unknown, token?:string) => {
-      const response=await handleApi(new Request('https://game.test/api'+path,{method:body?'POST':'GET',headers:{...(body?{'content-type':'application/json'}:{}),...(token?{authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined}),db);
+    const invoke = async (path:string, body?:unknown, token?:string, ip='192.0.2.1') => {
+      const headers = {
+        'cf-connecting-ip': ip,
+        ...(body ? {'content-type':'application/json'} : {}),
+        ...(token ? {authorization:'Bearer '+token} : {}),
+      };
+      const request = new Request('https://game.test/api'+path, {
+        method: body ? 'POST' : 'GET',
+        headers,
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const response = await handleApi(request, db);
       return {status:response.status,data:await response.json() as any};
     };
     const {getBuiltinCategories}=await import('../lib/baseball.ts');
     const category=getBuiltinCategories().find(list=>list.guessFormat==='player-season')!;
     const catalog=await invoke('/catalog');
     const catalogList=catalog.data.categories.find((list:any)=>list.id===category.id);
-    assert.equal(catalogList.count,100);
+    assert.equal(catalogList.count,500);
     assert.equal(catalogList.entries,undefined);
-    const {data:created}=await invoke('/games',{categoryId:category.id,name:'Host',capacity:2,scoringLimit:100});
+    const {data:created}=await invoke('/games',{categoryId:category.id,name:'Host',capacity:2,scoringLimit:500});
     const path='/games/'+created.game.id+'/actions';
-    const action=(type:string,revision:number,extra:object={})=>invoke(path,{type,expectedRevision:revision,requestId:crypto.randomUUID(),...extra},created.token);
+    const action = (type:string, revision:number, extra:object={}) => {
+      // Keep this simulated 500-turn game below the per-IP rate limit.
+      const ip = '192.0.2.' + (Math.floor(revision / 100) + 1);
+      const body = {type, expectedRevision:revision, requestId:crypto.randomUUID(), ...extra};
+      return invoke(path, body, created.token, ip);
+    };
     await action('add-local',0,{name:'Guest'});
     let result=await action('start',1);
     const scores=[0,0];
@@ -213,8 +228,9 @@ test('every player-season on the ready fWAR list is playable in a complete game'
       assert.equal(result.data.result.name,entry.name+' '+entry.season);
       assert.equal(result.data.result.points,entry.rank);
       assert.equal(result.data.result.strike,false);
-      assert.equal(result.data.game.status,i===99?'finished':'playing');
-      if(i<99) assert.equal(result.data.game.answers,undefined);
+      const lastGuess=i===category.entries.length-1;
+      assert.equal(result.data.game.status,lastGuess?'finished':'playing');
+      if(!lastGuess) assert.equal(result.data.game.answers,undefined);
       scores[player]+=entry.rank;
     }
     assert.deepEqual(result.data.game.players.map((player:any)=>player.score),scores);

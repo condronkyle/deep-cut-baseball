@@ -85,13 +85,13 @@ test('built-in lists contain real unique players and truthful evidence',()=>{
   assert.equal(hr.entries.find(x=>x.name==='David Ortiz')?.value,531);
 });
 
-test('the ready fWAR leaderboard verifies 100 distinct player-seasons and the published cutoff', () => {
+test('the ready fWAR leaderboard verifies 500 distinct player-seasons and the published cutoff', () => {
   const category = getBuiltinCategories().find(list => list.guessFormat === 'player-season');
   assert(category);
   const {entries} = category;
   const directory = new Map(getDirectory().map(player => [player.id, player]));
-  assert.equal(entries.length, 100);
-  assert.equal(new Set(entries.map(entry => entry.playerId + ':' + entry.season)).size, 100);
+  assert.equal(entries.length, 500);
+  assert.equal(new Set(entries.map(entry => entry.playerId + ':' + entry.season)).size, 500);
   assert.equal(entries[0].name, 'Babe Ruth');
   assert.equal(entries[0].season, 1923);
   assert.equal(entries[0].value, 14.7);
@@ -99,10 +99,10 @@ test('the ready fWAR leaderboard verifies 100 distinct player-seasons and the pu
   assert.equal(entries.find(entry => entry.name === 'Charlie Sweeney' && entry.season === 1884)?.value, 10.2);
   assert.equal(entries.find(entry => entry.name === 'Pete Crow-Armstrong' && entry.season === 2026)?.value, 10.6);
   assert.equal(entries.some(entry => entry.name === 'Aaron Judge' && entry.season === 2023), false);
-  assert.equal(entries.filter(entry => entry.rank === 94 && entry.value === 9.8).length, 7);
-  assert.equal(entries.at(-1)?.name, 'Stan Musial');
-  assert.equal(entries.at(-1)?.season, 1943);
-  assert.equal(entries.some(entry => entry.name === 'Jimmie Foxx' && entry.season === 1933), false);
+  assert.equal(entries.filter(entry => entry.rank === 483 && entry.value === 7.7).length, 18);
+  assert.equal(entries.at(-1)?.name, 'Jim Rice');
+  assert.equal(entries.at(-1)?.season, 1978);
+  assert.equal(entries.some(entry => entry.name === 'Dave Parker' && entry.season === 1977), false);
   for (const [i, entry] of entries.entries()) {
     const player = directory.get(entry.playerId);
     assert.equal(entry.name, player?.name);

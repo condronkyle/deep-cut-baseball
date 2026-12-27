@@ -107,7 +107,8 @@ test('a rank-101 foul tip leaves the host on two strikes and passes the turn', a
 
 test('the ready total fWAR category accepts separate seasons for the same player', async ({ page, request }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Top 100 total fWAR seasons', exact: true }).click();
+  await page.getByRole('button', { name: 'Top 500 total fWAR seasons', exact: true }).click();
+  await page.getByLabel('Scoring limit').selectOption('500');
   await page.getByLabel('Your name', { exact: true }).fill('Host');
   await page.getByRole('button', { name: 'Create game', exact: true }).click();
   await expect(page).toHaveURL(/\?game=/);
@@ -124,11 +125,16 @@ test('the ready total fWAR category accepts separate seasons for the same player
   await expect(input).toHaveValue('Barry Bonds 2002');
   await submit.click();
   await expect(page.locator('.game-log')).toContainText('Barry Bonds 2002');
+  await input.fill('Jim Rice 1978');
+  await submit.click();
+  await expect(page.locator('.game-log')).toContainText('Jim Rice 1978');
   const roomId = new URL(page.url()).searchParams.get('game');
   const state = await request.get('/api/games/' + roomId).then(response => response.json());
-  expect(state.game.category.count).toBe(100);
+  expect(state.game.category.count).toBe(500);
+  expect(state.game.scoringLimit).toBe(500);
   expect(state.game.answers).toBeUndefined();
-  const [first, second] = state.game.guesses;
+  const [first, second, third] = state.game.guesses;
+  expect(third).toMatchObject({ name: 'Jim Rice 1978', value: 7.7, points: 483, strike: false });
   expect(first).toMatchObject({ name: 'Barry Bonds 2004', value: 11.9, strike: false });
   expect(second).toMatchObject({ name: 'Barry Bonds 2002', value: 12.7, strike: false });
   expect(second.guessedId).not.toBe(first.guessedId);
