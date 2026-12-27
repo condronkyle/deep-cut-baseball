@@ -140,23 +140,23 @@ test('the ready total fWAR category accepts separate seasons for the same player
   expect(second.guessedId).not.toBe(first.guessedId);
 });
 
-test('the ready career WAR minus HR category scores the cutoff player', async ({ page, request }) => {
+test('the ready career WAR minus one-tenth of HR category scores the cutoff player', async ({ page, request }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Career WAR minus Career HR (through 2022)', exact: true }).click();
+  await page.getByRole('button', { name: 'Career WAR − (Career HR × 0.1) through 2022', exact: true }).click();
   await page.getByLabel('Scoring limit').selectOption('500');
   await page.getByLabel('Your name', { exact: true }).fill('Host');
   await page.getByRole('button', { name: 'Create game', exact: true }).click();
   await expect(page).toHaveURL(/\?game=/);
   await addLocalAndStart(page);
-  await page.getByRole('combobox', { name: 'MLB player' }).fill('Jeff Montgomery');
+  await page.getByRole('combobox', { name: 'MLB player' }).fill('Larry Dierker');
   await page.getByRole('button', { name: 'Submit guess', exact: true }).click();
-  await expect(page.locator('.game-log')).toContainText('Jeff Montgomery');
+  await expect(page.locator('.game-log')).toContainText('Larry Dierker');
   const roomId = new URL(page.url()).searchParams.get('game');
   const state = await request.get('/api/games/' + roomId).then(response => response.json());
   expect(state.game.category.count).toBe(500);
   expect(state.game.scoringLimit).toBe(500);
   expect(state.game.answers).toBeUndefined();
-  expect(state.game.guesses[0]).toMatchObject({ name: 'Jeff Montgomery', value: 20.5, points: 498, strike: false });
+  expect(state.game.guesses[0]).toMatchObject({ name: 'Larry Dierker', value: 31.4, points: 500, strike: false });
 });
 
 async function addLocalAndStart(page: Page) {
