@@ -165,3 +165,23 @@ test('The Free 90 Club contains 500 ranked players from the ten completed season
     assert.equal(entry.rank, previous?.value === entry.value ? previous.rank : i + 1);
   }
 });
+
+test('2026 non-playoff Nightly WAR has 500 players with consecutive positions and shared tie ranks', () => {
+  const category = getBuiltinCategories().find(list => list.id === 'non-playoff-nightly-war-2026');
+  assert(category);
+  const {entries} = category;
+  assert.equal(entries.length, 500);
+  assert.equal(new Set(entries.map(entry => entry.playerId)).size, 500);
+  const directory = new Set(getDirectory().map(player => player.id));
+  const cutoff = entries.at(-1);
+  assert.equal(cutoff?.value, 0.08);
+  assert.equal(cutoff?.rank, entries.findIndex(entry => entry.value === 0.08) + 1);
+  for (const [i, entry] of entries.entries()) {
+    assert(directory.has(entry.playerId));
+    const hundredths = Math.round(entry.value * 100);
+    assert.equal(entry.value, hundredths / 100);
+    const previous = entries[i - 1];
+    assert(!previous || previous.value >= entry.value);
+    assert.equal(entry.rank, previous?.value === entry.value ? previous.rank : i + 1);
+  }
+});

@@ -159,22 +159,24 @@ test('the ready career position-player WAR minus one-tenth of HR category scores
   expect(state.game.guesses[0]).toMatchObject({ name: 'Don Money', value: 18.9, points: 498, strike: false });
 });
 
-test('The Free 90 Club opens a 500-entry game and keeps answers private', async ({ page, request }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'The Free 90 Club (2017–2026)', exact: true }).click();
-  await page.getByLabel('Scoring limit').selectOption('500');
-  await page.getByLabel('Your name', { exact: true }).fill('Host');
-  await page.getByRole('button', { name: 'Create game', exact: true }).click();
-  await expect(page).toHaveURL(/\?game=/);
-  await addLocalAndStart(page);
-  const roomId = new URL(page.url()).searchParams.get('game');
-  const state = await request.get('/api/games/' + roomId).then(response => response.json());
-  expect(state.game.category.title).toBe('The Free 90 Club (2017–2026)');
-  expect(state.game.category.count).toBe(500);
-  expect(state.game.scoringLimit).toBe(500);
-  expect(state.game.answers).toBeUndefined();
-  expect(state.game.category.entries).toBeUndefined();
-});
+for (const title of ['The Free 90 Club (2017–2026)', '2026 WAR on Non-Playoff Teams (Nightly WAR)']) {
+  test(title + ' opens a 500-entry game and keeps answers private', async ({ page, request }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: title, exact: true }).click();
+    await page.getByLabel('Scoring limit').selectOption('500');
+    await page.getByLabel('Your name', { exact: true }).fill('Host');
+    await page.getByRole('button', { name: 'Create game', exact: true }).click();
+    await expect(page).toHaveURL(/\?game=/);
+    await addLocalAndStart(page);
+    const roomId = new URL(page.url()).searchParams.get('game');
+    const state = await request.get('/api/games/' + roomId).then(response => response.json());
+    expect(state.game.category.title).toBe(title);
+    expect(state.game.category.count).toBe(500);
+    expect(state.game.scoringLimit).toBe(500);
+    expect(state.game.answers).toBeUndefined();
+    expect(state.game.category.entries).toBeUndefined();
+  });
+}
 
 async function addLocalAndStart(page: Page) {
   await page.getByRole('button', { name: 'Add local player', exact: true }).click();
