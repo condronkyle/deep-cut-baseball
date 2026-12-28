@@ -11,6 +11,14 @@ test('imports the prior Desktop CSV schema and keeps MLB identities', () => {
   assert.equal(c.entries[0].value,100);assert.equal(c.validation.status,'user-supplied');
   assert.notEqual(c.id,importCategory('Home runs',csv(),dir).id);
 });
+test('accepts a verified Retrosheet identity in the general player ID column', () => {
+  const player = { id: 'retro:abcde001', name: 'Historical Player' };
+  const text = 'player,value,player_id\n' + [player, ...dir.slice(0, 9)]
+    .map((record, index) => `${record.name},${100 - index},${record.id}`).join('\n');
+  const category = importCategory('Verified identities', text, [player, ...dir]);
+  assert.equal(category.entries[0].playerId, player.id);
+  assert.throws(() => importCategory('Unverified Retrosheet identity', text, dir), /not in the player directory/);
+});
 test('parses quoted names and escaped quotes', () => {
   const text='player,value\n'+Array.from({length:10},(_,i)=>`"Name, ""${i}""",${20-i}`).join('\n');
   assert.equal(importCategory('Quoted CSV',text,[]).entries[0].name,'Name, "0"');

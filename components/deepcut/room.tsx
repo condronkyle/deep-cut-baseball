@@ -429,7 +429,8 @@ function optionDetail(player: DirectoryPlayer, options: DirectoryPlayer[]) {
   const nameKey = (name: string) => name.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]/g, "");
   const key = nameKey(player.name);
   if (!player.birthYear && !options.some((other) => other.id !== player.id && nameKey(other.name) === key)) return "";
-  return [player.birthYear ? "Born " + player.birthYear : "", "MLB ID " + player.id].filter(Boolean).join(" · ");
+  const label = player.id.startsWith("retro:") ? "Retrosheet ID " + player.id.slice(6) : "MLB ID " + player.id;
+  return [player.birthYear ? "Born " + player.birthYear : "", label].filter(Boolean).join(" · ");
 }
 
 function GuessBox({ playerName, controlsTurn, hasSeat, disabled, pending, playerSeason, onGuess }: {

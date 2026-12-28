@@ -18,12 +18,14 @@ export function HomeScreen({ initial, onCreated }: {
   initial: CategoryMeta | null;
   onCreated: (response: GameResponse) => void;
 }) {
+  const initialId = initial?.id;
+  const initialCustomList = initial && /^(retrosheet|import)-/.test(initial.id) ? initial : null;
   const [catalog, setCatalog] = useState<Catalog>();
   const [catalogError, setCatalogError] = useState("");
   const [catalogAttempt, setCatalogAttempt] = useState(0);
   const [showAll, setShowAll] = useState(false);
-  const [customLists, setCustomLists] = useState<CategoryMeta[]>(initial ? [initial] : []);
-  const [selected, setSelected] = useState<CategoryMeta | null>(initial);
+  const [customLists, setCustomLists] = useState<CategoryMeta[]>(initialCustomList ? [initialCustomList] : []);
+  const [selected, setSelected] = useState<CategoryMeta | null>(initialCustomList);
   const [name, setName] = useState("");
   const [capacity, setCapacity] = useState(2);
   const [cutoff, setCutoff] = useState(100);
@@ -38,12 +40,12 @@ export function HomeScreen({ initial, onCreated }: {
     api<Catalog>("/api/catalog", { signal: controller.signal }).then((response) => {
       if (controller.signal.aborted) return;
       setCatalog(response);
-      setSelected((current) => current ?? response.categories[0] ?? null);
+      setSelected((current) => current ?? response.categories.find((category) => category.id === initialId) ?? response.categories[0] ?? null);
     }).catch((error: unknown) => {
       if (!controller.signal.aborted) setCatalogError(errorMessage(error, "Could not load categories. Check your connection and try again."));
     });
     return () => controller.abort();
-  }, [catalogAttempt]);
+  }, [catalogAttempt, initialId]);
 
   const readyLists = catalog?.categories ?? [];
   const allLists = [...customLists.filter((list) => !readyLists.some((ready) => ready.id === list.id)), ...readyLists];
@@ -250,7 +252,7 @@ function ListBuilder({ examples, onBuilt, ready }: { examples: string[]; onBuilt
       </div>
       <form className="form-stack" onSubmit={(event) => { event.preventDefault(); if (prompt.trim()) void listRequest("generate"); }}>
         <label className="field-label">Category request
-          <textarea ref={promptInput} value={prompt} onChange={(event) => setPrompt(event.target.value)} disabled={!ready} maxLength={600} required rows={2} placeholder="Most home runs since 2000" />
+          <textarea ref={promptInput} value={prompt} onChange={(event) => setPrompt(event.target.value)} disabled={!ready} maxLength={600} required rows={2} placeholder="Most home runs from 2000 to 2026" />
         </label>
         {generationError && <Notice>{generationError}</Notice>}
         {built === "generate" && <Notice tone="info">Category ready. <a href="#game-setup">Go to setup</a></Notice>}
@@ -260,7 +262,7 @@ function ListBuilder({ examples, onBuilt, ready }: { examples: string[]; onBuilt
           </button>
           {examples.length > 0 && <details className="builder-help">
             <summary>Examples &amp; help <ChevronDown size={15} className="disclosure-arrow" /></summary>
-            <p className="field-hint">Add seasons, a team, or a playing-time minimum. For seasons from 2000 onward, combine counting stats with plus, minus, and decimal multipliers. Research can take up to a minute.</p>
+            <p className="field-hint">Build from completed Retrosheet seasons, 2000–2026. Add a team or playing-time minimum, or combine counting stats with plus, minus, and decimal multipliers.</p>
             <div className="example-row" aria-label="Example requests">
               {examples.map((example) => <button type="button" key={example} className="example-chip" onClick={() => { setPrompt(example); promptInput.current?.focus(); }}>{example}</button>)}
             </div>

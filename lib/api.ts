@@ -1,6 +1,7 @@
 import {applyAction,createGame,GameError,joinGame,projectGame} from './game.ts';
-import {generateCategory,getBuiltinCategories,getDirectory} from './baseball.ts';
-import {parseQuery,queryExamples} from './query.ts';
+import {generateCategory,getBuiltinCategories,getDirectory,parseResearchQuery,researchCachePrefix} from './baseball.ts';
+import {queryExamples} from './query.ts';
+import {RETROSHEET_SOURCE} from './retrosheet.ts';
 import {importCategory} from './csv.ts';
 import {consumeLimit,insertGame,readCategory,readGame,readPrompt,saveCategory,saveGame} from './store.ts';
 import type {Category,CategoryMeta,DirectoryPlayer,GameAction,PrivateGame} from './types.ts';
@@ -41,12 +42,18 @@ function resolveGuess(value:string,directory:DirectoryPlayer[],category:Category
     const parts=value.match(/^(.+?)\s+(\d{4})$/u);
     const season=Number(parts?.[2]);
     if(!parts||season<1871||season>new Date().getUTCFullYear()) {
-      throw new ApiError(422,'season_required','Enter the player name and a four-digit MLB season, for example Barry Bonds 2004.');
+      throw new ApiError(422,'season_required','Enter a player name followed by a four-digit season.');
     }
-    return {...resolvePlayer(parts[1],directory),season};
+    const seasonEntries=category.entries.filter(entry=>entry.season===season).map(e=>({id:e.playerId,name:e.name,aliases:e.aliases}));
+    return {...resolvePlayer(parts[1],[...directory,...seasonEntries]),season};
   }
   const combined=[...directory,...category.entries.map(e=>({id:e.playerId,name:e.name,aliases:e.aliases}))];
   return resolvePlayer(value,combined);
+}
+
+function isCurrentSavedCategory(category:Category):boolean {
+  return (category.id.startsWith('retrosheet-')&&category.source.label===RETROSHEET_SOURCE) ||
+    (category.id.startsWith('import-')&&category.source.label==='User-supplied CSV');
 }
 
 export async function handleApi(request:Request,db:D1Database,deps:Dependencies={}):Promise<Response>{
@@ -74,11 +81,12 @@ export async function handleApi(request:Request,db:D1Database,deps:Dependencies=
     if(pathname==='/api/lists/generate'&&request.method==='POST'){
       const body=await readJson(request),prompt=text(body.prompt,600).replace(/\s+/g,' ');
       if(prompt.length<4)throw new ApiError(400,'invalid_query','Describe the MLB statistic and years.');
-      parseQuery(prompt);
-      const key=prompt.toLowerCase();const cached=await readPrompt(db,key);if(cached)return json({category:metadata(cached),cached:true});
+      parseResearchQuery(prompt);
+      const key=researchCachePrefix+prompt.toLowerCase();const cached=await readPrompt(db,key);
+      if(cached&&isCurrentSavedCategory(cached))return json({category:metadata(cached),cached:true});
       const ip=request.headers.get('cf-connecting-ip')??'local';
       if(!await consumeLimit(db,`generation:${ip}`,12,3600))throw new ApiError(429,'research_limit','The hourly research limit was reached. Use a ready category or an imported list.');
-      const category=await generateCategory(prompt);await saveCategory(db,category,key);return json({category:metadata(category)});
+      const category=generateCategory(prompt);await saveCategory(db,category,key);return json({category:metadata(category)});
     }
     if(pathname==='/api/lists/import'&&request.method==='POST'){
       const body=await readJson(request,200000);const category=importCategory(text(body.title,120),text(body.csv,180000),directory());
@@ -86,7 +94,9 @@ export async function handleApi(request:Request,db:D1Database,deps:Dependencies=
     }
     if(pathname==='/api/games'&&request.method==='POST'){
       const body=await readJson(request),categoryId=text(body.categoryId,160);
-      const category=categories().find(c=>c.id===categoryId)??await readCategory(db,categoryId);
+      const bundled=categories().find(c=>c.id===categoryId);
+      const saved=!bundled&&(categoryId.startsWith('retrosheet-')||categoryId.startsWith('import-'))?await readCategory(db,categoryId):null;
+      const category=bundled??(saved&&isCurrentSavedCategory(saved)?saved:null);
       if(!category)throw new ApiError(404,'category_not_found','Choose a category before creating a game.');
       const seatToken=crypto.randomUUID(),id=crypto.randomUUID().replaceAll('-','');
       const state=createGame({id,category,name:text(body.name,100),capacity:body.capacity as number,scoringLimit:body.scoringLimit as number|undefined,token:seatToken});
