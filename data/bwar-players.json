@@ -1,0 +1,5787 @@
+[
+  {
+    "id": "110001",
+    "name": "Henry Aaron",
+    "birthYear": 1934
+  },
+  {
+    "id": "110029",
+    "name": "Bobby Abreu",
+    "birthYear": 1974
+  },
+  {
+    "id": "110044",
+    "name": "Babe Adams",
+    "birthYear": 1882
+  },
+  {
+    "id": "110127",
+    "name": "Grover Alexander",
+    "birthYear": 1887
+  },
+  {
+    "id": "110157",
+    "name": "Dick Allen",
+    "birthYear": 1942
+  },
+  {
+    "id": "110183",
+    "name": "Roberto Alomar",
+    "birthYear": 1968
+  },
+  {
+    "id": "110186",
+    "name": "Felipe Alou",
+    "birthYear": 1935
+  },
+  {
+    "id": "110188",
+    "name": "Matty Alou",
+    "birthYear": 1938
+  },
+  {
+    "id": "110244",
+    "name": "John Anderson",
+    "birthYear": 1873
+  },
+  {
+    "id": "110284",
+    "name": "Cap Anson",
+    "birthYear": 1852
+  },
+  {
+    "id": "110290",
+    "name": "Luis Aparicio",
+    "birthYear": 1934
+  },
+  {
+    "id": "110293",
+    "name": "Kevin Appier",
+    "birthYear": 1967
+  },
+  {
+    "id": "110297",
+    "name": "Luke Appling",
+    "birthYear": 1907
+  },
+  {
+    "id": "110349",
+    "name": "Richie Ashburn",
+    "birthYear": 1927
+  },
+  {
+    "id": "110389",
+    "name": "Jimmy Austin",
+    "birthYear": 1879
+  },
+  {
+    "id": "110396",
+    "name": "Earl Averill",
+    "birthYear": 1902
+  },
+  {
+    "id": "110398",
+    "name": "Bobby Ávila",
+    "birthYear": 1924
+  },
+  {
+    "id": "110431",
+    "name": "Jim Bagby",
+    "birthYear": 1889
+  },
+  {
+    "id": "110432",
+    "name": "Jeff Bagwell",
+    "birthYear": 1968
+  },
+  {
+    "id": "110480",
+    "name": "Home Run Baker",
+    "birthYear": 1886
+  },
+  {
+    "id": "110497",
+    "name": "Lady Baldwin",
+    "birthYear": 1859
+  },
+  {
+    "id": "110524",
+    "name": "Dave Bancroft",
+    "birthYear": 1891
+  },
+  {
+    "id": "110526",
+    "name": "Sal Bando",
+    "birthYear": 1944
+  },
+  {
+    "id": "110533",
+    "name": "Ernie Banks",
+    "birthYear": 1931
+  },
+  {
+    "id": "110587",
+    "name": "Ross Barnes",
+    "birthYear": 1850
+  },
+  {
+    "id": "110635",
+    "name": "Jack Barry",
+    "birthYear": 1887
+  },
+  {
+    "id": "110639",
+    "name": "Dick Bartell",
+    "birthYear": 1907
+  },
+  {
+    "id": "110665",
+    "name": "Johnny Bassler",
+    "birthYear": 1895
+  },
+  {
+    "id": "110678",
+    "name": "Johnny Bates",
+    "birthYear": 1884
+  },
+  {
+    "id": "110752",
+    "name": "Ginger Beaumont",
+    "birthYear": 1876
+  },
+  {
+    "id": "110776",
+    "name": "Jake Beckley",
+    "birthYear": 1867
+  },
+  {
+    "id": "110806",
+    "name": "Mark Belanger",
+    "birthYear": 1944
+  },
+  {
+    "id": "110815",
+    "name": "Buddy Bell",
+    "birthYear": 1951
+  },
+  {
+    "id": "110849",
+    "name": "Johnny Bench",
+    "birthYear": 1947
+  },
+  {
+    "id": "110865",
+    "name": "Charlie Bennett",
+    "birthYear": 1854
+  },
+  {
+    "id": "110925",
+    "name": "Yogi Berra",
+    "birthYear": 1925
+  },
+  {
+    "id": "110987",
+    "name": "Craig Biggio",
+    "birthYear": 1965
+  },
+  {
+    "id": "111020",
+    "name": "Max Bishop",
+    "birthYear": 1899
+  },
+  {
+    "id": "111048",
+    "name": "Ewell Blackwell",
+    "birthYear": 1922
+  },
+  {
+    "id": "111058",
+    "name": "Paul Blair",
+    "birthYear": 1944
+  },
+  {
+    "id": "111118",
+    "name": "Lu Blue",
+    "birthYear": 1897
+  },
+  {
+    "id": "111119",
+    "name": "Vida Blue",
+    "birthYear": 1949
+  },
+  {
+    "id": "111120",
+    "name": "Ossie Bluege",
+    "birthYear": 1900
+  },
+  {
+    "id": "111126",
+    "name": "Bert Blyleven",
+    "birthYear": 1951
+  },
+  {
+    "id": "111153",
+    "name": "Wade Boggs",
+    "birthYear": 1958
+  },
+  {
+    "id": "111186",
+    "name": "Tommy Bond",
+    "birthYear": 1856
+  },
+  {
+    "id": "111188",
+    "name": "Barry Bonds",
+    "birthYear": 1964
+  },
+  {
+    "id": "111189",
+    "name": "Bobby Bonds",
+    "birthYear": 1946
+  },
+  {
+    "id": "111214",
+    "name": "Bret Boone",
+    "birthYear": 1969
+  },
+  {
+    "id": "111272",
+    "name": "Lou Boudreau",
+    "birthYear": 1917
+  },
+  {
+    "id": "111281",
+    "name": "Larry Bowa",
+    "birthYear": 1945
+  },
+  {
+    "id": "111321",
+    "name": "Ken Boyer",
+    "birthYear": 1931
+  },
+  {
+    "id": "111343",
+    "name": "George Bradley",
+    "birthYear": 1852
+  },
+  {
+    "id": "111353",
+    "name": "Bill Bradley",
+    "birthYear": 1878
+  },
+  {
+    "id": "111412",
+    "name": "Harry Brecheen",
+    "birthYear": 1914
+  },
+  {
+    "id": "111420",
+    "name": "Theodore Breitenstein",
+    "birthYear": 1869
+  },
+  {
+    "id": "111433",
+    "name": "Roger Bresnahan",
+    "birthYear": 1879
+  },
+  {
+    "id": "111437",
+    "name": "George Brett",
+    "birthYear": 1953
+  },
+  {
+    "id": "111495",
+    "name": "Lou Brock",
+    "birthYear": 1939
+  },
+  {
+    "id": "111524",
+    "name": "Dan Brouthers",
+    "birthYear": 1858
+  },
+  {
+    "id": "111554",
+    "name": "Kevin Brown",
+    "birthYear": 1965
+  },
+  {
+    "id": "111577",
+    "name": "Mordecai Brown",
+    "birthYear": 1876
+  },
+  {
+    "id": "111610",
+    "name": "Pete Browning",
+    "birthYear": 1861
+  },
+  {
+    "id": "111672",
+    "name": "Charlie Buffinton",
+    "birthYear": 1861
+  },
+  {
+    "id": "111674",
+    "name": "Don Buford",
+    "birthYear": 1937
+  },
+  {
+    "id": "111691",
+    "name": "Jim Bunning",
+    "birthYear": 1931
+  },
+  {
+    "id": "111705",
+    "name": "Smoky Burgess",
+    "birthYear": 1927
+  },
+  {
+    "id": "111733",
+    "name": "Jesse Burkett",
+    "birthYear": 1868
+  },
+  {
+    "id": "111746",
+    "name": "George Burns",
+    "birthYear": 1893
+  },
+  {
+    "id": "111747",
+    "name": "George Burns",
+    "birthYear": 1889
+  },
+  {
+    "id": "111759",
+    "name": "Thomas Burns",
+    "birthYear": 1864
+  },
+  {
+    "id": "111794",
+    "name": "Donie Bush",
+    "birthYear": 1887
+  },
+  {
+    "id": "111812",
+    "name": "Brett Butler",
+    "birthYear": 1957
+  },
+  {
+    "id": "111905",
+    "name": "Dolph Camilli",
+    "birthYear": 1907
+  },
+  {
+    "id": "111916",
+    "name": "Bert Campaneris",
+    "birthYear": 1942
+  },
+  {
+    "id": "111986",
+    "name": "Rod Carew",
+    "birthYear": 1945
+  },
+  {
+    "id": "111989",
+    "name": "Max Carey",
+    "birthYear": 1890
+  },
+  {
+    "id": "112005",
+    "name": "Hal Carlson",
+    "birthYear": 1892
+  },
+  {
+    "id": "112008",
+    "name": "Steve Carlton",
+    "birthYear": 1944
+  },
+  {
+    "id": "112045",
+    "name": "Fred Carroll",
+    "birthYear": 1864
+  },
+  {
+    "id": "112061",
+    "name": "Gary Carter",
+    "birthYear": 1954
+  },
+  {
+    "id": "112072",
+    "name": "Bob Caruthers",
+    "birthYear": 1864
+  },
+  {
+    "id": "112081",
+    "name": "Dan Casey",
+    "birthYear": 1862
+  },
+  {
+    "id": "112089",
+    "name": "Dave Cash",
+    "birthYear": 1948
+  },
+  {
+    "id": "112090",
+    "name": "Norm Cash",
+    "birthYear": 1933
+  },
+  {
+    "id": "112116",
+    "name": "Luis Castillo",
+    "birthYear": 1975
+  },
+  {
+    "id": "112146",
+    "name": "Phil Cavarretta",
+    "birthYear": 1916
+  },
+  {
+    "id": "112153",
+    "name": "César Cedeño",
+    "birthYear": 1951
+  },
+  {
+    "id": "112162",
+    "name": "Ron Cey",
+    "birthYear": 1948
+  },
+  {
+    "id": "112171",
+    "name": "Ice Box Chamberlain",
+    "birthYear": 1867
+  },
+  {
+    "id": "112183",
+    "name": "Frank Chance",
+    "birthYear": 1876
+  },
+  {
+    "id": "112185",
+    "name": "Dean Chance",
+    "birthYear": 1941
+  },
+  {
+    "id": "112203",
+    "name": "Ray Chapman",
+    "birthYear": 1891
+  },
+  {
+    "id": "112205",
+    "name": "Ben Chapman",
+    "birthYear": 1908
+  },
+  {
+    "id": "112233",
+    "name": "Jack Chesbro",
+    "birthYear": 1874
+  },
+  {
+    "id": "112242",
+    "name": "Cupid Childs",
+    "birthYear": 1867
+  },
+  {
+    "id": "112288",
+    "name": "Eddie Cicotte",
+    "birthYear": 1884
+  },
+  {
+    "id": "112297",
+    "name": "Jeff Cirillo",
+    "birthYear": 1969
+  },
+  {
+    "id": "112326",
+    "name": "Jack Clark",
+    "birthYear": 1955
+  },
+  {
+    "id": "112345",
+    "name": "Will Clark",
+    "birthYear": 1964
+  },
+  {
+    "id": "112352",
+    "name": "Fred Clarke",
+    "birthYear": 1872
+  },
+  {
+    "id": "112369",
+    "name": "John Clarkson",
+    "birthYear": 1861
+  },
+  {
+    "id": "112388",
+    "name": "Roger Clemens",
+    "birthYear": 1962
+  },
+  {
+    "id": "112391",
+    "name": "Roberto Clemente",
+    "birthYear": 1934
+  },
+  {
+    "id": "112404",
+    "name": "Harlond Clift",
+    "birthYear": 1912
+  },
+  {
+    "id": "112431",
+    "name": "Ty Cobb",
+    "birthYear": 1886
+  },
+  {
+    "id": "112437",
+    "name": "Mickey Cochrane",
+    "birthYear": 1903
+  },
+  {
+    "id": "112506",
+    "name": "Eddie Collins",
+    "birthYear": 1887
+  },
+  {
+    "id": "112511",
+    "name": "Jimmy Collins",
+    "birthYear": 1870
+  },
+  {
+    "id": "112533",
+    "name": "Earle Combs",
+    "birthYear": 1899
+  },
+  {
+    "id": "112549",
+    "name": "Dave Concepción",
+    "birthYear": 1948
+  },
+  {
+    "id": "112589",
+    "name": "Roger Connor",
+    "birthYear": 1857
+  },
+  {
+    "id": "112598",
+    "name": "Wid Conroy",
+    "birthYear": 1877
+  },
+  {
+    "id": "112639",
+    "name": "Jack Coombs",
+    "birthYear": 1882
+  },
+  {
+    "id": "112743",
+    "name": "Stan Coveleski",
+    "birthYear": 1889
+  },
+  {
+    "id": "112794",
+    "name": "Gavy Cravath",
+    "birthYear": 1881
+  },
+  {
+    "id": "112806",
+    "name": "Sam Crawford",
+    "birthYear": 1880
+  },
+  {
+    "id": "112854",
+    "name": "Joe Cronin",
+    "birthYear": 1906
+  },
+  {
+    "id": "112867",
+    "name": "Lave Cross",
+    "birthYear": 1866
+  },
+  {
+    "id": "112902",
+    "name": "José Cruz",
+    "birthYear": 1947
+  },
+  {
+    "id": "112911",
+    "name": "Tony Cuccinello",
+    "birthYear": 1907
+  },
+  {
+    "id": "112924",
+    "name": "Roy Cullenbine",
+    "birthYear": 1913
+  },
+  {
+    "id": "112939",
+    "name": "Candy Cummings",
+    "birthYear": 1848
+  },
+  {
+    "id": "112949",
+    "name": "George Cuppy",
+    "birthYear": 1869
+  },
+  {
+    "id": "112979",
+    "name": "Kiki Cuyler",
+    "birthYear": 1898
+  },
+  {
+    "id": "112991",
+    "name": "Bill Dahlen",
+    "birthYear": 1870
+  },
+  {
+    "id": "113023",
+    "name": "Tom Daly",
+    "birthYear": 1866
+  },
+  {
+    "id": "113028",
+    "name": "Johnny Damon",
+    "birthYear": 1973
+  },
+  {
+    "id": "113052",
+    "name": "Al Dark",
+    "birthYear": 1922
+  },
+  {
+    "id": "113069",
+    "name": "Jake Daubert",
+    "birthYear": 1884
+  },
+  {
+    "id": "113100",
+    "name": "Curt Davis",
+    "birthYear": 1903
+  },
+  {
+    "id": "113106",
+    "name": "George Davis",
+    "birthYear": 1870
+  },
+  {
+    "id": "113111",
+    "name": "Harry Davis",
+    "birthYear": 1873
+  },
+  {
+    "id": "113146",
+    "name": "Willie Davis",
+    "birthYear": 1940
+  },
+  {
+    "id": "113151",
+    "name": "Andre Dawson",
+    "birthYear": 1954
+  },
+  {
+    "id": "113168",
+    "name": "Dizzy Dean",
+    "birthYear": 1910
+  },
+  {
+    "id": "113218",
+    "name": "Ed Delahanty",
+    "birthYear": 1867
+  },
+  {
+    "id": "113312",
+    "name": "Art Devlin",
+    "birthYear": 1879
+  },
+  {
+    "id": "113313",
+    "name": "Jim Devlin",
+    "birthYear": 1849
+  },
+  {
+    "id": "113340",
+    "name": "Bill Dickey",
+    "birthYear": 1907
+  },
+  {
+    "id": "113375",
+    "name": "Dom DiMaggio",
+    "birthYear": 1917
+  },
+  {
+    "id": "113376",
+    "name": "Joe DiMaggio",
+    "birthYear": 1914
+  },
+  {
+    "id": "113411",
+    "name": "Larry Doby",
+    "birthYear": 1923
+  },
+  {
+    "id": "113419",
+    "name": "Bobby Doerr",
+    "birthYear": 1918
+  },
+  {
+    "id": "113444",
+    "name": "Mike Donlin",
+    "birthYear": 1878
+  },
+  {
+    "id": "113472",
+    "name": "Bill Doran",
+    "birthYear": 1958
+  },
+  {
+    "id": "113516",
+    "name": "Brian Downing",
+    "birthYear": 1950
+  },
+  {
+    "id": "113528",
+    "name": "Jack Doyle",
+    "birthYear": 1869
+  },
+  {
+    "id": "113531",
+    "name": "Larry Doyle",
+    "birthYear": 1886
+  },
+  {
+    "id": "113598",
+    "name": "Hugh Duffy",
+    "birthYear": 1866
+  },
+  {
+    "id": "113630",
+    "name": "Fred Dunlap",
+    "birthYear": 1859
+  },
+  {
+    "id": "113667",
+    "name": "Jesse Duryea",
+    "birthYear": 1859
+  },
+  {
+    "id": "113685",
+    "name": "Jimmy Dykes",
+    "birthYear": 1896
+  },
+  {
+    "id": "113686",
+    "name": "Lenny Dykstra",
+    "birthYear": 1963
+  },
+  {
+    "id": "113744",
+    "name": "Jim Edmonds",
+    "birthYear": 1970
+  },
+  {
+    "id": "113790",
+    "name": "Kid Elberfeld",
+    "birthYear": 1875
+  },
+  {
+    "id": "113813",
+    "name": "Bob Elliott",
+    "birthYear": 1916
+  },
+  {
+    "id": "113824",
+    "name": "Dick Ellsworth",
+    "birthYear": 1940
+  },
+  {
+    "id": "113855",
+    "name": "Woody English",
+    "birthYear": 1906
+  },
+  {
+    "id": "113889",
+    "name": "Darin Erstad",
+    "birthYear": 1974
+  },
+  {
+    "id": "113935",
+    "name": "Darrell Evans",
+    "birthYear": 1947
+  },
+  {
+    "id": "113936",
+    "name": "Dwight Evans",
+    "birthYear": 1951
+  },
+  {
+    "id": "113949",
+    "name": "Johnny Evers",
+    "birthYear": 1881
+  },
+  {
+    "id": "113959",
+    "name": "Buck Ewing",
+    "birthYear": 1859
+  },
+  {
+    "id": "113965",
+    "name": "Red Faber",
+    "birthYear": 1888
+  },
+  {
+    "id": "113979",
+    "name": "Ferris Fain",
+    "birthYear": 1921
+  },
+  {
+    "id": "114019",
+    "name": "Duke Farrell",
+    "birthYear": 1866
+  },
+  {
+    "id": "114055",
+    "name": "Bob Feller",
+    "birthYear": 1918
+  },
+  {
+    "id": "114064",
+    "name": "Charlie Ferguson",
+    "birthYear": 1863
+  },
+  {
+    "id": "114079",
+    "name": "Tony Fernández",
+    "birthYear": 1962
+  },
+  {
+    "id": "114086",
+    "name": "Rick Ferrell",
+    "birthYear": 1905
+  },
+  {
+    "id": "114087",
+    "name": "Wes Ferrell",
+    "birthYear": 1908
+  },
+  {
+    "id": "114102",
+    "name": "Mark Fidrych",
+    "birthYear": 1954
+  },
+  {
+    "id": "114182",
+    "name": "Carlton Fisk",
+    "birthYear": 1947
+  },
+  {
+    "id": "114232",
+    "name": "Art Fletcher",
+    "birthYear": 1885
+  },
+  {
+    "id": "114235",
+    "name": "Elbie Fletcher",
+    "birthYear": 1916
+  },
+  {
+    "id": "114239",
+    "name": "Scott Fletcher",
+    "birthYear": 1958
+  },
+  {
+    "id": "114241",
+    "name": "Elmer Flick",
+    "birthYear": 1876
+  },
+  {
+    "id": "114248",
+    "name": "Curt Flood",
+    "birthYear": 1938
+  },
+  {
+    "id": "114305",
+    "name": "Russ Ford",
+    "birthYear": 1883
+  },
+  {
+    "id": "114330",
+    "name": "Eddie Foster",
+    "birthYear": 1887
+  },
+  {
+    "id": "114343",
+    "name": "Jack Fournier",
+    "birthYear": 1892
+  },
+  {
+    "id": "114346",
+    "name": "Dave Foutz",
+    "birthYear": 1856
+  },
+  {
+    "id": "114361",
+    "name": "Nellie Fox",
+    "birthYear": 1927
+  },
+  {
+    "id": "114367",
+    "name": "Jimmie Foxx",
+    "birthYear": 1907
+  },
+  {
+    "id": "114399",
+    "name": "Bill Freehan",
+    "birthYear": 1941
+  },
+  {
+    "id": "114414",
+    "name": "Jim Fregosi",
+    "birthYear": 1942
+  },
+  {
+    "id": "114427",
+    "name": "Lonny Frey",
+    "birthYear": 1910
+  },
+  {
+    "id": "114448",
+    "name": "Frankie Frisch",
+    "birthYear": 1897
+  },
+  {
+    "id": "114525",
+    "name": "Augie Galan",
+    "birthYear": 1912
+  },
+  {
+    "id": "114552",
+    "name": "Pud Galvin",
+    "birthYear": 1856
+  },
+  {
+    "id": "114596",
+    "name": "Nomar Garciaparra",
+    "birthYear": 1973
+  },
+  {
+    "id": "114617",
+    "name": "Larry Gardner",
+    "birthYear": 1886
+  },
+  {
+    "id": "114680",
+    "name": "Lou Gehrig",
+    "birthYear": 1903
+  },
+  {
+    "id": "114682",
+    "name": "Charlie Gehringer",
+    "birthYear": 1903
+  },
+  {
+    "id": "114739",
+    "name": "Jason Giambi",
+    "birthYear": 1971
+  },
+  {
+    "id": "114756",
+    "name": "Bob Gibson",
+    "birthYear": 1935
+  },
+  {
+    "id": "114789",
+    "name": "Brian Giles",
+    "birthYear": 1971
+  },
+  {
+    "id": "114810",
+    "name": "Jim Gilliam",
+    "birthYear": 1928
+  },
+  {
+    "id": "114846",
+    "name": "Jack Glasscock",
+    "birthYear": 1857
+  },
+  {
+    "id": "114849",
+    "name": "Tom Glavine",
+    "birthYear": 1966
+  },
+  {
+    "id": "114858",
+    "name": "Kid Gleason",
+    "birthYear": 1865
+  },
+  {
+    "id": "114917",
+    "name": "Lefty Gomez",
+    "birthYear": 1908
+  },
+  {
+    "id": "114947",
+    "name": "Dwight Gooden",
+    "birthYear": 1964
+  },
+  {
+    "id": "114952",
+    "name": "Billy Goodman",
+    "birthYear": 1926
+  },
+  {
+    "id": "114967",
+    "name": "Joe Gordon",
+    "birthYear": 1915
+  },
+  {
+    "id": "114972",
+    "name": "George Gore",
+    "birthYear": 1854
+  },
+  {
+    "id": "114987",
+    "name": "Goose Goslin",
+    "birthYear": 1900
+  },
+  {
+    "id": "114998",
+    "name": "Hank Gowdy",
+    "birthYear": 1889
+  },
+  {
+    "id": "115007",
+    "name": "Mark Grace",
+    "birthYear": 1964
+  },
+  {
+    "id": "115049",
+    "name": "George Grantham",
+    "birthYear": 1900
+  },
+  {
+    "id": "115096",
+    "name": "Hank Greenberg",
+    "birthYear": 1911
+  },
+  {
+    "id": "115117",
+    "name": "Vean Gregg",
+    "birthYear": 1885
+  },
+  {
+    "id": "115130",
+    "name": "Bobby Grich",
+    "birthYear": 1949
+  },
+  {
+    "id": "115135",
+    "name": "Ken Griffey Jr.",
+    "birthYear": 1969
+  },
+  {
+    "id": "115136",
+    "name": "Ken Griffey",
+    "birthYear": 1950
+  },
+  {
+    "id": "115143",
+    "name": "Mike Griffin",
+    "birthYear": 1865
+  },
+  {
+    "id": "115150",
+    "name": "Clark Griffith",
+    "birthYear": 1869
+  },
+  {
+    "id": "115176",
+    "name": "Dick Groat",
+    "birthYear": 1930
+  },
+  {
+    "id": "115179",
+    "name": "Heinie Groh",
+    "birthYear": 1889
+  },
+  {
+    "id": "115201",
+    "name": "Lefty Grove",
+    "birthYear": 1900
+  },
+  {
+    "id": "115228",
+    "name": "Ron Guidry",
+    "birthYear": 1950
+  },
+  {
+    "id": "115270",
+    "name": "Tony Gwynn",
+    "birthYear": 1960
+  },
+  {
+    "id": "115283",
+    "name": "Stan Hack",
+    "birthYear": 1909
+  },
+  {
+    "id": "115307",
+    "name": "Noodles Hahn",
+    "birthYear": 1879
+  },
+  {
+    "id": "115386",
+    "name": "Billy Hamilton",
+    "birthYear": 1866
+  },
+  {
+    "id": "115474",
+    "name": "Mike Hargrove",
+    "birthYear": 1949
+  },
+  {
+    "id": "115497",
+    "name": "Toby Harrah",
+    "birthYear": 1948
+  },
+  {
+    "id": "115502",
+    "name": "Bud Harrelson",
+    "birthYear": 1944
+  },
+  {
+    "id": "115527",
+    "name": "Joe Harris",
+    "birthYear": 1891
+  },
+  {
+    "id": "115572",
+    "name": "Gabby Hartnett",
+    "birthYear": 1900
+  },
+  {
+    "id": "115576",
+    "name": "Topsy Hartsel",
+    "birthYear": 1874
+  },
+  {
+    "id": "115633",
+    "name": "Pink Hawley",
+    "birthYear": 1872
+  },
+  {
+    "id": "115688",
+    "name": "Guy Hecker",
+    "birthYear": 1856
+  },
+  {
+    "id": "115705",
+    "name": "Harry Heilmann",
+    "birthYear": 1894
+  },
+  {
+    "id": "115732",
+    "name": "Todd Helton",
+    "birthYear": 1973
+  },
+  {
+    "id": "115742",
+    "name": "Solly Hemus",
+    "birthYear": 1923
+  },
+  {
+    "id": "115749",
+    "name": "Rickey Henderson",
+    "birthYear": 1958
+  },
+  {
+    "id": "115778",
+    "name": "Tommy Henrich",
+    "birthYear": 1913
+  },
+  {
+    "id": "115797",
+    "name": "Pat Hentgen",
+    "birthYear": 1968
+  },
+  {
+    "id": "115808",
+    "name": "Babe Herman",
+    "birthYear": 1903
+  },
+  {
+    "id": "115809",
+    "name": "Billy Herman",
+    "birthYear": 1909
+  },
+  {
+    "id": "115826",
+    "name": "Keith Hernandez",
+    "birthYear": 1953
+  },
+  {
+    "id": "115839",
+    "name": "Tom Herr",
+    "birthYear": 1956
+  },
+  {
+    "id": "115864",
+    "name": "Buck Herzog",
+    "birthYear": 1885
+  },
+  {
+    "id": "115921",
+    "name": "Teddy Higuera",
+    "birthYear": 1957
+  },
+  {
+    "id": "115966",
+    "name": "Paul Hines",
+    "birthYear": 1855
+  },
+  {
+    "id": "116087",
+    "name": "Charlie Hollocher",
+    "birthYear": 1896
+  },
+  {
+    "id": "116106",
+    "name": "Tommy Holmes",
+    "birthYear": 1917
+  },
+  {
+    "id": "116127",
+    "name": "Harry Hooper",
+    "birthYear": 1887
+  },
+  {
+    "id": "116145",
+    "name": "Johnny Hopp",
+    "birthYear": 1916
+  },
+  {
+    "id": "116156",
+    "name": "Rogers Hornsby",
+    "birthYear": 1896
+  },
+  {
+    "id": "116238",
+    "name": "Billy Hoy",
+    "birthYear": 1862
+  },
+  {
+    "id": "116249",
+    "name": "Carl Hubbell",
+    "birthYear": 1903
+  },
+  {
+    "id": "116275",
+    "name": "Miller Huggins",
+    "birthYear": 1878
+  },
+  {
+    "id": "116325",
+    "name": "Ron Hunt",
+    "birthYear": 1941
+  },
+  {
+    "id": "116369",
+    "name": "Bill Hutchison",
+    "birthYear": 1859
+  },
+  {
+    "id": "116432",
+    "name": "Joe Jackson",
+    "birthYear": 1887
+  },
+  {
+    "id": "116439",
+    "name": "Reggie Jackson",
+    "birthYear": 1946
+  },
+  {
+    "id": "116445",
+    "name": "Travis Jackson",
+    "birthYear": 1903
+  },
+  {
+    "id": "116459",
+    "name": "Baby Doll Jacobson",
+    "birthYear": 1890
+  },
+  {
+    "id": "116488",
+    "name": "Charlie Jamieson",
+    "birthYear": 1893
+  },
+  {
+    "id": "116506",
+    "name": "Stan Javier",
+    "birthYear": 1964
+  },
+  {
+    "id": "116522",
+    "name": "Fergie Jenkins",
+    "birthYear": 1942
+  },
+  {
+    "id": "116528",
+    "name": "Hughie Jennings",
+    "birthYear": 1869
+  },
+  {
+    "id": "116539",
+    "name": "Derek Jeter",
+    "birthYear": 1974
+  },
+  {
+    "id": "116603",
+    "name": "Lance Johnson",
+    "birthYear": 1963
+  },
+  {
+    "id": "116615",
+    "name": "Randy Johnson",
+    "birthYear": 1963
+  },
+  {
+    "id": "116620",
+    "name": "Bob Johnson",
+    "birthYear": 1905
+  },
+  {
+    "id": "116635",
+    "name": "Walter Johnson",
+    "birthYear": 1887
+  },
+  {
+    "id": "116662",
+    "name": "Andruw Jones",
+    "birthYear": 1977
+  },
+  {
+    "id": "116670",
+    "name": "Charley Jones",
+    "birthYear": 1852
+  },
+  {
+    "id": "116685",
+    "name": "Fielder Jones",
+    "birthYear": 1871
+  },
+  {
+    "id": "116706",
+    "name": "Chipper Jones",
+    "birthYear": 1972
+  },
+  {
+    "id": "116772",
+    "name": "Addie Joss",
+    "birthYear": 1880
+  },
+  {
+    "id": "116779",
+    "name": "Bill Joyce",
+    "birthYear": 1867
+  },
+  {
+    "id": "116786",
+    "name": "Joe Judge",
+    "birthYear": 1894
+  },
+  {
+    "id": "116795",
+    "name": "Billy Jurges",
+    "birthYear": 1908
+  },
+  {
+    "id": "116822",
+    "name": "Al Kaline",
+    "birthYear": 1934
+  },
+  {
+    "id": "116825",
+    "name": "Willie Kamm",
+    "birthYear": 1900
+  },
+  {
+    "id": "116860",
+    "name": "Benny Kauff",
+    "birthYear": 1890
+  },
+  {
+    "id": "116888",
+    "name": "Tim Keefe",
+    "birthYear": 1857
+  },
+  {
+    "id": "116891",
+    "name": "Willie Keeler",
+    "birthYear": 1872
+  },
+  {
+    "id": "116913",
+    "name": "George Kell",
+    "birthYear": 1922
+  },
+  {
+    "id": "116919",
+    "name": "Charlie Keller",
+    "birthYear": 1916
+  },
+  {
+    "id": "116926",
+    "name": "Joe Kelley",
+    "birthYear": 1871
+  },
+  {
+    "id": "116953",
+    "name": "King Kelly",
+    "birthYear": 1857
+  },
+  {
+    "id": "116974",
+    "name": "Jason Kendall",
+    "birthYear": 1974
+  },
+  {
+    "id": "117056",
+    "name": "Frank Killen",
+    "birthYear": 1870
+  },
+  {
+    "id": "117059",
+    "name": "Matt Kilroy",
+    "birthYear": 1866
+  },
+  {
+    "id": "117073",
+    "name": "Silver King",
+    "birthYear": 1868
+  },
+  {
+    "id": "117158",
+    "name": "Johnny Kling",
+    "birthYear": 1875
+  },
+  {
+    "id": "117197",
+    "name": "Chuck Knoblauch",
+    "birthYear": 1968
+  },
+  {
+    "id": "117245",
+    "name": "Ed Konetchy",
+    "birthYear": 1885
+  },
+  {
+    "id": "117277",
+    "name": "Sandy Koufax",
+    "birthYear": 1935
+  },
+  {
+    "id": "117414",
+    "name": "Nap Lajoie",
+    "birthYear": 1874
+  },
+  {
+    "id": "117476",
+    "name": "Bill Lange",
+    "birthYear": 1871
+  },
+  {
+    "id": "117480",
+    "name": "Mark Langston",
+    "birthYear": 1960
+  },
+  {
+    "id": "117488",
+    "name": "Carney Lansford",
+    "birthYear": 1957
+  },
+  {
+    "id": "117501",
+    "name": "Barry Larkin",
+    "birthYear": 1964
+  },
+  {
+    "id": "117505",
+    "name": "Henry Larkin",
+    "birthYear": 1860
+  },
+  {
+    "id": "117528",
+    "name": "Arlie Latham",
+    "birthYear": 1860
+  },
+  {
+    "id": "117577",
+    "name": "Tony Lazzeri",
+    "birthYear": 1903
+  },
+  {
+    "id": "117582",
+    "name": "Tommy Leach",
+    "birthYear": 1877
+  },
+  {
+    "id": "117615",
+    "name": "Thornton Lee",
+    "birthYear": 1906
+  },
+  {
+    "id": "117669",
+    "name": "Chet Lemon",
+    "birthYear": 1955
+  },
+  {
+    "id": "117690",
+    "name": "Dutch Leonard",
+    "birthYear": 1892
+  },
+  {
+    "id": "117738",
+    "name": "Buddy Lewis",
+    "birthYear": 1916
+  },
+  {
+    "id": "117846",
+    "name": "Hans Lobert",
+    "birthYear": 1881
+  },
+  {
+    "id": "117863",
+    "name": "Kenny Lofton",
+    "birthYear": 1967
+  },
+  {
+    "id": "117867",
+    "name": "Johnny Logan",
+    "birthYear": 1926
+  },
+  {
+    "id": "117875",
+    "name": "Mickey Lolich",
+    "birthYear": 1940
+  },
+  {
+    "id": "117890",
+    "name": "Herman Long",
+    "birthYear": 1866
+  },
+  {
+    "id": "117912",
+    "name": "Davey Lopes",
+    "birthYear": 1945
+  },
+  {
+    "id": "118012",
+    "name": "Dolf Luque",
+    "birthYear": 1890
+  },
+  {
+    "id": "118040",
+    "name": "Fred Lynn",
+    "birthYear": 1952
+  },
+  {
+    "id": "118047",
+    "name": "Denny Lyons",
+    "birthYear": 1866
+  },
+  {
+    "id": "118117",
+    "name": "Garry Maddox",
+    "birthYear": 1949
+  },
+  {
+    "id": "118120",
+    "name": "Greg Maddux",
+    "birthYear": 1966
+  },
+  {
+    "id": "118127",
+    "name": "Bill Madlock",
+    "birthYear": 1951
+  },
+  {
+    "id": "118135",
+    "name": "Sherry Magee",
+    "birthYear": 1884
+  },
+  {
+    "id": "118216",
+    "name": "Jim Maloney",
+    "birthYear": 1940
+  },
+  {
+    "id": "118258",
+    "name": "Mickey Mantle",
+    "birthYear": 1931
+  },
+  {
+    "id": "118265",
+    "name": "Heinie Manush",
+    "birthYear": 1901
+  },
+  {
+    "id": "118276",
+    "name": "Rabbit Maranville",
+    "birthYear": 1891
+  },
+  {
+    "id": "118283",
+    "name": "Juan Marichal",
+    "birthYear": 1937
+  },
+  {
+    "id": "118286",
+    "name": "Marty Marion",
+    "birthYear": 1916
+  },
+  {
+    "id": "118365",
+    "name": "Edgar Martínez",
+    "birthYear": 1963
+  },
+  {
+    "id": "118377",
+    "name": "Pedro Martínez",
+    "birthYear": 1971
+  },
+  {
+    "id": "118416",
+    "name": "Eddie Mathews",
+    "birthYear": 1931
+  },
+  {
+    "id": "118419",
+    "name": "Bobby Mathews",
+    "birthYear": 1851
+  },
+  {
+    "id": "118422",
+    "name": "Christy Mathewson",
+    "birthYear": 1880
+  },
+  {
+    "id": "118428",
+    "name": "Jon Matlack",
+    "birthYear": 1950
+  },
+  {
+    "id": "118443",
+    "name": "Don Mattingly",
+    "birthYear": 1961
+  },
+  {
+    "id": "118495",
+    "name": "Willie Mays",
+    "birthYear": 1931
+  },
+  {
+    "id": "118497",
+    "name": "Bill Mazeroski",
+    "birthYear": 1936
+  },
+  {
+    "id": "118522",
+    "name": "George McBride",
+    "birthYear": 1880
+  },
+  {
+    "id": "118523",
+    "name": "Dick McBride",
+    "birthYear": 1847
+  },
+  {
+    "id": "118595",
+    "name": "Jim McCormick",
+    "birthYear": 1856
+  },
+  {
+    "id": "118604",
+    "name": "Barney McCosky",
+    "birthYear": 1917
+  },
+  {
+    "id": "118655",
+    "name": "Gil McDougald",
+    "birthYear": 1928
+  },
+  {
+    "id": "118674",
+    "name": "Ed McFarland",
+    "birthYear": 1873
+  },
+  {
+    "id": "118684",
+    "name": "Dan McGann",
+    "birthYear": 1871
+  },
+  {
+    "id": "118694",
+    "name": "Willie McGee",
+    "birthYear": 1958
+  },
+  {
+    "id": "118713",
+    "name": "Joe McGinnity",
+    "birthYear": 1871
+  },
+  {
+    "id": "118726",
+    "name": "John McGraw",
+    "birthYear": 1873
+  },
+  {
+    "id": "118738",
+    "name": "Deacon McGuire",
+    "birthYear": 1863
+  },
+  {
+    "id": "118753",
+    "name": "Stuffy McInnis",
+    "birthYear": 1890
+  },
+  {
+    "id": "118758",
+    "name": "Matty McIntyre",
+    "birthYear": 1880
+  },
+  {
+    "id": "118765",
+    "name": "Ed McKean",
+    "birthYear": 1864
+  },
+  {
+    "id": "118817",
+    "name": "Sadie McMahon",
+    "birthYear": 1867
+  },
+  {
+    "id": "118822",
+    "name": "Marty McManus",
+    "birthYear": 1900
+  },
+  {
+    "id": "118860",
+    "name": "Bid McPhee",
+    "birthYear": 1859
+  },
+  {
+    "id": "118867",
+    "name": "George McQuillan",
+    "birthYear": 1885
+  },
+  {
+    "id": "118904",
+    "name": "Joe Medwick",
+    "birthYear": 1911
+  },
+  {
+    "id": "118910",
+    "name": "Jouett Meekin",
+    "birthYear": 1867
+  },
+  {
+    "id": "118982",
+    "name": "Sam Mertes",
+    "birthYear": 1872
+  },
+  {
+    "id": "119021",
+    "name": "Jack Meyers",
+    "birthYear": 1880
+  },
+  {
+    "id": "119046",
+    "name": "Clyde Milan",
+    "birthYear": 1887
+  },
+  {
+    "id": "119176",
+    "name": "Minnie Miñoso",
+    "birthYear": 1923
+  },
+  {
+    "id": "119207",
+    "name": "Johnny Mize",
+    "birthYear": 1913
+  },
+  {
+    "id": "119236",
+    "name": "Paul Molitor",
+    "birthYear": 1956
+  },
+  {
+    "id": "119371",
+    "name": "Joe Morgan",
+    "birthYear": 1943
+  },
+  {
+    "id": "119393",
+    "name": "John Morrill",
+    "birthYear": 1855
+  },
+  {
+    "id": "119397",
+    "name": "Ed Morris",
+    "birthYear": 1862
+  },
+  {
+    "id": "119438",
+    "name": "Wally Moses",
+    "birthYear": 1910
+  },
+  {
+    "id": "119450",
+    "name": "Johnny Mostil",
+    "birthYear": 1896
+  },
+  {
+    "id": "119466",
+    "name": "Mike Mowrey",
+    "birthYear": 1884
+  },
+  {
+    "id": "119489",
+    "name": "Tony Mullane",
+    "birthYear": 1859
+  },
+  {
+    "id": "119531",
+    "name": "Thurman Munson",
+    "birthYear": 1947
+  },
+  {
+    "id": "119546",
+    "name": "Danny Murphy",
+    "birthYear": 1876
+  },
+  {
+    "id": "119602",
+    "name": "Stan Musial",
+    "birthYear": 1920
+  },
+  {
+    "id": "119613",
+    "name": "Buddy Myer",
+    "birthYear": 1904
+  },
+  {
+    "id": "119661",
+    "name": "Billy Nash",
+    "birthYear": 1865
+  },
+  {
+    "id": "119720",
+    "name": "Graig Nettles",
+    "birthYear": 1944
+  },
+  {
+    "id": "119739",
+    "name": "Hal Newhouser",
+    "birthYear": 1921
+  },
+  {
+    "id": "119761",
+    "name": "Kid Nichols",
+    "birthYear": 1869
+  },
+  {
+    "id": "119786",
+    "name": "Phil Niekro",
+    "birthYear": 1939
+  },
+  {
+    "id": "119845",
+    "name": "Bill North",
+    "birthYear": 1948
+  },
+  {
+    "id": "119884",
+    "name": "Ken Oberkfell",
+    "birthYear": 1956
+  },
+  {
+    "id": "119976",
+    "name": "John Olerud",
+    "birthYear": 1968
+  },
+  {
+    "id": "119980",
+    "name": "Tony Oliva",
+    "birthYear": 1938
+  },
+  {
+    "id": "119983",
+    "name": "Al Oliver",
+    "birthYear": 1946
+  },
+  {
+    "id": "120022",
+    "name": "Tip O'Neill",
+    "birthYear": 1860
+  },
+  {
+    "id": "120031",
+    "name": "Steve O'Neill",
+    "birthYear": 1891
+  },
+  {
+    "id": "120054",
+    "name": "Jim O'Rourke",
+    "birthYear": 1850
+  },
+  {
+    "id": "120063",
+    "name": "Dave Orr",
+    "birthYear": 1859
+  },
+  {
+    "id": "120072",
+    "name": "Al Orth",
+    "birthYear": 1872
+  },
+  {
+    "id": "120111",
+    "name": "Amos Otis",
+    "birthYear": 1947
+  },
+  {
+    "id": "120117",
+    "name": "Mel Ott",
+    "birthYear": 1909
+  },
+  {
+    "id": "120217",
+    "name": "Freddy Parent",
+    "birthYear": 1875
+  },
+  {
+    "id": "120266",
+    "name": "Camilo Pascual",
+    "birthYear": 1934
+  },
+  {
+    "id": "120270",
+    "name": "Dode Paskert",
+    "birthYear": 1881
+  },
+  {
+    "id": "120280",
+    "name": "Freddie Patek",
+    "birthYear": 1944
+  },
+  {
+    "id": "120344",
+    "name": "Roger Peckinpaugh",
+    "birthYear": 1891
+  },
+  {
+    "id": "120438",
+    "name": "Gaylord Perry",
+    "birthYear": 1938
+  },
+  {
+    "id": "120450",
+    "name": "Johnny Pesky",
+    "birthYear": 1919
+  },
+  {
+    "id": "120475",
+    "name": "Rico Petrocelli",
+    "birthYear": 1943
+  },
+  {
+    "id": "120481",
+    "name": "Gary Pettis",
+    "birthYear": 1958
+  },
+  {
+    "id": "120522",
+    "name": "Tony Phillips",
+    "birthYear": 1959
+  },
+  {
+    "id": "120536",
+    "name": "Mike Piazza",
+    "birthYear": 1968
+  },
+  {
+    "id": "120590",
+    "name": "Vada Pinson",
+    "birthYear": 1938
+  },
+  {
+    "id": "120594",
+    "name": "Wally Pipp",
+    "birthYear": 1893
+  },
+  {
+    "id": "120616",
+    "name": "Eddie Plank",
+    "birthYear": 1875
+  },
+  {
+    "id": "120678",
+    "name": "Darrell Porter",
+    "birthYear": 1952
+  },
+  {
+    "id": "120743",
+    "name": "Del Pratt",
+    "birthYear": 1888
+  },
+  {
+    "id": "120790",
+    "name": "Kirby Puckett",
+    "birthYear": 1960
+  },
+  {
+    "id": "120795",
+    "name": "Terry Puhl",
+    "birthYear": 1956
+  },
+  {
+    "id": "120867",
+    "name": "Old Hoss Radbourn",
+    "birthYear": 1854
+  },
+  {
+    "id": "120891",
+    "name": "Tim Raines",
+    "birthYear": 1959
+  },
+  {
+    "id": "120919",
+    "name": "Toad Ramsey",
+    "birthYear": 1864
+  },
+  {
+    "id": "120927",
+    "name": "Willie Randolph",
+    "birthYear": 1954
+  },
+  {
+    "id": "121010",
+    "name": "Pee Wee Reese",
+    "birthYear": 1918
+  },
+  {
+    "id": "121089",
+    "name": "Rick Reuschel",
+    "birthYear": 1949
+  },
+  {
+    "id": "121122",
+    "name": "Billy Rhines",
+    "birthYear": 1869
+  },
+  {
+    "id": "121137",
+    "name": "Sam Rice",
+    "birthYear": 1890
+  },
+  {
+    "id": "121153",
+    "name": "Hardy Richardson",
+    "birthYear": 1855
+  },
+  {
+    "id": "121206",
+    "name": "José Rijo",
+    "birthYear": 1965
+  },
+  {
+    "id": "121222",
+    "name": "Cal Ripken Jr.",
+    "birthYear": 1960
+  },
+  {
+    "id": "121232",
+    "name": "Claude Ritchey",
+    "birthYear": 1873
+  },
+  {
+    "id": "121253",
+    "name": "Mickey Rivers",
+    "birthYear": 1948
+  },
+  {
+    "id": "121257",
+    "name": "Phil Rizzuto",
+    "birthYear": 1917
+  },
+  {
+    "id": "121283",
+    "name": "Robin Roberts",
+    "birthYear": 1926
+  },
+  {
+    "id": "121301",
+    "name": "Brooks Robinson",
+    "birthYear": 1937
+  },
+  {
+    "id": "121311",
+    "name": "Frank Robinson",
+    "birthYear": 1935
+  },
+  {
+    "id": "121314",
+    "name": "Jackie Robinson",
+    "birthYear": 1919
+  },
+  {
+    "id": "121347",
+    "name": "Alex Rodriguez",
+    "birthYear": 1975
+  },
+  {
+    "id": "121358",
+    "name": "Iván Rodríguez",
+    "birthYear": 1971
+  },
+  {
+    "id": "121379",
+    "name": "Billy Rogell",
+    "birthYear": 1904
+  },
+  {
+    "id": "121409",
+    "name": "Scott Rolen",
+    "birthYear": 1975
+  },
+  {
+    "id": "121410",
+    "name": "Red Rolfe",
+    "birthYear": 1908
+  },
+  {
+    "id": "121454",
+    "name": "Pete Rose",
+    "birthYear": 1941
+  },
+  {
+    "id": "121461",
+    "name": "Al Rosen",
+    "birthYear": 1924
+  },
+  {
+    "id": "121497",
+    "name": "Edd Roush",
+    "birthYear": 1893
+  },
+  {
+    "id": "121505",
+    "name": "Jack Rowe",
+    "birthYear": 1856
+  },
+  {
+    "id": "121530",
+    "name": "Nap Rucker",
+    "birthYear": 1884
+  },
+  {
+    "id": "121540",
+    "name": "Muddy Ruel",
+    "birthYear": 1896
+  },
+  {
+    "id": "121555",
+    "name": "Pete Runnels",
+    "birthYear": 1928
+  },
+  {
+    "id": "121559",
+    "name": "Amos Rusie",
+    "birthYear": 1871
+  },
+  {
+    "id": "121564",
+    "name": "Reb Russell",
+    "birthYear": 1889
+  },
+  {
+    "id": "121574",
+    "name": "Bill Russell",
+    "birthYear": 1948
+  },
+  {
+    "id": "121578",
+    "name": "Babe Ruth",
+    "birthYear": 1895
+  },
+  {
+    "id": "121588",
+    "name": "Jimmy Ryan",
+    "birthYear": 1863
+  },
+  {
+    "id": "121604",
+    "name": "Bret Saberhagen",
+    "birthYear": 1964
+  },
+  {
+    "id": "121623",
+    "name": "Johnny Sain",
+    "birthYear": 1917
+  },
+  {
+    "id": "121663",
+    "name": "Rey Sánchez",
+    "birthYear": 1967
+  },
+  {
+    "id": "121665",
+    "name": "Ryne Sandberg",
+    "birthYear": 1959
+  },
+  {
+    "id": "121666",
+    "name": "Ben Sanders",
+    "birthYear": 1865
+  },
+  {
+    "id": "121686",
+    "name": "Manny Sanguillén",
+    "birthYear": 1944
+  },
+  {
+    "id": "121697",
+    "name": "Ron Santo",
+    "birthYear": 1940
+  },
+  {
+    "id": "121732",
+    "name": "Steve Sax",
+    "birthYear": 1960
+  },
+  {
+    "id": "121766",
+    "name": "Ray Schalk",
+    "birthYear": 1892
+  },
+  {
+    "id": "121771",
+    "name": "Wally Schang",
+    "birthYear": 1889
+  },
+  {
+    "id": "121811",
+    "name": "Curt Schilling",
+    "birthYear": 1966
+  },
+  {
+    "id": "121836",
+    "name": "Mike Schmidt",
+    "birthYear": 1949
+  },
+  {
+    "id": "121851",
+    "name": "Red Schoendienst",
+    "birthYear": 1923
+  },
+  {
+    "id": "121919",
+    "name": "Mike Scioscia",
+    "birthYear": 1958
+  },
+  {
+    "id": "121961",
+    "name": "Tom Seaver",
+    "birthYear": 1944
+  },
+  {
+    "id": "121983",
+    "name": "Kevin Seitzer",
+    "birthYear": 1962
+  },
+  {
+    "id": "121984",
+    "name": "Kip Selbach",
+    "birthYear": 1872
+  },
+  {
+    "id": "122019",
+    "name": "Ed Seward",
+    "birthYear": 1867
+  },
+  {
+    "id": "122023",
+    "name": "Joe Sewell",
+    "birthYear": 1898
+  },
+  {
+    "id": "122034",
+    "name": "Cy Seymour",
+    "birthYear": 1872
+  },
+  {
+    "id": "122060",
+    "name": "Bobby Shantz",
+    "birthYear": 1925
+  },
+  {
+    "id": "122100",
+    "name": "Jimmy Sheckard",
+    "birthYear": 1878
+  },
+  {
+    "id": "122176",
+    "name": "Urban Shocker",
+    "birthYear": 1890
+  },
+  {
+    "id": "122192",
+    "name": "Burt Shotton",
+    "birthYear": 1884
+  },
+  {
+    "id": "122240",
+    "name": "Al Simmons",
+    "birthYear": 1902
+  },
+  {
+    "id": "122247",
+    "name": "Ted Simmons",
+    "birthYear": 1949
+  },
+  {
+    "id": "122280",
+    "name": "George Sisler",
+    "birthYear": 1893
+  },
+  {
+    "id": "122319",
+    "name": "Enos Slaughter",
+    "birthYear": 1916
+  },
+  {
+    "id": "122360",
+    "name": "Reggie Smith",
+    "birthYear": 1945
+  },
+  {
+    "id": "122380",
+    "name": "Elmer Smith",
+    "birthYear": 1868
+  },
+  {
+    "id": "122411",
+    "name": "Red Smith",
+    "birthYear": 1890
+  },
+  {
+    "id": "122430",
+    "name": "Lonnie Smith",
+    "birthYear": 1955
+  },
+  {
+    "id": "122439",
+    "name": "Ozzie Smith",
+    "birthYear": 1954
+  },
+  {
+    "id": "122488",
+    "name": "Duke Snider",
+    "birthYear": 1926
+  },
+  {
+    "id": "122544",
+    "name": "Sammy Sosa",
+    "birthYear": 1968
+  },
+  {
+    "id": "122557",
+    "name": "Warren Spahn",
+    "birthYear": 1921
+  },
+  {
+    "id": "122558",
+    "name": "Al Spalding",
+    "birthYear": 1850
+  },
+  {
+    "id": "122566",
+    "name": "Tris Speaker",
+    "birthYear": 1888
+  },
+  {
+    "id": "122573",
+    "name": "Chris Speier",
+    "birthYear": 1950
+  },
+  {
+    "id": "122638",
+    "name": "Chick Stahl",
+    "birthYear": 1873
+  },
+  {
+    "id": "122666",
+    "name": "Eddie Stanky",
+    "birthYear": 1915
+  },
+  {
+    "id": "122695",
+    "name": "Joe Start",
+    "birthYear": 1842
+  },
+  {
+    "id": "122729",
+    "name": "Harry Steinfeldt",
+    "birthYear": 1875
+  },
+  {
+    "id": "122749",
+    "name": "Vern Stephens",
+    "birthYear": 1920
+  },
+  {
+    "id": "122752",
+    "name": "Riggs Stephenson",
+    "birthYear": 1898
+  },
+  {
+    "id": "122806",
+    "name": "Snuffy Stirnweiss",
+    "birthYear": 1918
+  },
+  {
+    "id": "122807",
+    "name": "Jack Stivetts",
+    "birthYear": 1868
+  },
+  {
+    "id": "122809",
+    "name": "Milt Stock",
+    "birthYear": 1893
+  },
+  {
+    "id": "122825",
+    "name": "George Stone",
+    "birthYear": 1876
+  },
+  {
+    "id": "122828",
+    "name": "John Stone",
+    "birthYear": 1905
+  },
+  {
+    "id": "122845",
+    "name": "Harry Stovey",
+    "birthYear": 1856
+  },
+  {
+    "id": "122859",
+    "name": "Scott Stratton",
+    "birthYear": 1869
+  },
+  {
+    "id": "122890",
+    "name": "Amos Strunk",
+    "birthYear": 1889
+  },
+  {
+    "id": "122983",
+    "name": "Jim Sundberg",
+    "birthYear": 1951
+  },
+  {
+    "id": "123007",
+    "name": "Ezra Sutton",
+    "birthYear": 1849
+  },
+  {
+    "id": "123034",
+    "name": "Charlie Sweeney",
+    "birthYear": 1863
+  },
+  {
+    "id": "123087",
+    "name": "Lee Tannehill",
+    "birthYear": 1880
+  },
+  {
+    "id": "123162",
+    "name": "Billy Taylor",
+    "birthYear": 1855
+  },
+  {
+    "id": "123182",
+    "name": "Garry Templeton",
+    "birthYear": 1956
+  },
+  {
+    "id": "123183",
+    "name": "Gene Tenace",
+    "birthYear": 1946
+  },
+  {
+    "id": "123188",
+    "name": "Fred Tenney",
+    "birthYear": 1871
+  },
+  {
+    "id": "123203",
+    "name": "Bill Terry",
+    "birthYear": 1898
+  },
+  {
+    "id": "123245",
+    "name": "Frank Thomas",
+    "birthYear": 1968
+  },
+  {
+    "id": "123262",
+    "name": "Roy Thomas",
+    "birthYear": 1874
+  },
+  {
+    "id": "123300",
+    "name": "Robby Thompson",
+    "birthYear": 1962
+  },
+  {
+    "id": "123303",
+    "name": "Sam Thompson",
+    "birthYear": 1860
+  },
+  {
+    "id": "123337",
+    "name": "Mike Tiernan",
+    "birthYear": 1867
+  },
+  {
+    "id": "123353",
+    "name": "Joe Tinker",
+    "birthYear": 1880
+  },
+  {
+    "id": "123363",
+    "name": "John Titus",
+    "birthYear": 1876
+  },
+  {
+    "id": "123406",
+    "name": "Joe Torre",
+    "birthYear": 1940
+  },
+  {
+    "id": "123421",
+    "name": "César Tovar",
+    "birthYear": 1940
+  },
+  {
+    "id": "123437",
+    "name": "Alan Trammell",
+    "birthYear": 1958
+  },
+  {
+    "id": "123443",
+    "name": "Cecil Travis",
+    "birthYear": 1913
+  },
+  {
+    "id": "123446",
+    "name": "Pie Traynor",
+    "birthYear": 1898
+  },
+  {
+    "id": "123479",
+    "name": "Dizzy Trout",
+    "birthYear": 1915
+  },
+  {
+    "id": "123496",
+    "name": "Tommy Tucker",
+    "birthYear": 1863
+  },
+  {
+    "id": "123517",
+    "name": "Terry Turner",
+    "birthYear": 1881
+  },
+  {
+    "id": "123550",
+    "name": "George Uhle",
+    "birthYear": 1898
+  },
+  {
+    "id": "123608",
+    "name": "John Valentin",
+    "birthYear": 1967
+  },
+  {
+    "id": "123623",
+    "name": "Elmer Valo",
+    "birthYear": 1921
+  },
+  {
+    "id": "123630",
+    "name": "Dazzy Vance",
+    "birthYear": 1891
+  },
+  {
+    "id": "123646",
+    "name": "George Van Haltren",
+    "birthYear": 1866
+  },
+  {
+    "id": "123653",
+    "name": "Andy Van Slyke",
+    "birthYear": 1960
+  },
+  {
+    "id": "123671",
+    "name": "Arky Vaughan",
+    "birthYear": 1912
+  },
+  {
+    "id": "123681",
+    "name": "Bobby Veach",
+    "birthYear": 1888
+  },
+  {
+    "id": "123697",
+    "name": "Robin Ventura",
+    "birthYear": 1967
+  },
+  {
+    "id": "123744",
+    "name": "Omar Vizquel",
+    "birthYear": 1967
+  },
+  {
+    "id": "123767",
+    "name": "Rube Waddell",
+    "birthYear": 1876
+  },
+  {
+    "id": "123784",
+    "name": "Honus Wagner",
+    "birthYear": 1874
+  },
+  {
+    "id": "123820",
+    "name": "Dixie Walker",
+    "birthYear": 1910
+  },
+  {
+    "id": "123833",
+    "name": "Larry Walker",
+    "birthYear": 1966
+  },
+  {
+    "id": "123864",
+    "name": "Bobby Wallace",
+    "birthYear": 1873
+  },
+  {
+    "id": "123878",
+    "name": "Ed Walsh",
+    "birthYear": 1881
+  },
+  {
+    "id": "123898",
+    "name": "Bucky Walters",
+    "birthYear": 1909
+  },
+  {
+    "id": "123904",
+    "name": "Lloyd Waner",
+    "birthYear": 1906
+  },
+  {
+    "id": "123905",
+    "name": "Paul Waner",
+    "birthYear": 1903
+  },
+  {
+    "id": "123921",
+    "name": "John Ward",
+    "birthYear": 1860
+  },
+  {
+    "id": "124003",
+    "name": "Buck Weaver",
+    "birthYear": 1890
+  },
+  {
+    "id": "124011",
+    "name": "Sam Weaver",
+    "birthYear": 1855
+  },
+  {
+    "id": "124062",
+    "name": "Mickey Welch",
+    "birthYear": 1859
+  },
+  {
+    "id": "124111",
+    "name": "Sam West",
+    "birthYear": 1904
+  },
+  {
+    "id": "124134",
+    "name": "Zack Wheat",
+    "birthYear": 1888
+  },
+  {
+    "id": "124154",
+    "name": "Lou Whitaker",
+    "birthYear": 1957
+  },
+  {
+    "id": "124164",
+    "name": "Devon White",
+    "birthYear": 1962
+  },
+  {
+    "id": "124175",
+    "name": "Deacon White",
+    "birthYear": 1847
+  },
+  {
+    "id": "124186",
+    "name": "Roy White",
+    "birthYear": 1943
+  },
+  {
+    "id": "124194",
+    "name": "Will White",
+    "birthYear": 1854
+  },
+  {
+    "id": "124221",
+    "name": "Jim Whitney",
+    "birthYear": 1857
+  },
+  {
+    "id": "124240",
+    "name": "George Weidman",
+    "birthYear": 1861
+  },
+  {
+    "id": "124288",
+    "name": "Bernie Williams",
+    "birthYear": 1968
+  },
+  {
+    "id": "124290",
+    "name": "Billy Williams",
+    "birthYear": 1938
+  },
+  {
+    "id": "124319",
+    "name": "Jimmy Williams",
+    "birthYear": 1876
+  },
+  {
+    "id": "124321",
+    "name": "Ken Williams",
+    "birthYear": 1890
+  },
+  {
+    "id": "124341",
+    "name": "Ted Williams",
+    "birthYear": 1918
+  },
+  {
+    "id": "124350",
+    "name": "Ed Williamson",
+    "birthYear": 1857
+  },
+  {
+    "id": "124364",
+    "name": "Vic Willis",
+    "birthYear": 1876
+  },
+  {
+    "id": "124371",
+    "name": "Maury Wills",
+    "birthYear": 1932
+  },
+  {
+    "id": "124435",
+    "name": "Willie Wilson",
+    "birthYear": 1955
+  },
+  {
+    "id": "124535",
+    "name": "Smoky Joe Wood",
+    "birthYear": 1889
+  },
+  {
+    "id": "124543",
+    "name": "Wilbur Wood",
+    "birthYear": 1941
+  },
+  {
+    "id": "124597",
+    "name": "George Wright",
+    "birthYear": 1847
+  },
+  {
+    "id": "124632",
+    "name": "Butch Wynegar",
+    "birthYear": 1956
+  },
+  {
+    "id": "124634",
+    "name": "Jim Wynn",
+    "birthYear": 1942
+  },
+  {
+    "id": "124650",
+    "name": "Carl Yastrzemski",
+    "birthYear": 1939
+  },
+  {
+    "id": "124682",
+    "name": "Eddie Yost",
+    "birthYear": 1926
+  },
+  {
+    "id": "124692",
+    "name": "Cy Young",
+    "birthYear": 1867
+  },
+  {
+    "id": "124701",
+    "name": "Irv Young",
+    "birthYear": 1877
+  },
+  {
+    "id": "124717",
+    "name": "Ross Youngs",
+    "birthYear": 1897
+  },
+  {
+    "id": "124721",
+    "name": "Robin Yount",
+    "birthYear": 1955
+  },
+  {
+    "id": "124767",
+    "name": "Charles Zimmer",
+    "birthYear": 1860
+  },
+  {
+    "id": "124771",
+    "name": "Heinie Zimmerman",
+    "birthYear": 1887
+  },
+  {
+    "id": "134181",
+    "name": "Adrian Beltré",
+    "birthYear": 1979
+  },
+  {
+    "id": "135784",
+    "name": "Plácido Polanco",
+    "birthYear": 1975
+  },
+  {
+    "id": "136770",
+    "name": "J.D. Drew",
+    "birthYear": 1975
+  },
+  {
+    "id": "136860",
+    "name": "Carlos Beltrán",
+    "birthYear": 1977
+  },
+  {
+    "id": "136880",
+    "name": "Roy Halladay",
+    "birthYear": 1977
+  },
+  {
+    "id": "212297",
+    "name": "Julio Franco",
+    "birthYear": 1958
+  },
+  {
+    "id": "276371",
+    "name": "Johan Santana",
+    "birthYear": 1979
+  },
+  {
+    "id": "276519",
+    "name": "Jimmy Rollins",
+    "birthYear": 1978
+  },
+  {
+    "id": "279577",
+    "name": "Rafael Furcal",
+    "birthYear": 1977
+  },
+  {
+    "id": "285078",
+    "name": "Josh Hamilton",
+    "birthYear": 1981
+  },
+  {
+    "id": "400085",
+    "name": "Ichiro Suzuki",
+    "birthYear": 1973
+  },
+  {
+    "id": "400284",
+    "name": "Chase Utley",
+    "birthYear": 1978
+  },
+  {
+    "id": "405395",
+    "name": "Albert Pujols",
+    "birthYear": 1980
+  },
+  {
+    "id": "406878",
+    "name": "Brian Roberts",
+    "birthYear": 1977
+  },
+  {
+    "id": "407861",
+    "name": "Orlando Hudson",
+    "birthYear": 1977
+  },
+  {
+    "id": "407885",
+    "name": "Mark Ellis",
+    "birthYear": 1977
+  },
+  {
+    "id": "408045",
+    "name": "Joe Mauer",
+    "birthYear": 1983
+  },
+  {
+    "id": "408307",
+    "name": "Carl Crawford",
+    "birthYear": 1981
+  },
+  {
+    "id": "408314",
+    "name": "José Reyes",
+    "birthYear": 1983
+  },
+  {
+    "id": "424324",
+    "name": "Cliff Lee",
+    "birthYear": 1978
+  },
+  {
+    "id": "425664",
+    "name": "Shane Victorino",
+    "birthYear": 1980
+  },
+  {
+    "id": "425844",
+    "name": "Zack Greinke",
+    "birthYear": 1983
+  },
+  {
+    "id": "425877",
+    "name": "Yadier Molina",
+    "birthYear": 1982
+  },
+  {
+    "id": "429664",
+    "name": "Robinson Canó",
+    "birthYear": 1982
+  },
+  {
+    "id": "431145",
+    "name": "Russell Martin",
+    "birthYear": 1983
+  },
+  {
+    "id": "431151",
+    "name": "David Wright",
+    "birthYear": 1982
+  },
+  {
+    "id": "434378",
+    "name": "Justin Verlander",
+    "birthYear": 1983
+  },
+  {
+    "id": "435062",
+    "name": "Howie Kendrick",
+    "birthYear": 1983
+  },
+  {
+    "id": "435079",
+    "name": "Ian Kinsler",
+    "birthYear": 1982
+  },
+  {
+    "id": "445276",
+    "name": "Kenley Jansen",
+    "birthYear": 1987
+  },
+  {
+    "id": "446334",
+    "name": "Evan Longoria",
+    "birthYear": 1985
+  },
+  {
+    "id": "450314",
+    "name": "Ben Zobrist",
+    "birthYear": 1981
+  },
+  {
+    "id": "452655",
+    "name": "Denard Span",
+    "birthYear": 1984
+  },
+  {
+    "id": "453056",
+    "name": "Jacoby Ellsbury",
+    "birthYear": 1983
+  },
+  {
+    "id": "453064",
+    "name": "Troy Tulowitzki",
+    "birthYear": 1984
+  },
+  {
+    "id": "453286",
+    "name": "Max Scherzer",
+    "birthYear": 1984
+  },
+  {
+    "id": "453562",
+    "name": "Jake Arrieta",
+    "birthYear": 1986
+  },
+  {
+    "id": "456030",
+    "name": "Dustin Pedroia",
+    "birthYear": 1983
+  },
+  {
+    "id": "456422",
+    "name": "Michael Bourn",
+    "birthYear": 1982
+  },
+  {
+    "id": "456715",
+    "name": "Lorenzo Cain",
+    "birthYear": 1986
+  },
+  {
+    "id": "457763",
+    "name": "Buster Posey",
+    "birthYear": 1987
+  },
+  {
+    "id": "458015",
+    "name": "Joey Votto",
+    "birthYear": 1983
+  },
+  {
+    "id": "458731",
+    "name": "Brett Gardner",
+    "birthYear": 1983
+  },
+  {
+    "id": "462101",
+    "name": "Elvis Andrus",
+    "birthYear": 1988
+  },
+  {
+    "id": "477132",
+    "name": "Clayton Kershaw",
+    "birthYear": 1988
+  },
+  {
+    "id": "488726",
+    "name": "Michael Brantley",
+    "birthYear": 1987
+  },
+  {
+    "id": "489446",
+    "name": "Kirby Yates",
+    "birthYear": 1987
+  },
+  {
+    "id": "500779",
+    "name": "Jose Quintana",
+    "birthYear": 1989
+  },
+  {
+    "id": "502671",
+    "name": "Paul Goldschmidt",
+    "birthYear": 1987
+  },
+  {
+    "id": "514888",
+    "name": "Jose Altuve",
+    "birthYear": 1990
+  },
+  {
+    "id": "516782",
+    "name": "Starling Marte",
+    "birthYear": 1988
+  },
+  {
+    "id": "518692",
+    "name": "Freddie Freeman",
+    "birthYear": 1989
+  },
+  {
+    "id": "518792",
+    "name": "Jason Heyward",
+    "birthYear": 1989
+  },
+  {
+    "id": "518876",
+    "name": "Merrill Kelly",
+    "birthYear": 1988
+  },
+  {
+    "id": "543135",
+    "name": "Nathan Eovaldi",
+    "birthYear": 1990
+  },
+  {
+    "id": "543238",
+    "name": "Anthony Gose",
+    "birthYear": 1990
+  },
+  {
+    "id": "543309",
+    "name": "Kyle Higashioka",
+    "birthYear": 1990
+  },
+  {
+    "id": "543510",
+    "name": "James McCann",
+    "birthYear": 1990
+  },
+  {
+    "id": "543760",
+    "name": "Marcus Semien",
+    "birthYear": 1990
+  },
+  {
+    "id": "543807",
+    "name": "George Springer",
+    "birthYear": 1989
+  },
+  {
+    "id": "544150",
+    "name": "Albert Suárez",
+    "birthYear": 1989
+  },
+  {
+    "id": "545121",
+    "name": "Ildemaro Vargas",
+    "birthYear": 1991
+  },
+  {
+    "id": "545361",
+    "name": "Mike Trout",
+    "birthYear": 1991
+  },
+  {
+    "id": "547180",
+    "name": "Bryce Harper",
+    "birthYear": 1992
+  },
+  {
+    "id": "548384",
+    "name": "Brooks Raley",
+    "birthYear": 1988
+  },
+  {
+    "id": "553869",
+    "name": "Elias Díaz",
+    "birthYear": 1990
+  },
+  {
+    "id": "553993",
+    "name": "Eugenio Suárez",
+    "birthYear": 1991
+  },
+  {
+    "id": "571448",
+    "name": "Nolan Arenado",
+    "birthYear": 1991
+  },
+  {
+    "id": "571882",
+    "name": "Derek Law",
+    "birthYear": 1990
+  },
+  {
+    "id": "572955",
+    "name": "Pierce Johnson",
+    "birthYear": 1991
+  },
+  {
+    "id": "573009",
+    "name": "Joe Mantiply",
+    "birthYear": 1991
+  },
+  {
+    "id": "573124",
+    "name": "Taylor Rogers",
+    "birthYear": 1990
+  },
+  {
+    "id": "579328",
+    "name": "Yusei Kikuchi",
+    "birthYear": 1991
+  },
+  {
+    "id": "592288",
+    "name": "Kent Emanuel",
+    "birthYear": 1992
+  },
+  {
+    "id": "592332",
+    "name": "Kevin Gausman",
+    "birthYear": 1991
+  },
+  {
+    "id": "592450",
+    "name": "Aaron Judge",
+    "birthYear": 1992
+  },
+  {
+    "id": "592518",
+    "name": "Manny Machado",
+    "birthYear": 1992
+  },
+  {
+    "id": "592626",
+    "name": "Joc Pederson",
+    "birthYear": 1992
+  },
+  {
+    "id": "592662",
+    "name": "Robbie Ray",
+    "birthYear": 1991
+  },
+  {
+    "id": "592663",
+    "name": "J.T. Realmuto",
+    "birthYear": 1991
+  },
+  {
+    "id": "592743",
+    "name": "Andrelton Simmons",
+    "birthYear": 1989
+  },
+  {
+    "id": "592773",
+    "name": "Ryne Stanek",
+    "birthYear": 1991
+  },
+  {
+    "id": "592791",
+    "name": "Jameson Taillon",
+    "birthYear": 1991
+  },
+  {
+    "id": "592866",
+    "name": "Trevor Williams",
+    "birthYear": 1992
+  },
+  {
+    "id": "592885",
+    "name": "Christian Yelich",
+    "birthYear": 1991
+  },
+  {
+    "id": "593428",
+    "name": "Xander Bogaerts",
+    "birthYear": 1992
+  },
+  {
+    "id": "593958",
+    "name": "Eduardo Rodríguez",
+    "birthYear": 1993
+  },
+  {
+    "id": "594798",
+    "name": "Jacob deGrom",
+    "birthYear": 1988
+  },
+  {
+    "id": "594835",
+    "name": "Marco Gonzales",
+    "birthYear": 1992
+  },
+  {
+    "id": "595281",
+    "name": "Kevin Kiermaier",
+    "birthYear": 1990
+  },
+  {
+    "id": "596001",
+    "name": "Jakob Junis",
+    "birthYear": 1992
+  },
+  {
+    "id": "596019",
+    "name": "Francisco Lindor",
+    "birthYear": 1993
+  },
+  {
+    "id": "596133",
+    "name": "Luke Weaver",
+    "birthYear": 1993
+  },
+  {
+    "id": "602104",
+    "name": "Ramón Urías",
+    "birthYear": 1994
+  },
+  {
+    "id": "605135",
+    "name": "Chris Bassitt",
+    "birthYear": 1989
+  },
+  {
+    "id": "605137",
+    "name": "Josh Bell",
+    "birthYear": 1992
+  },
+  {
+    "id": "605141",
+    "name": "Mookie Betts",
+    "birthYear": 1992
+  },
+  {
+    "id": "605218",
+    "name": "Carl Edwards Jr.",
+    "birthYear": 1991
+  },
+  {
+    "id": "605242",
+    "name": "Michael Fulmer",
+    "birthYear": 1993
+  },
+  {
+    "id": "605280",
+    "name": "Clay Holmes",
+    "birthYear": 1993
+  },
+  {
+    "id": "605288",
+    "name": "Adrian Houser",
+    "birthYear": 1993
+  },
+  {
+    "id": "605400",
+    "name": "Aaron Nola",
+    "birthYear": 1993
+  },
+  {
+    "id": "606466",
+    "name": "Ketel Marte",
+    "birthYear": 1993
+  },
+  {
+    "id": "607043",
+    "name": "Brandon Nimmo",
+    "birthYear": 1993
+  },
+  {
+    "id": "607208",
+    "name": "Trea Turner",
+    "birthYear": 1993
+  },
+  {
+    "id": "608070",
+    "name": "José Ramírez",
+    "birthYear": 1992
+  },
+  {
+    "id": "608324",
+    "name": "Alex Bregman",
+    "birthYear": 1994
+  },
+  {
+    "id": "608369",
+    "name": "Corey Seager",
+    "birthYear": 1994
+  },
+  {
+    "id": "608372",
+    "name": "Tomoyuki Sugano",
+    "birthYear": 1989
+  },
+  {
+    "id": "608379",
+    "name": "Michael Wacha",
+    "birthYear": 1991
+  },
+  {
+    "id": "608650",
+    "name": "Dietrich Enns",
+    "birthYear": 1991
+  },
+  {
+    "id": "608718",
+    "name": "Brent Suter",
+    "birthYear": 1989
+  },
+  {
+    "id": "615698",
+    "name": "Cal Quantrill",
+    "birthYear": 1995
+  },
+  {
+    "id": "620443",
+    "name": "Luis Torrens",
+    "birthYear": 1996
+  },
+  {
+    "id": "621016",
+    "name": "Jose Cuas",
+    "birthYear": 1994
+  },
+  {
+    "id": "621043",
+    "name": "Carlos Correa",
+    "birthYear": 1994
+  },
+  {
+    "id": "621097",
+    "name": "Jacob Waguespack",
+    "birthYear": 1993
+  },
+  {
+    "id": "621107",
+    "name": "Zach Eflin",
+    "birthYear": 1994
+  },
+  {
+    "id": "621139",
+    "name": "Brooks Kriske",
+    "birthYear": 1994
+  },
+  {
+    "id": "621345",
+    "name": "A.J. Minter",
+    "birthYear": 1993
+  },
+  {
+    "id": "621438",
+    "name": "Tyrone Taylor",
+    "birthYear": 1994
+  },
+  {
+    "id": "621439",
+    "name": "Byron Buxton",
+    "birthYear": 1993
+  },
+  {
+    "id": "621493",
+    "name": "Taylor Ward",
+    "birthYear": 1993
+  },
+  {
+    "id": "622088",
+    "name": "Tejay Antone",
+    "birthYear": 1993
+  },
+  {
+    "id": "622268",
+    "name": "Donovan Walton",
+    "birthYear": 1994
+  },
+  {
+    "id": "622554",
+    "name": "Seranthony Domínguez",
+    "birthYear": 1994
+  },
+  {
+    "id": "622608",
+    "name": "Antonio Senzatela",
+    "birthYear": 1995
+  },
+  {
+    "id": "622663",
+    "name": "Luis Severino",
+    "birthYear": 1994
+  },
+  {
+    "id": "623211",
+    "name": "Huascar Brazobán",
+    "birthYear": 1989
+  },
+  {
+    "id": "623454",
+    "name": "Drew Anderson",
+    "birthYear": 1994
+  },
+  {
+    "id": "623474",
+    "name": "Jimmy Herget",
+    "birthYear": 1993
+  },
+  {
+    "id": "624413",
+    "name": "Pete Alonso",
+    "birthYear": 1994
+  },
+  {
+    "id": "624428",
+    "name": "Adam Frazier",
+    "birthYear": 1991
+  },
+  {
+    "id": "640448",
+    "name": "Kyle Finnegan",
+    "birthYear": 1991
+  },
+  {
+    "id": "640902",
+    "name": "Jhonny Pereda",
+    "birthYear": 1996
+  },
+  {
+    "id": "641302",
+    "name": "Tyler Alexander",
+    "birthYear": 1994
+  },
+  {
+    "id": "641355",
+    "name": "Cody Bellinger",
+    "birthYear": 1995
+  },
+  {
+    "id": "641487",
+    "name": "J.P. Crawford",
+    "birthYear": 1995
+  },
+  {
+    "id": "641598",
+    "name": "Mitch Garver",
+    "birthYear": 1991
+  },
+  {
+    "id": "641755",
+    "name": "Tyler Kinley",
+    "birthYear": 1991
+  },
+  {
+    "id": "641927",
+    "name": "Bailey Ober",
+    "birthYear": 1995
+  },
+  {
+    "id": "641933",
+    "name": "Tyler O'Neill",
+    "birthYear": 1995
+  },
+  {
+    "id": "641941",
+    "name": "Emilio Pagán",
+    "birthYear": 1991
+  },
+  {
+    "id": "642048",
+    "name": "Tayler Saucedo",
+    "birthYear": 1993
+  },
+  {
+    "id": "642100",
+    "name": "Gabe Speier",
+    "birthYear": 1995
+  },
+  {
+    "id": "642350",
+    "name": "Jose Siri",
+    "birthYear": 1995
+  },
+  {
+    "id": "642397",
+    "name": "Gregory Soto",
+    "birthYear": 1995
+  },
+  {
+    "id": "642528",
+    "name": "Jonathan Loaisiga",
+    "birthYear": 1994
+  },
+  {
+    "id": "642715",
+    "name": "Willy Adames",
+    "birthYear": 1995
+  },
+  {
+    "id": "643376",
+    "name": "Danny Jansen",
+    "birthYear": 1995
+  },
+  {
+    "id": "643410",
+    "name": "Mark Leiter Jr.",
+    "birthYear": 1991
+  },
+  {
+    "id": "643446",
+    "name": "Jeff McNeil",
+    "birthYear": 1992
+  },
+  {
+    "id": "643511",
+    "name": "Tyler Rogers",
+    "birthYear": 1990
+  },
+  {
+    "id": "645261",
+    "name": "Sandy Alcantara",
+    "birthYear": 1995
+  },
+  {
+    "id": "646240",
+    "name": "Rafael Devers",
+    "birthYear": 1996
+  },
+  {
+    "id": "646241",
+    "name": "Enmanuel De Jesus",
+    "birthYear": 1996
+  },
+  {
+    "id": "647336",
+    "name": "Michael Soroka",
+    "birthYear": 1997
+  },
+  {
+    "id": "649966",
+    "name": "Luis Urías",
+    "birthYear": 1997
+  },
+  {
+    "id": "650333",
+    "name": "Luis Arraez",
+    "birthYear": 1997
+  },
+  {
+    "id": "650402",
+    "name": "Gleyber Torres",
+    "birthYear": 1996
+  },
+  {
+    "id": "650489",
+    "name": "Willi Castro",
+    "birthYear": 1997
+  },
+  {
+    "id": "650644",
+    "name": "Aaron Civale",
+    "birthYear": 1995
+  },
+  {
+    "id": "650960",
+    "name": "Daniel Duarte",
+    "birthYear": 1996
+  },
+  {
+    "id": "650968",
+    "name": "Yohel Pozo",
+    "birthYear": 1997
+  },
+  {
+    "id": "656222",
+    "name": "Jalen Beeks",
+    "birthYear": 1993
+  },
+  {
+    "id": "656234",
+    "name": "Jake Bird",
+    "birthYear": 1995
+  },
+  {
+    "id": "656240",
+    "name": "Scott Blewett",
+    "birthYear": 1996
+  },
+  {
+    "id": "656271",
+    "name": "Brock Burke",
+    "birthYear": 1996
+  },
+  {
+    "id": "656302",
+    "name": "Dylan Cease",
+    "birthYear": 1995
+  },
+  {
+    "id": "656305",
+    "name": "Matt Chapman",
+    "birthYear": 1993
+  },
+  {
+    "id": "656464",
+    "name": "Kevin Ginkel",
+    "birthYear": 1994
+  },
+  {
+    "id": "656492",
+    "name": "Foster Griffin",
+    "birthYear": 1995
+  },
+  {
+    "id": "656529",
+    "name": "Sam Hentges",
+    "birthYear": 1996
+  },
+  {
+    "id": "656546",
+    "name": "Jeff Hoffman",
+    "birthYear": 1993
+  },
+  {
+    "id": "656577",
+    "name": "Alex Jackson",
+    "birthYear": 1995
+  },
+  {
+    "id": "656605",
+    "name": "Mitch Keller",
+    "birthYear": 1996
+  },
+  {
+    "id": "656641",
+    "name": "Jacob Latz",
+    "birthYear": 1996
+  },
+  {
+    "id": "656716",
+    "name": "Zach McKinstry",
+    "birthYear": 1995
+  },
+  {
+    "id": "656756",
+    "name": "Jordan Montgomery",
+    "birthYear": 1992
+  },
+  {
+    "id": "656786",
+    "name": "Parker Mushinski",
+    "birthYear": 1995
+  },
+  {
+    "id": "656811",
+    "name": "Ryan O'Hearn",
+    "birthYear": 1993
+  },
+  {
+    "id": "656848",
+    "name": "Michael Petersen",
+    "birthYear": 1994
+  },
+  {
+    "id": "657041",
+    "name": "Lane Thomas",
+    "birthYear": 1995
+  },
+  {
+    "id": "657277",
+    "name": "Logan Webb",
+    "birthYear": 1996
+  },
+  {
+    "id": "657514",
+    "name": "Brennan Bernardino",
+    "birthYear": 1992
+  },
+  {
+    "id": "657746",
+    "name": "Joe Ryan",
+    "birthYear": 1996
+  },
+  {
+    "id": "660271",
+    "name": "Shohei Ohtani",
+    "birthYear": 1994
+  },
+  {
+    "id": "660688",
+    "name": "Keibert Ruiz",
+    "birthYear": 1998
+  },
+  {
+    "id": "660825",
+    "name": "Eduard Bazardo",
+    "birthYear": 1995
+  },
+  {
+    "id": "661531",
+    "name": "Brian Serven",
+    "birthYear": 1995
+  },
+  {
+    "id": "662139",
+    "name": "Daulton Varsho",
+    "birthYear": 1996
+  },
+  {
+    "id": "662253",
+    "name": "Andrés Muñoz",
+    "birthYear": 1999
+  },
+  {
+    "id": "663372",
+    "name": "Ryan Feltner",
+    "birthYear": 1996
+  },
+  {
+    "id": "663457",
+    "name": "Lars Nootbaar",
+    "birthYear": 1997
+  },
+  {
+    "id": "663460",
+    "name": "Kris Bubic",
+    "birthYear": 1997
+  },
+  {
+    "id": "663538",
+    "name": "Nico Hoerner",
+    "birthYear": 1997
+  },
+  {
+    "id": "663554",
+    "name": "Casey Mize",
+    "birthYear": 1997
+  },
+  {
+    "id": "663568",
+    "name": "Stephen Kolek",
+    "birthYear": 1997
+  },
+  {
+    "id": "663611",
+    "name": "Nick Madrigal",
+    "birthYear": 1997
+  },
+  {
+    "id": "663616",
+    "name": "Trevor Larnach",
+    "birthYear": 1997
+  },
+  {
+    "id": "663687",
+    "name": "Hogan Harris",
+    "birthYear": 1996
+  },
+  {
+    "id": "663697",
+    "name": "Jonathan India",
+    "birthYear": 1996
+  },
+  {
+    "id": "663728",
+    "name": "Cal Raleigh",
+    "birthYear": 1996
+  },
+  {
+    "id": "663738",
+    "name": "Daniel Lynch IV",
+    "birthYear": 1996
+  },
+  {
+    "id": "663795",
+    "name": "Justin Hagenman",
+    "birthYear": 1996
+  },
+  {
+    "id": "663886",
+    "name": "Tyler Stephenson",
+    "birthYear": 1996
+  },
+  {
+    "id": "663947",
+    "name": "Tyler Holton",
+    "birthYear": 1996
+  },
+  {
+    "id": "663968",
+    "name": "Jake Mangum",
+    "birthYear": 1996
+  },
+  {
+    "id": "663969",
+    "name": "Tyler Phillips",
+    "birthYear": 1997
+  },
+  {
+    "id": "663993",
+    "name": "Nathaniel Lowe",
+    "birthYear": 1995
+  },
+  {
+    "id": "664040",
+    "name": "Brandon Lowe",
+    "birthYear": 1994
+  },
+  {
+    "id": "664056",
+    "name": "Harrison Bader",
+    "birthYear": 1994
+  },
+  {
+    "id": "664129",
+    "name": "Geoff Hartlieb",
+    "birthYear": 1993
+  },
+  {
+    "id": "664141",
+    "name": "JT Brubaker",
+    "birthYear": 1993
+  },
+  {
+    "id": "664199",
+    "name": "Taylor Clarke",
+    "birthYear": 1993
+  },
+  {
+    "id": "664285",
+    "name": "Framber Valdez",
+    "birthYear": 1993
+  },
+  {
+    "id": "664702",
+    "name": "Myles Straw",
+    "birthYear": 1994
+  },
+  {
+    "id": "664770",
+    "name": "Nathan Lukes",
+    "birthYear": 1994
+  },
+  {
+    "id": "664954",
+    "name": "Brett Sullivan",
+    "birthYear": 1994
+  },
+  {
+    "id": "664983",
+    "name": "Jake McCarthy",
+    "birthYear": 1997
+  },
+  {
+    "id": "665019",
+    "name": "Kody Clemens",
+    "birthYear": 1996
+  },
+  {
+    "id": "665052",
+    "name": "Griffin Conine",
+    "birthYear": 1997
+  },
+  {
+    "id": "665152",
+    "name": "Dean Kremer",
+    "birthYear": 1996
+  },
+  {
+    "id": "665489",
+    "name": "Vladimir Guerrero Jr.",
+    "birthYear": 1999
+  },
+  {
+    "id": "665622",
+    "name": "Luis Medina",
+    "birthYear": 1999
+  },
+  {
+    "id": "665660",
+    "name": "Elvis Alvarado",
+    "birthYear": 1999
+  },
+  {
+    "id": "665742",
+    "name": "Juan Soto",
+    "birthYear": 1998
+  },
+  {
+    "id": "665833",
+    "name": "Oneil Cruz",
+    "birthYear": 1998
+  },
+  {
+    "id": "665861",
+    "name": "Sebastián Rivero",
+    "birthYear": 1998
+  },
+  {
+    "id": "665877",
+    "name": "José Fermín",
+    "birthYear": 1999
+  },
+  {
+    "id": "665923",
+    "name": "Esteury Ruiz",
+    "birthYear": 1999
+  },
+  {
+    "id": "665926",
+    "name": "Andrés Giménez",
+    "birthYear": 1998
+  },
+  {
+    "id": "665953",
+    "name": "Andrés Chaparro",
+    "birthYear": 1999
+  },
+  {
+    "id": "666139",
+    "name": "Josh Lowe",
+    "birthYear": 1998
+  },
+  {
+    "id": "666142",
+    "name": "Cole Ragans",
+    "birthYear": 1997
+  },
+  {
+    "id": "666157",
+    "name": "Nick Lodolo",
+    "birthYear": 1998
+  },
+  {
+    "id": "666171",
+    "name": "Ryan Zeferjahn",
+    "birthYear": 1998
+  },
+  {
+    "id": "666182",
+    "name": "Bo Bichette",
+    "birthYear": 1998
+  },
+  {
+    "id": "666277",
+    "name": "George Soriano",
+    "birthYear": 1999
+  },
+  {
+    "id": "666374",
+    "name": "Matt Brash",
+    "birthYear": 1998
+  },
+  {
+    "id": "666661",
+    "name": "Juan Morillo",
+    "birthYear": 1999
+  },
+  {
+    "id": "666711",
+    "name": "Joel Peguero",
+    "birthYear": 1997
+  },
+  {
+    "id": "666808",
+    "name": "Camilo Doval",
+    "birthYear": 1997
+  },
+  {
+    "id": "666974",
+    "name": "Yennier Cano",
+    "birthYear": 1994
+  },
+  {
+    "id": "667297",
+    "name": "Tommy Nance",
+    "birthYear": 1991
+  },
+  {
+    "id": "667452",
+    "name": "Corey Julks",
+    "birthYear": 1996
+  },
+  {
+    "id": "667463",
+    "name": "John King",
+    "birthYear": 1994
+  },
+  {
+    "id": "667472",
+    "name": "Dane Myers",
+    "birthYear": 1996
+  },
+  {
+    "id": "667755",
+    "name": "José Soriano",
+    "birthYear": 1998
+  },
+  {
+    "id": "668227",
+    "name": "Randy Arozarena",
+    "birthYear": 1995
+  },
+  {
+    "id": "668670",
+    "name": "Jake Rogers",
+    "birthYear": 1995
+  },
+  {
+    "id": "668709",
+    "name": "JJ Bleday",
+    "birthYear": 1997
+  },
+  {
+    "id": "668715",
+    "name": "Spencer Steer",
+    "birthYear": 1997
+  },
+  {
+    "id": "668716",
+    "name": "Noah Murdock",
+    "birthYear": 1998
+  },
+  {
+    "id": "668804",
+    "name": "Bryan Reynolds",
+    "birthYear": 1995
+  },
+  {
+    "id": "668873",
+    "name": "Caleb Kilian",
+    "birthYear": 1997
+  },
+  {
+    "id": "668885",
+    "name": "Austin Martin",
+    "birthYear": 1999
+  },
+  {
+    "id": "668904",
+    "name": "Royce Lewis",
+    "birthYear": 1999
+  },
+  {
+    "id": "668933",
+    "name": "Graham Ashcraft",
+    "birthYear": 1998
+  },
+  {
+    "id": "668939",
+    "name": "Adley Rutschman",
+    "birthYear": 1998
+  },
+  {
+    "id": "668941",
+    "name": "JoJo Romero",
+    "birthYear": 1996
+  },
+  {
+    "id": "668942",
+    "name": "Josh Rojas",
+    "birthYear": 1994
+  },
+  {
+    "id": "668952",
+    "name": "Ryan Kreidler",
+    "birthYear": 1997
+  },
+  {
+    "id": "669022",
+    "name": "MacKenzie Gore",
+    "birthYear": 1999
+  },
+  {
+    "id": "669062",
+    "name": "Erik Miller",
+    "birthYear": 1998
+  },
+  {
+    "id": "669065",
+    "name": "Kyle Stowers",
+    "birthYear": 1998
+  },
+  {
+    "id": "669127",
+    "name": "Shea Langeliers",
+    "birthYear": 1997
+  },
+  {
+    "id": "669160",
+    "name": "Dustin May",
+    "birthYear": 1997
+  },
+  {
+    "id": "669199",
+    "name": "Lake Bachar",
+    "birthYear": 1995
+  },
+  {
+    "id": "669270",
+    "name": "Joel Kuhnel",
+    "birthYear": 1995
+  },
+  {
+    "id": "669302",
+    "name": "Logan Gilbert",
+    "birthYear": 1997
+  },
+  {
+    "id": "669330",
+    "name": "Tyler Wells",
+    "birthYear": 1994
+  },
+  {
+    "id": "669358",
+    "name": "Shane Baz",
+    "birthYear": 1999
+  },
+  {
+    "id": "669364",
+    "name": "Xavier Edwards",
+    "birthYear": 1999
+  },
+  {
+    "id": "669372",
+    "name": "J.T. Ginn",
+    "birthYear": 1999
+  },
+  {
+    "id": "669373",
+    "name": "Tarik Skubal",
+    "birthYear": 1996
+  },
+  {
+    "id": "669387",
+    "name": "Carmen Mlodzinski",
+    "birthYear": 1999
+  },
+  {
+    "id": "669394",
+    "name": "Jake Burger",
+    "birthYear": 1996
+  },
+  {
+    "id": "669432",
+    "name": "Trevor Rogers",
+    "birthYear": 1997
+  },
+  {
+    "id": "669456",
+    "name": "Shane Bieber",
+    "birthYear": 1995
+  },
+  {
+    "id": "669467",
+    "name": "Andre Pallante",
+    "birthYear": 1998
+  },
+  {
+    "id": "669477",
+    "name": "Casey Schmitt",
+    "birthYear": 1999
+  },
+  {
+    "id": "669622",
+    "name": "Anthony Bender",
+    "birthYear": 1995
+  },
+  {
+    "id": "669707",
+    "name": "Jared Triolo",
+    "birthYear": 1998
+  },
+  {
+    "id": "669717",
+    "name": "Will Wilson",
+    "birthYear": 1998
+  },
+  {
+    "id": "669923",
+    "name": "George Kirby",
+    "birthYear": 1998
+  },
+  {
+    "id": "670032",
+    "name": "Nicky Lopez",
+    "birthYear": 1995
+  },
+  {
+    "id": "670062",
+    "name": "Julian Garcia",
+    "birthYear": 1995
+  },
+  {
+    "id": "670167",
+    "name": "John Schreiber",
+    "birthYear": 1994
+  },
+  {
+    "id": "670231",
+    "name": "John Rave",
+    "birthYear": 1997
+  },
+  {
+    "id": "670245",
+    "name": "Ryan Watson",
+    "birthYear": 1997
+  },
+  {
+    "id": "670329",
+    "name": "Rico Garcia",
+    "birthYear": 1994
+  },
+  {
+    "id": "670990",
+    "name": "Yohan Ramírez",
+    "birthYear": 1995
+  },
+  {
+    "id": "671056",
+    "name": "Iván Herrera",
+    "birthYear": 2000
+  },
+  {
+    "id": "671096",
+    "name": "Andrew Abbott",
+    "birthYear": 1999
+  },
+  {
+    "id": "671162",
+    "name": "Connor Thomas",
+    "birthYear": 1998
+  },
+  {
+    "id": "671218",
+    "name": "Heliot Ramos",
+    "birthYear": 1999
+  },
+  {
+    "id": "671277",
+    "name": "Luis García Jr.",
+    "birthYear": 2000
+  },
+  {
+    "id": "671732",
+    "name": "Lawrence Butler",
+    "birthYear": 2000
+  },
+  {
+    "id": "671737",
+    "name": "Taj Bradley",
+    "birthYear": 2001
+  },
+  {
+    "id": "672282",
+    "name": "Reid Detmers",
+    "birthYear": 1999
+  },
+  {
+    "id": "672386",
+    "name": "Alejandro Kirk",
+    "birthYear": 1998
+  },
+  {
+    "id": "672456",
+    "name": "Keider Montero",
+    "birthYear": 2000
+  },
+  {
+    "id": "672515",
+    "name": "Gabriel Moreno",
+    "birthYear": 2000
+  },
+  {
+    "id": "672580",
+    "name": "Maikel Garcia",
+    "birthYear": 2000
+  },
+  {
+    "id": "672629",
+    "name": "Gerardo Carrillo",
+    "birthYear": 1998
+  },
+  {
+    "id": "672640",
+    "name": "Otto Lopez",
+    "birthYear": 1998
+  },
+  {
+    "id": "672695",
+    "name": "Geraldo Perdomo",
+    "birthYear": 1999
+  },
+  {
+    "id": "672724",
+    "name": "Oswald Peraza",
+    "birthYear": 2000
+  },
+  {
+    "id": "672782",
+    "name": "Yoendrys Gómez",
+    "birthYear": 1999
+  },
+  {
+    "id": "672960",
+    "name": "Kazuma Okamoto",
+    "birthYear": 1996
+  },
+  {
+    "id": "673357",
+    "name": "Luis Robert Jr.",
+    "birthYear": 1997
+  },
+  {
+    "id": "673380",
+    "name": "Dedniel Núñez",
+    "birthYear": 1996
+  },
+  {
+    "id": "673962",
+    "name": "Josh Jung",
+    "birthYear": 1998
+  },
+  {
+    "id": "674003",
+    "name": "Cody Bradford",
+    "birthYear": 1998
+  },
+  {
+    "id": "674073",
+    "name": "Jack Weisenburger",
+    "birthYear": 1997
+  },
+  {
+    "id": "674444",
+    "name": "Steven Cruz",
+    "birthYear": 1999
+  },
+  {
+    "id": "674841",
+    "name": "Andrew Alvarez",
+    "birthYear": 1999
+  },
+  {
+    "id": "675512",
+    "name": "Troy Melton",
+    "birthYear": 2000
+  },
+  {
+    "id": "675848",
+    "name": "Juan Mejia",
+    "birthYear": 2000
+  },
+  {
+    "id": "675961",
+    "name": "Alika Williams",
+    "birthYear": 1999
+  },
+  {
+    "id": "676083",
+    "name": "Janson Junk",
+    "birthYear": 1996
+  },
+  {
+    "id": "676106",
+    "name": "Emerson Hancock",
+    "birthYear": 1999
+  },
+  {
+    "id": "676391",
+    "name": "Ernie Clement",
+    "birthYear": 1996
+  },
+  {
+    "id": "676395",
+    "name": "Robert Garcia",
+    "birthYear": 1996
+  },
+  {
+    "id": "676428",
+    "name": "Brant Hurter",
+    "birthYear": 1998
+  },
+  {
+    "id": "676454",
+    "name": "Brendan Cellucci",
+    "birthYear": 1998
+  },
+  {
+    "id": "676475",
+    "name": "Alec Burleson",
+    "birthYear": 1998
+  },
+  {
+    "id": "676510",
+    "name": "Nolan Hoffman",
+    "birthYear": 1997
+  },
+  {
+    "id": "676534",
+    "name": "Calvin Faucher",
+    "birthYear": 1995
+  },
+  {
+    "id": "676571",
+    "name": "PJ Poulin",
+    "birthYear": 1996
+  },
+  {
+    "id": "676620",
+    "name": "Blake Weiman",
+    "birthYear": 1995
+  },
+  {
+    "id": "676724",
+    "name": "Jared Young",
+    "birthYear": 1995
+  },
+  {
+    "id": "676742",
+    "name": "Cam Sanders",
+    "birthYear": 1996
+  },
+  {
+    "id": "676775",
+    "name": "Keaton Winn",
+    "birthYear": 1998
+  },
+  {
+    "id": "676917",
+    "name": "Cade Cavalli",
+    "birthYear": 1998
+  },
+  {
+    "id": "676974",
+    "name": "Max Meyer",
+    "birthYear": 1999
+  },
+  {
+    "id": "677020",
+    "name": "Josh Walker",
+    "birthYear": 1994
+  },
+  {
+    "id": "677594",
+    "name": "Julio Rodríguez",
+    "birthYear": 2000
+  },
+  {
+    "id": "677649",
+    "name": "Ezequiel Duran",
+    "birthYear": 1999
+  },
+  {
+    "id": "677865",
+    "name": "Justin Bruihl",
+    "birthYear": 1997
+  },
+  {
+    "id": "677942",
+    "name": "Blaze Alexander",
+    "birthYear": 1999
+  },
+  {
+    "id": "677951",
+    "name": "Bobby Witt Jr.",
+    "birthYear": 2000
+  },
+  {
+    "id": "677952",
+    "name": "Braxton Ashcraft",
+    "birthYear": 1999
+  },
+  {
+    "id": "677955",
+    "name": "Jaden Hill",
+    "birthYear": 1999
+  },
+  {
+    "id": "677958",
+    "name": "Kumar Rocker",
+    "birthYear": 1999
+  },
+  {
+    "id": "677961",
+    "name": "Cole Wilcox",
+    "birthYear": 1999
+  },
+  {
+    "id": "677976",
+    "name": "Randy Dobnak",
+    "birthYear": 1995
+  },
+  {
+    "id": "678009",
+    "name": "Parker Meadows",
+    "birthYear": 1999
+  },
+  {
+    "id": "678020",
+    "name": "Seth Halvorsen",
+    "birthYear": 2000
+  },
+  {
+    "id": "678218",
+    "name": "Brandon Valenzuela",
+    "birthYear": 2000
+  },
+  {
+    "id": "678391",
+    "name": "Jorbit Vivas",
+    "birthYear": 2001
+  },
+  {
+    "id": "678489",
+    "name": "Jorge Barrosa",
+    "birthYear": 2001
+  },
+  {
+    "id": "678554",
+    "name": "Curtis Mead",
+    "birthYear": 2000
+  },
+  {
+    "id": "678606",
+    "name": "Jose A. Ferrer",
+    "birthYear": 2000
+  },
+  {
+    "id": "678868",
+    "name": "Eddy Yean",
+    "birthYear": 2001
+  },
+  {
+    "id": "679529",
+    "name": "Spencer Torkelson",
+    "birthYear": 1999
+  },
+  {
+    "id": "679822",
+    "name": "Justin Foscue",
+    "birthYear": 1999
+  },
+  {
+    "id": "679845",
+    "name": "Nick Loftin",
+    "birthYear": 1998
+  },
+  {
+    "id": "679885",
+    "name": "Justin Martinez",
+    "birthYear": 2001
+  },
+  {
+    "id": "680604",
+    "name": "Blas Castano",
+    "birthYear": 1998
+  },
+  {
+    "id": "680664",
+    "name": "Eduardo Valencia",
+    "birthYear": 2000
+  },
+  {
+    "id": "680686",
+    "name": "Josiah Gray",
+    "birthYear": 1997
+  },
+  {
+    "id": "680694",
+    "name": "Kyle Bradish",
+    "birthYear": 1996
+  },
+  {
+    "id": "680744",
+    "name": "Ty Madden",
+    "birthYear": 2000
+  },
+  {
+    "id": "680755",
+    "name": "Braydon Fisher",
+    "birthYear": 2000
+  },
+  {
+    "id": "680776",
+    "name": "Jarren Duran",
+    "birthYear": 1996
+  },
+  {
+    "id": "680777",
+    "name": "Ryan Jeffers",
+    "birthYear": 1997
+  },
+  {
+    "id": "680779",
+    "name": "Henry Davis",
+    "birthYear": 1999
+  },
+  {
+    "id": "680869",
+    "name": "Zack Gelof",
+    "birthYear": 1999
+  },
+  {
+    "id": "680899",
+    "name": "Erik Tolman",
+    "birthYear": 1999
+  },
+  {
+    "id": "680977",
+    "name": "Brendan Donovan",
+    "birthYear": 1997
+  },
+  {
+    "id": "681035",
+    "name": "Christian Scott",
+    "birthYear": 1999
+  },
+  {
+    "id": "681047",
+    "name": "Christian Franklin",
+    "birthYear": 1999
+  },
+  {
+    "id": "681084",
+    "name": "Tanner Andrews",
+    "birthYear": 1995
+  },
+  {
+    "id": "681198",
+    "name": "TJ Rumfield",
+    "birthYear": 2000
+  },
+  {
+    "id": "681217",
+    "name": "Chase Silseth",
+    "birthYear": 2000
+  },
+  {
+    "id": "681252",
+    "name": "Jack Anderson",
+    "birthYear": 1999
+  },
+  {
+    "id": "681297",
+    "name": "Colton Cowser",
+    "birthYear": 2000
+  },
+  {
+    "id": "681320",
+    "name": "Nate Lavender",
+    "birthYear": 2000
+  },
+  {
+    "id": "681393",
+    "name": "Connor Norby",
+    "birthYear": 2000
+  },
+  {
+    "id": "681517",
+    "name": "Kyle Leahy",
+    "birthYear": 1997
+  },
+  {
+    "id": "681715",
+    "name": "Heriberto Hernández",
+    "birthYear": 1999
+  },
+  {
+    "id": "681810",
+    "name": "Austin Warren",
+    "birthYear": 1996
+  },
+  {
+    "id": "681867",
+    "name": "Cooper Criswell",
+    "birthYear": 1996
+  },
+  {
+    "id": "681892",
+    "name": "Kody Funderburk",
+    "birthYear": 1996
+  },
+  {
+    "id": "681895",
+    "name": "Evan Sisk",
+    "birthYear": 1997
+  },
+  {
+    "id": "681916",
+    "name": "Dylan Smith",
+    "birthYear": 2000
+  },
+  {
+    "id": "682052",
+    "name": "Jacob Lopez",
+    "birthYear": 1998
+  },
+  {
+    "id": "682243",
+    "name": "Bryce Miller",
+    "birthYear": 1998
+  },
+  {
+    "id": "682254",
+    "name": "Mason Montgomery",
+    "birthYear": 2000
+  },
+  {
+    "id": "682515",
+    "name": "Logan Porter",
+    "birthYear": 1995
+  },
+  {
+    "id": "682626",
+    "name": "Francisco Alvarez",
+    "birthYear": 2001
+  },
+  {
+    "id": "682729",
+    "name": "Jonatan Clase",
+    "birthYear": 2002
+  },
+  {
+    "id": "682769",
+    "name": "Eiberson Castellano",
+    "birthYear": 2001
+  },
+  {
+    "id": "682829",
+    "name": "Elly De La Cruz",
+    "birthYear": 2002
+  },
+  {
+    "id": "682848",
+    "name": "Endy Rodríguez",
+    "birthYear": 2000
+  },
+  {
+    "id": "682877",
+    "name": "Juan Brito",
+    "birthYear": 2001
+  },
+  {
+    "id": "682928",
+    "name": "CJ Abrams",
+    "birthYear": 2000
+  },
+  {
+    "id": "682985",
+    "name": "Riley Greene",
+    "birthYear": 2000
+  },
+  {
+    "id": "682998",
+    "name": "Corbin Carroll",
+    "birthYear": 2000
+  },
+  {
+    "id": "683002",
+    "name": "Gunnar Henderson",
+    "birthYear": 2001
+  },
+  {
+    "id": "683003",
+    "name": "Jared Jones",
+    "birthYear": 2001
+  },
+  {
+    "id": "683083",
+    "name": "Nasim Nuñez",
+    "birthYear": 2000
+  },
+  {
+    "id": "683146",
+    "name": "Brett Baty",
+    "birthYear": 1999
+  },
+  {
+    "id": "683227",
+    "name": "Cody Freeman",
+    "birthYear": 2001
+  },
+  {
+    "id": "683352",
+    "name": "Mitch Bratt",
+    "birthYear": 2003
+  },
+  {
+    "id": "683363",
+    "name": "Matt Wilkinson",
+    "birthYear": 2002
+  },
+  {
+    "id": "683627",
+    "name": "Anthony Molina",
+    "birthYear": 2002
+  },
+  {
+    "id": "685112",
+    "name": "Zach McCambley",
+    "birthYear": 1999
+  },
+  {
+    "id": "685126",
+    "name": "Brandon Eisert",
+    "birthYear": 1998
+  },
+  {
+    "id": "685133",
+    "name": "Wade Meckler",
+    "birthYear": 2000
+  },
+  {
+    "id": "686228",
+    "name": "Juan Burgos",
+    "birthYear": 1999
+  },
+  {
+    "id": "686469",
+    "name": "Vinnie Pasquantino",
+    "birthYear": 1997
+  },
+  {
+    "id": "686475",
+    "name": "Tyler Tolbert",
+    "birthYear": 1998
+  },
+  {
+    "id": "686527",
+    "name": "Dominic Canzone",
+    "birthYear": 1997
+  },
+  {
+    "id": "686555",
+    "name": "Isaac Collins",
+    "birthYear": 1997
+  },
+  {
+    "id": "686611",
+    "name": "Dylan Crews",
+    "birthYear": 2002
+  },
+  {
+    "id": "686681",
+    "name": "Michael Massey",
+    "birthYear": 1998
+  },
+  {
+    "id": "686780",
+    "name": "Pedro Pagés",
+    "birthYear": 1998
+  },
+  {
+    "id": "686796",
+    "name": "Blake Walston",
+    "birthYear": 2001
+  },
+  {
+    "id": "686797",
+    "name": "Brooks Lee",
+    "birthYear": 2001
+  },
+  {
+    "id": "686894",
+    "name": "Joey Wiemer",
+    "birthYear": 1999
+  },
+  {
+    "id": "686973",
+    "name": "Louis Varland",
+    "birthYear": 1997
+  },
+  {
+    "id": "687064",
+    "name": "Brandon Young",
+    "birthYear": 1998
+  },
+  {
+    "id": "687093",
+    "name": "Vaughn Grissom",
+    "birthYear": 2001
+  },
+  {
+    "id": "687239",
+    "name": "Ben Peoples",
+    "birthYear": 2001
+  },
+  {
+    "id": "687263",
+    "name": "Zach Neto",
+    "birthYear": 2001
+  },
+  {
+    "id": "687273",
+    "name": "Quinn Mathews",
+    "birthYear": 2000
+  },
+  {
+    "id": "687377",
+    "name": "Orlando Ribalta",
+    "birthYear": 1998
+  },
+  {
+    "id": "687473",
+    "name": "Ryan Gusto",
+    "birthYear": 1999
+  },
+  {
+    "id": "687531",
+    "name": "William Kempner",
+    "birthYear": 2001
+  },
+  {
+    "id": "687551",
+    "name": "Drew Gilbert",
+    "birthYear": 2000
+  },
+  {
+    "id": "687570",
+    "name": "Connor Prielipp",
+    "birthYear": 2001
+  },
+  {
+    "id": "687605",
+    "name": "Andrew Pinckney",
+    "birthYear": 2000
+  },
+  {
+    "id": "687952",
+    "name": "Christian Encarnacion-Strand",
+    "birthYear": 1999
+  },
+  {
+    "id": "689254",
+    "name": "Mason Fluharty",
+    "birthYear": 2001
+  },
+  {
+    "id": "689296",
+    "name": "Anthony Nunez",
+    "birthYear": 2001
+  },
+  {
+    "id": "689414",
+    "name": "Liam Hicks",
+    "birthYear": 1999
+  },
+  {
+    "id": "690279",
+    "name": "Mason Adams",
+    "birthYear": 2000
+  },
+  {
+    "id": "690925",
+    "name": "Clayton Beeter",
+    "birthYear": 1998
+  },
+  {
+    "id": "690928",
+    "name": "Hunter Dobbins",
+    "birthYear": 1999
+  },
+  {
+    "id": "690953",
+    "name": "Mick Abel",
+    "birthYear": 2001
+  },
+  {
+    "id": "690978",
+    "name": "Dax Fulton",
+    "birthYear": 2001
+  },
+  {
+    "id": "690993",
+    "name": "Colt Keith",
+    "birthYear": 2001
+  },
+  {
+    "id": "690997",
+    "name": "Nolan McLean",
+    "birthYear": 2001
+  },
+  {
+    "id": "691002",
+    "name": "Yohandy Morales",
+    "birthYear": 2001
+  },
+  {
+    "id": "691016",
+    "name": "Tyler Soderstrom",
+    "birthYear": 2001
+  },
+  {
+    "id": "691023",
+    "name": "Jordan Walker",
+    "birthYear": 2002
+  },
+  {
+    "id": "691026",
+    "name": "Masyn Winn",
+    "birthYear": 2002
+  },
+  {
+    "id": "691181",
+    "name": "Emmanuel Rodriguez",
+    "birthYear": 2003
+  },
+  {
+    "id": "691182",
+    "name": "Adael Amador",
+    "birthYear": 2003
+  },
+  {
+    "id": "691458",
+    "name": "Blaze Jordan",
+    "birthYear": 2002
+  },
+  {
+    "id": "691587",
+    "name": "Eury Pérez",
+    "birthYear": 2003
+  },
+  {
+    "id": "691594",
+    "name": "Javier Sanoja",
+    "birthYear": 2002
+  },
+  {
+    "id": "691718",
+    "name": "Pete Crow-Armstrong",
+    "birthYear": 2002
+  },
+  {
+    "id": "691720",
+    "name": "Kyle Karros",
+    "birthYear": 2002
+  },
+  {
+    "id": "691723",
+    "name": "Coby Mayo",
+    "birthYear": 2001
+  },
+  {
+    "id": "691740",
+    "name": "Daniel Susac",
+    "birthYear": 2001
+  },
+  {
+    "id": "691781",
+    "name": "Brady House",
+    "birthYear": 2003
+  },
+  {
+    "id": "691783",
+    "name": "Jordan Lawlar",
+    "birthYear": 2002
+  },
+  {
+    "id": "691788",
+    "name": "Joe Mack",
+    "birthYear": 2002
+  },
+  {
+    "id": "691945",
+    "name": "Carter Baumler",
+    "birthYear": 2002
+  },
+  {
+    "id": "691946",
+    "name": "George Klassen",
+    "birthYear": 2002
+  },
+  {
+    "id": "692064",
+    "name": "José Rodríguez",
+    "birthYear": 2001
+  },
+  {
+    "id": "693304",
+    "name": "Nick Gonzales",
+    "birthYear": 1999
+  },
+  {
+    "id": "693307",
+    "name": "Dillon Dingler",
+    "birthYear": 1998
+  },
+  {
+    "id": "693308",
+    "name": "Nick Frasso",
+    "birthYear": 1998
+  },
+  {
+    "id": "693433",
+    "name": "Bryan Woo",
+    "birthYear": 2000
+  },
+  {
+    "id": "693686",
+    "name": "Spencer Miles",
+    "birthYear": 2000
+  },
+  {
+    "id": "694212",
+    "name": "Samuel Basallo",
+    "birthYear": 2004
+  },
+  {
+    "id": "694224",
+    "name": "Gabriel Gonzalez",
+    "birthYear": 2004
+  },
+  {
+    "id": "694249",
+    "name": "Cole Carrigg",
+    "birthYear": 2002
+  },
+  {
+    "id": "694297",
+    "name": "Brandon Pfaadt",
+    "birthYear": 1998
+  },
+  {
+    "id": "694357",
+    "name": "Ricky Tiedemann",
+    "birthYear": 2002
+  },
+  {
+    "id": "694362",
+    "name": "Blake Dunn",
+    "birthYear": 1998
+  },
+  {
+    "id": "694371",
+    "name": "Tommy Troy",
+    "birthYear": 2002
+  },
+  {
+    "id": "694384",
+    "name": "Nolan Schanuel",
+    "birthYear": 2002
+  },
+  {
+    "id": "694397",
+    "name": "Marco Raya",
+    "birthYear": 2002
+  },
+  {
+    "id": "694497",
+    "name": "Evan Carter",
+    "birthYear": 2002
+  },
+  {
+    "id": "694671",
+    "name": "Wyatt Langford",
+    "birthYear": 2001
+  },
+  {
+    "id": "694738",
+    "name": "Landen Roupp",
+    "birthYear": 1998
+  },
+  {
+    "id": "694753",
+    "name": "Khristian Curtis",
+    "birthYear": 2002
+  },
+  {
+    "id": "694795",
+    "name": "Josh Ekness",
+    "birthYear": 2002
+  },
+  {
+    "id": "694918",
+    "name": "Blade Tidwell",
+    "birthYear": 2001
+  },
+  {
+    "id": "694973",
+    "name": "Paul Skenes",
+    "birthYear": 2002
+  },
+  {
+    "id": "695049",
+    "name": "Brett Kerry",
+    "birthYear": 1999
+  },
+  {
+    "id": "695378",
+    "name": "Jack Sinclair",
+    "birthYear": 1999
+  },
+  {
+    "id": "695418",
+    "name": "Brad Lord",
+    "birthYear": 2000
+  },
+  {
+    "id": "695491",
+    "name": "Joshua Báez",
+    "birthYear": 2003
+  },
+  {
+    "id": "695505",
+    "name": "Chase Burns",
+    "birthYear": 2003
+  },
+  {
+    "id": "695506",
+    "name": "Jac Caglianone",
+    "birthYear": 2003
+  },
+  {
+    "id": "695534",
+    "name": "Chase Petty",
+    "birthYear": 2003
+  },
+  {
+    "id": "695549",
+    "name": "Jackson Jobe",
+    "birthYear": 2002
+  },
+  {
+    "id": "695578",
+    "name": "James Wood",
+    "birthYear": 2002
+  },
+  {
+    "id": "695600",
+    "name": "Carter Jensen",
+    "birthYear": 2003
+  },
+  {
+    "id": "695611",
+    "name": "Gage Jump",
+    "birthYear": 2003
+  },
+  {
+    "id": "695670",
+    "name": "Harry Ford",
+    "birthYear": 2003
+  },
+  {
+    "id": "695734",
+    "name": "Daylen Lile",
+    "birthYear": 2002
+  },
+  {
+    "id": "696030",
+    "name": "Alejandro Osuna",
+    "birthYear": 2002
+  },
+  {
+    "id": "696062",
+    "name": "Wilber Dotel",
+    "birthYear": 2002
+  },
+  {
+    "id": "696070",
+    "name": "Kendry Rojas",
+    "birthYear": 2002
+  },
+  {
+    "id": "696100",
+    "name": "Hunter Goodman",
+    "birthYear": 1999
+  },
+  {
+    "id": "696131",
+    "name": "Mason Black",
+    "birthYear": 1999
+  },
+  {
+    "id": "696149",
+    "name": "Bubba Chandler",
+    "birthYear": 2002
+  },
+  {
+    "id": "696285",
+    "name": "Jacob Young",
+    "birthYear": 1999
+  },
+  {
+    "id": "696519",
+    "name": "Samy Natera",
+    "birthYear": 1999
+  },
+  {
+    "id": "699008",
+    "name": "Antwone Kelly",
+    "birthYear": 2003
+  },
+  {
+    "id": "699013",
+    "name": "Esmerlyn Valdez",
+    "birthYear": 2004
+  },
+  {
+    "id": "699024",
+    "name": "Leo Bernal",
+    "birthYear": 2004
+  },
+  {
+    "id": "699115",
+    "name": "Carlos Jorge",
+    "birthYear": 2003
+  },
+  {
+    "id": "699302",
+    "name": "Héctor Rodríguez",
+    "birthYear": 2004
+  },
+  {
+    "id": "699912",
+    "name": "Jose Fernandez",
+    "birthYear": 2003
+  },
+  {
+    "id": "700241",
+    "name": "Michael McGreevy",
+    "birthYear": 2000
+  },
+  {
+    "id": "700249",
+    "name": "Cade Povich",
+    "birthYear": 2000
+  },
+  {
+    "id": "700327",
+    "name": "Welinton Herrera",
+    "birthYear": 2004
+  },
+  {
+    "id": "700669",
+    "name": "Gordon Graceffo",
+    "birthYear": 2000
+  },
+  {
+    "id": "700712",
+    "name": "Walbert Ureña",
+    "birthYear": 2004
+  },
+  {
+    "id": "701162",
+    "name": "Ben Malgeri",
+    "birthYear": 2000
+  },
+  {
+    "id": "701398",
+    "name": "Sal Stewart",
+    "birthYear": 2003
+  },
+  {
+    "id": "701519",
+    "name": "Travis Adams",
+    "birthYear": 2000
+  },
+  {
+    "id": "701675",
+    "name": "Nathan Church",
+    "birthYear": 2000
+  },
+  {
+    "id": "701678",
+    "name": "Hao-Yu Lee",
+    "birthYear": 2003
+  },
+  {
+    "id": "701762",
+    "name": "Nick Kurtz",
+    "birthYear": 2003
+  },
+  {
+    "id": "701785",
+    "name": "Kaelen Culpepper",
+    "birthYear": 2002
+  },
+  {
+    "id": "701807",
+    "name": "Carson Benge",
+    "birthYear": 2003
+  },
+  {
+    "id": "701852",
+    "name": "Drew Cavanaugh",
+    "birthYear": 2002
+  },
+  {
+    "id": "702021",
+    "name": "Will Dion",
+    "birthYear": 2000
+  },
+  {
+    "id": "702056",
+    "name": "Trey Yesavage",
+    "birthYear": 2003
+  },
+  {
+    "id": "702070",
+    "name": "Noah Cameron",
+    "birthYear": 1999
+  },
+  {
+    "id": "702176",
+    "name": "Alan Roden",
+    "birthYear": 1999
+  },
+  {
+    "id": "702284",
+    "name": "Cole Young",
+    "birthYear": 2003
+  },
+  {
+    "id": "702474",
+    "name": "Mike Paredes",
+    "birthYear": 2000
+  },
+  {
+    "id": "702616",
+    "name": "Jackson Holliday",
+    "birthYear": 2003
+  },
+  {
+    "id": "702885",
+    "name": "Cesar Perdomo",
+    "birthYear": 2002
+  },
+  {
+    "id": "703155",
+    "name": "Lazaro Montes",
+    "birthYear": 2004
+  },
+  {
+    "id": "703197",
+    "name": "Michael Arroyo",
+    "birthYear": 2004
+  },
+  {
+    "id": "703520",
+    "name": "Brett Bateman",
+    "birthYear": 2002
+  },
+  {
+    "id": "703601",
+    "name": "Max Clark",
+    "birthYear": 2004
+  },
+  {
+    "id": "703607",
+    "name": "Henry Bolte",
+    "birthYear": 2003
+  },
+  {
+    "id": "801403",
+    "name": "Chase Dollander",
+    "birthYear": 2001
+  },
+  {
+    "id": "801725",
+    "name": "Luis De León",
+    "birthYear": 2003
+  },
+  {
+    "id": "802139",
+    "name": "JJ Wetherholt",
+    "birthYear": 2002
+  },
+  {
+    "id": "804267",
+    "name": "Zac Thornton",
+    "birthYear": 2002
+  },
+  {
+    "id": "804606",
+    "name": "Konnor Griffin",
+    "birthYear": 2006
+  },
+  {
+    "id": "804636",
+    "name": "Jonah Tong",
+    "birthYear": 2003
+  },
+  {
+    "id": "804668",
+    "name": "Rafael Flores",
+    "birthYear": 2000
+  },
+  {
+    "id": "805074",
+    "name": "Yunior Marte",
+    "birthYear": 2003
+  },
+  {
+    "id": "805299",
+    "name": "Brandyn Garcia",
+    "birthYear": 2000
+  },
+  {
+    "id": "805300",
+    "name": "Jakob Marsee",
+    "birthYear": 2001
+  },
+  {
+    "id": "805345",
+    "name": "Trent Harris",
+    "birthYear": 1999
+  },
+  {
+    "id": "805427",
+    "name": "Drew Sommers",
+    "birthYear": 2000
+  },
+  {
+    "id": "805673",
+    "name": "Zebby Matthews",
+    "birthYear": 2000
+  },
+  {
+    "id": "805779",
+    "name": "Jacob Wilson",
+    "birthYear": 2002
+  },
+  {
+    "id": "805808",
+    "name": "Kevin McGonigle",
+    "birthYear": 2004
+  },
+  {
+    "id": "805811",
+    "name": "Bryce Eldridge",
+    "birthYear": 2004
+  },
+  {
+    "id": "805999",
+    "name": "A.J. Ewing",
+    "birthYear": 2004
+  },
+  {
+    "id": "806367",
+    "name": "Turner Hill",
+    "birthYear": 1999
+  },
+  {
+    "id": "807712",
+    "name": "Luke Keaschall",
+    "birthYear": 2002
+  },
+  {
+    "id": "807727",
+    "name": "Charles McAdoo",
+    "birthYear": 2002
+  },
+  {
+    "id": "807739",
+    "name": "Kade Anderson",
+    "birthYear": 2004
+  },
+  {
+    "id": "808982",
+    "name": "Jung Hoo Lee",
+    "birthYear": 1998
+  },
+  {
+    "id": "811965",
+    "name": "Joshua Kuroda-Grauer",
+    "birthYear": 2003
+  },
+  {
+    "id": "813349",
+    "name": "Connelly Early",
+    "birthYear": 2002
+  },
+  {
+    "id": "813841",
+    "name": "Jonah Cox",
+    "birthYear": 2001
+  },
+  {
+    "id": "814439",
+    "name": "Ryan Waldschmidt",
+    "birthYear": 2002
+  },
+  {
+    "id": "815081",
+    "name": "Mark Manfredi",
+    "birthYear": 2000
+  },
+  {
+    "id": "815083",
+    "name": "Mitch Farris",
+    "birthYear": 2001
+  },
+  {
+    "id": "816505",
+    "name": "Jud Wilson",
+    "birthYear": 1894
+  },
+  {
+    "id": "816676",
+    "name": "Willie Wells",
+    "birthYear": 1904
+  },
+  {
+    "id": "817055",
+    "name": "Mule Suttles",
+    "birthYear": 1901
+  },
+  {
+    "id": "818080",
+    "name": "Dobie Moore",
+    "birthYear": 1896
+  },
+  {
+    "id": "818520",
+    "name": "Buck Leonard",
+    "birthYear": 1907
+  },
+  {
+    "id": "818673",
+    "name": "Slim Jones",
+    "birthYear": 1913
+  },
+  {
+    "id": "819488",
+    "name": "Bill Foster",
+    "birthYear": 1904
+  },
+  {
+    "id": "820730",
+    "name": "Newt Allen",
+    "birthYear": 1901
+  },
+  {
+    "id": "820862",
+    "name": "José Fermin",
+    "birthYear": 2001
+  },
+  {
+    "id": "retro:bellj103",
+    "name": "Cool Papa Bell",
+    "birthYear": 1903
+  },
+  {
+    "id": "retro:charo101",
+    "name": "Oscar Charleston",
+    "birthYear": 1896
+  },
+  {
+    "id": "retro:gibsj101",
+    "name": "Josh Gibson",
+    "birthYear": 1911
+  },
+  {
+    "id": "retro:rogab101",
+    "name": "Bullet Rogan",
+    "birthYear": 1893
+  },
+  {
+    "id": "retro:steat101",
+    "name": "Turkey Stearnes",
+    "birthYear": 1901
+  },
+  {
+    "id": "retro:taylj101",
+    "name": "Jack Taylor",
+    "birthYear": 1873
+  }
+]

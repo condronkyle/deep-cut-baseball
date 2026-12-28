@@ -24,11 +24,11 @@ test('rejects unsupported conditions instead of silently dropping them', () => {
     assert.throws(() => parseQuery(prompt, 2026), QueryError, prompt);
   }
 });
-test('parses the exact all-time OPS request and PA aliases',()=>{
-  for(const prompt of ['Highest OPS, minimum 1000 PAs, of all time','Highest OPS, minimum 1,000 PAs, of all-time','Highest career OPS with at least 1000 plate appearances','Highest OPS ever with a minimum of 1000 PA']){
+test('parses modern OPS requests and PA aliases',()=>{
+  for(const prompt of ['Highest OPS, minimum 1000 PAs, from 2000 to 2026','Highest OPS, minimum 1,000 PAs, since 2000','Highest OPS from 2000 through 2026 with at least 1000 plate appearances','Highest OPS since 2000 with a minimum of 1000 PA']){
     const plan=parseQuery(prompt,2026);
-    assert.equal(plan.career,true,prompt);assert.equal(plan.metric,'ops');assert.equal(plan.minPlateAppearances,1000);assert.equal(plan.direction,'desc');
-    assert.match(plan.description,/official MLB/i);assert.match(plan.title,/all time/i);
+    assert.equal(plan.startYear,2000,prompt);assert.equal(plan.endYear,2026);assert.equal(plan.metric,'ops');assert.equal(plan.minPlateAppearances,1000);assert.equal(plan.direction,'desc');
+    assert.match(plan.description,/Retrosheet/);
     assert.match(plan.title,/1,000 PA min/);
   }
 });
@@ -37,13 +37,13 @@ test('rejects contradictory career scope, unproved historical ranges and unsuppo
     assert.throws(()=>parseQuery(prompt,2026),QueryError,prompt);
   }
 });
-test('unverified historical rate formulas fail with a clear coverage error',()=>{
-  for(const prompt of ['Highest career OBP, minimum 1000 PA','Highest slugging of all time, minimum 1000 PA','Highest career batting average, minimum 1000 PA','Lowest ERA of all time with at least 1000 innings']){
-    assert.throws(()=>parseQuery(prompt,2026),(error:any)=>error instanceof QueryError&&error.status===422&&error.code==='UNSUPPORTED_CAREER_RATE',prompt);
+test('all-time or unreleased season requests fail with a clear coverage error',()=>{
+  for(const prompt of ['Highest OPS, minimum 1000 PAs, of all time','Highest career OBP, minimum 1000 PA','Highest slugging of all time, minimum 1000 PA','Lowest ERA of all time with at least 1000 innings','Most home runs in 2027']){
+    assert.throws(()=>parseQuery(prompt,2026),(error:any)=>error instanceof QueryError&&error.status===422&&error.code==='RETROSHEET_SCOPE_UNAVAILABLE',prompt);
   }
 });
 test('unverified all-time pitching coverage is rejected without narrowing the scope',()=>{
-  assert.throws(()=>parseQuery('Most career pitching wins',2026),(error:any)=>error instanceof QueryError&&error.code==='UNSUPPORTED_CAREER_PITCHING');
+  assert.throws(()=>parseQuery('Most career pitching wins',2026),(error:any)=>error instanceof QueryError&&error.code==='RETROSHEET_SCOPE_UNAVAILABLE');
   assert.equal(parseQuery('Most pitcher wins from 2000 to 2025',2026).group,'pitching');
 });
 test('each advertised example is supported', () => {

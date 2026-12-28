@@ -55,9 +55,15 @@ export function importCategory(title:string,csv:string,directory:DirectoryPlayer
     const candidates=names.get(key)??[];let player:DirectoryPlayer|undefined;
     let suppliedId=idColumn>=0?cells[idColumn].trim():'';const explicitId=Boolean(suppliedId);
     if(suppliedId){
-      if(!/^\d+$/.test(suppliedId)||!Number.isSafeInteger(Number(suppliedId))||Number(suppliedId)<=0)throw new CsvError(`MLB player ID on row ${i+2} must be a positive whole number.`);
-      suppliedId=String(Number(suppliedId));player=ids.get(suppliedId);
-      if(player&&![player.name,...(player.aliases??[])].some(x=>normalize(x)===key))throw new CsvError(`Player name and MLB ID do not match on row ${i+2}.`);
+      const retroid=headers[idColumn]==='player_id'&&/^retro:[a-z][a-z0-9]{7}$/i.test(suppliedId);
+      if(retroid){
+        suppliedId=suppliedId.toLowerCase();player=ids.get(suppliedId);
+        if(!player)throw new CsvError(`Retrosheet player ID on row ${i+2} is not in the player directory.`);
+      }else{
+        if(!/^\d+$/.test(suppliedId)||!Number.isSafeInteger(Number(suppliedId))||Number(suppliedId)<=0)throw new CsvError(`MLB player ID on row ${i+2} must be a positive whole number.`);
+        suppliedId=String(Number(suppliedId));player=ids.get(suppliedId);
+      }
+      if(player&&![player.name,...(player.aliases??[])].some(x=>normalize(x)===key))throw new CsvError(`Player name and ${retroid?'Retrosheet':'MLB'} ID do not match on row ${i+2}.`);
     }else{
       if(candidates.length>1)throw new CsvError(`“${supplied}” matches more than one MLB player. Add mlb_player_id.`);
       player=candidates[0];

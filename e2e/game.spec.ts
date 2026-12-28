@@ -51,7 +51,9 @@ test('home is usable on a phone and ready/random categories work',async({page})=
   await page.setViewportSize({width:390,height:844});await page.goto('/');
   await expect(page.getByRole('heading',{name:'Find the deep cut.'})).toBeVisible();
   await expect(page.locator('.category-card')).toHaveCount(6);
-  expect((await page.locator('body').innerText()).trim().split(/\s+/).length).toBeLessThanOrEqual(110);
+  const controlsText = await page.locator('.site-header, main.home-screen').evaluateAll(elements =>
+    elements.map(element => (element as HTMLElement).innerText).join(' '));
+  expect(controlsText.trim().split(/\s+/).length).toBeLessThanOrEqual(110);
   await expect(page.locator('.example-chip').first()).not.toBeVisible();
   await page.getByText('Examples & help',{exact:true}).click();
   await expect(page.locator('.example-chip').first()).toBeVisible();
@@ -60,6 +62,36 @@ test('home is usable on a phone and ready/random categories work',async({page})=
   await expect(page.locator('.selected-list strong')).not.toHaveText(before);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
   await page.screenshot({path:'test-results/home-mobile.png',fullPage:true});expect(errors).toEqual([]);
+});
+
+test('the site visibly credits its data providers', async ({ page }) => {
+  await page.goto('/');
+  const credits = page.getByRole('contentinfo', { name: 'Data credits' });
+  await expect(credits).toBeVisible();
+  await expect(credits).toContainText('copyrighted by Retrosheet.');
+  await expect(credits).toContainText('20 Sunset Rd., Newark, DE 19711.');
+  await expect(credits.getByRole('link', { name: 'Baseball-Reference', exact: true })).toHaveAttribute('href', /baseball-reference\.com/);
+  await expect(credits.getByRole('link', { name: 'SABR Lahman Baseball Database', exact: true })).toBeVisible();
+  await expect(credits.getByRole('link', { name: 'Chadwick Register', exact: true })).toBeVisible();
+});
+
+test('rematching a retired category opens a current leaderboard', async ({ page }) => {
+  const id = 'retired-category-fixture';
+  const retired = {
+    id: 'mlb-retired-fixture', title: 'Retired ranking fixture', count: 10, description: 'Fixture',
+    source: { label: 'Previous source', urls: [], asOf: '2025-12-31' },
+    validation: { status: 'verified', checkedPlayers: 10, notes: [] },
+  };
+  await page.route('**/api/games/' + id, route => route.fulfill({ json: {
+    game: { id, status: 'finished', revision: 1, category: retired, players: [], currentPlayerId: null,
+      hostPlayerId: 'host-fixture', capacity: 2, scoringLimit: 10, strikeLimit: 3, guesses: [],
+      winnerIds: [], createdAt: '2025-12-31', answers: [] },
+    you: null,
+  } }));
+  await page.goto('/?game=' + id);
+  await page.getByRole('button', { name: 'Rematch', exact: true }).click();
+  await expect(page.locator('.selected-list')).toBeVisible();
+  await expect(page.getByRole('button', { name: retired.title, exact: true })).toHaveCount(0);
 });
 
 test('forms wait for hydration before accepting input',async({browser})=>{

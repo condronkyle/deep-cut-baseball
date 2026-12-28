@@ -14,19 +14,15 @@ The host can skip a stalled turn with a visible strike, or end a game early. Fin
 
 ## Categories and evidence
 
-Four additional ready lists contain 500 entries each. The 2026 non-playoff category sums Baseball-Reference position-player and pitching WAR for team stints with the 18 clubs that missed the playoffs. [Baseball-Reference WAR exports](https://www.baseball-reference.com/data/).
+The 2026 non-playoff category sums Baseball-Reference position-player and pitching WAR for stints with the 18 clubs that missed the playoffs. Retrosheet game records identify the playoff teams. Top 500 bWAR Seasons combines position-player and pitching WAR by player and season. It accepts a player and year. [Baseball-Reference WAR exports](https://www.baseball-reference.com/data/).
 
-The Free 90 Club adds walks, hit-by-pitches, and stolen bases in the 2017–2026 regular seasons. Top 500 total fWAR seasons uses FanGraphs combined WAR for 1871–2026 and accepts a player and year. The career category subtracts 0.1 point per home run from position-player WAR. It uses Baseball-Reference WAR through 2026, SABR Lahman home runs through 2025, and MLB home runs for 2026. Position-player WAR includes batting, baserunning, and fielding. Pitching WAR is excluded.
+The Free 90 Club adds walks, hit-by-pitches, and stolen bases in the 2017–2026 regular seasons. The career category subtracts 0.1 point per home run from Baseball-Reference position-player WAR through 2026. It uses Retrosheet for recent home runs and the credited SABR Lahman database for earlier coverage. [SABR Lahman Baseball Database](https://sabr.org/lahman-database/).
 
-Twelve ready 500-player lists cover regular-season MLB totals from 2000 through 2026. Each list has three recorded player-total checks through a separate MLB annual-statistics path. See `data/validation-evidence.json`. This checks two paths in MLB's data; it is not an external-publisher audit.
+The ready counting lists and category builder use Retrosheet regular-season records from 2000 through 2026. The builder supports batting and pitching totals, date ranges, one team, and rates with a playing-time minimum. For example, request `Highest Yankees OPS from 2000 to 2026 with at least 100 plate appearances`. Broad historical requests need a date range within the available seasons. [Retrosheet CSV files](https://www.retrosheet.org/downloads/csvdownloads.html).
 
-The natural-language query compiler supports counting batting and pitching stats, explicit year ranges, stats earned for a team, and rate stats with an explicit playing-time minimum. It also supports all-time batting counting records and official career OPS, including `Highest OPS, minimum 1000 PAs, of all time`. All-time OPS includes MLB-recognized historical leagues and uses MLB’s published career precision. Players with no recorded OPS are excluded with a count in List details; missing historical HBP or sacrifice-fly values are never invented as zero.
+Combine up to six counting stats from the same group with plus, minus, and decimal multipliers. For example, request `Most stolen bases minus 0.3 times caught stealing plus 0.1 times hit-by-pitches in 2026`. The team and playing-time filters apply to the full formula. The generator uses exact arithmetic to rank the eligible players.
 
-For intervals from 2000 onward, combine up to six counting stats from the same group with plus, minus, and decimal multipliers. For example, request `Most stolen bases minus 0.3 times caught stealing plus 0.1 times hit-by-pitches in 2024`. Team and playing-time filters apply to every component. The generator compares each component of sampled scores with MLB year-by-year totals and uses exact decimal arithmetic to rank the full eligible pool.
-
-Dated examples include `Yankees hits since 2000` and `Lowest ERA since 2000 with at least 1000 innings`. Unsupported conditions, unverified historical rate formulas, and unfiltered year ranges overlapping 1920–1948 are rejected explicitly. MLB’s date-range aggregation omits recognized historical leagues in that interval. Use the all-time career source for supported historical requests. The compiler does not call an AI model or require an API key.
-
-New source requests are bounded and checked before publication. If fewer than 500 qualify, the count is shown without padding; a game needs at least ten entries. Fixed 500-row lists can split the final statistical tie, as stated in their validation notes. Lists are frozen for each game. Source links and sampled answer names stay hidden during play.
+Lists include up to 500 eligible players, with a minimum of ten. Fixed 500-row lists can split the final statistical tie, as stated in their validation notes. Each room keeps the category as it was at creation. A rematch from a retired category opens the current catalog.
 
 CSV imports support 10–500 players in rank order with `name` (or `player`) and `value` or `rank`. Use `mlb_player_id` for names shared by two players. The prior home-run CSV schema is supported. Imports are labeled user-supplied; historical IDs outside the neutral player directory are not independently verified.
 
@@ -53,10 +49,6 @@ Use Node.js 22.13 or later. Install with `npm ci`, then use `npm run dev`. Build
 
 Run `npm test` for rule, data, CSV, recovery, API, and SQLite race tests. Run `npm run typecheck` for TypeScript. Run `npm run test:e2e` with a local server on port 4173, or set `BASE_URL` to a deployed origin. Local browser tests use installed Chrome; CI installs Playwright Chromium and starts the built server. Browser tests use separate contexts for remote players and include mobile, refresh, lost join responses, and unsupported queries.
 
-The optional live browser test calls MLB through the full category form and creates a room from the result. Set `LIVE_MLB=1` to include it. Set `LIVE_UNCACHED=1` and a fresh supported doubles query in `LIVE_PROMPT` to require a source request rather than a cached category. The normal suite skips this external-network test.
+The browser suite verifies Retrosheet generation, a weighted category's cutoff, a dated OPS request, bWAR gameplay, answer privacy, and data credits. It uses the app's bundled season data.
 
-The default screens keep examples, CSV format, rules, and evidence behind optional controls. Historical and modern namesakes use the same neutral player search; results never depend on the active answer list.
-
-All-time pitching is not enabled: the source’s career pitching pagination can repeat an identity and leave coverage unproved. Modern dated pitching requests remain available.
-
-`node scripts/update-player-directory.mjs` refreshes neutral player identities and namesake birth years from MLB. `data/directory-sources.json` records source counts, identity gaps, and the pitching-pagination limitation. No active category is read when building the directory.
+The default screens keep examples, CSV format, rules, and category evidence behind optional controls. Historical and modern namesakes use the neutral player search. Retrosheet supplies player records and the Chadwick Register supplies identifier crosswalks. [Chadwick Register](https://github.com/chadwickbureau/register).

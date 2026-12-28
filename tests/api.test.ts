@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {handleApi} from '../lib/api.ts';
+import {researchCachePrefix} from '../lib/baseball.ts';
+import {createGame} from '../lib/game.ts';
+import {insertGame,saveCategory} from '../lib/store.ts';
 import {testDatabase} from './sqlite.ts';
 import type {Category} from '../lib/types.ts';
 const category:Category={id:'fixture',title:'Fixture hits',description:'API test',entries:Array.from({length:12},(_,i)=>({playerId:String(i+1),name:`Ballplayer ${i+1}`,value:120-i,rank:i+1})),source:{label:'Fixture',urls:[],asOf:'2026-12-24'},validation:{status:'test',checkedPlayers:0,notes:[]}};
@@ -9,6 +12,33 @@ async function req(db:D1Database,path:string,body?:unknown,token?:string,extra:R
   const r=await handleApi(new Request('https://game.test/api'+path,{method:body===undefined?'GET':'POST',headers:{...(body===undefined?{}:{'content-type':'application/json'}),...(token?{authorization:`Bearer ${token}`} :{}),...extra},body:body===undefined?undefined:JSON.stringify(body)}),db,deps);
   return {status:r.status,data:await r.json() as any,headers:r.headers};
 }
+test('a retired MLB category stays in its existing room and is excluded from the Retrosheet cache and new rooms', async () => {
+  const { db, close } = testDatabase();
+  try {
+    const prompt = 'Most home runs in 2026';
+    const legacy = { ...category, id: 'mlb-legacy', source: { ...category.source, label: 'Official MLB Stats API' } };
+    const token = crypto.randomUUID();
+    await saveCategory(db, legacy, prompt.toLowerCase());
+    await insertGame(db, createGame({ id: 'legacy-room', category: legacy, name: 'Host', capacity: 2, token }));
+
+    const archivedRoom = await req(db, '/games/legacy-room', undefined, token);
+    assert.equal(archivedRoom.status, 200);
+    assert.equal(archivedRoom.data.game.category.title, legacy.title);
+    assert.equal(archivedRoom.data.game.category.id, 'room-legacy-room');
+    assert.equal(archivedRoom.data.game.answers, undefined);
+    assert.equal((await req(db, '/games', { categoryId: legacy.id, name: 'Host', capacity: 2 })).status, 404);
+
+    const live = await req(db, '/lists/generate', { prompt });
+    assert.equal(live.status, 200);
+    assert.equal(live.data.category.source.label, 'Retrosheet');
+    assert.equal(live.data.category.entries, undefined);
+    assert.equal(live.data.cached, undefined);
+    const cached = await req(db, '/lists/generate', { prompt });
+    assert.equal(cached.data.cached, true);
+    assert.equal(cached.data.category.id, live.data.category.id);
+    assert.equal((await req(db, '/games', { categoryId: live.data.category.id, name: 'Host', capacity: 2 })).status, 201);
+  } finally { close(); }
+});
 test('two clients share turns while private answers and seat tokens stay hidden',async()=>{
   const {db,close}=testDatabase();try{
     const created=await req(db,'/games',{categoryId:'fixture',name:'Kyle',capacity:2,scoringLimit:10});
@@ -63,24 +93,23 @@ test('untrusted actions and cross-origin writes fail without leaking state',asyn
 });
 test('an active custom room does not expose a reusable list ID',async()=>{
   const {db,close}=testDatabase();try{
-    const {saveCategory}=await import('../lib/store.ts');
-    await saveCategory(db,{...category,id:'private-import-list'});
-    const c=await req(db,'/games',{categoryId:'private-import-list',name:'Kyle',capacity:2,scoringLimit:10});
+    const id='import-private-list';
+    await saveCategory(db,{...category,id,source:{...category.source,label:'User-supplied CSV'}});
+    const c=await req(db,'/games',{categoryId:id,name:'Kyle',capacity:2,scoringLimit:10});
     const publicRead=await req(db,`/games/${c.data.game.id}`);
-    assert.notEqual(publicRead.data.game.category.id,'private-import-list');
+    assert.notEqual(publicRead.data.game.category.id,id);
     const clone=await req(db,'/games',{categoryId:publicRead.data.game.category.id,name:'Cheater',capacity:2,scoringLimit:10});
     assert.equal(clone.status,404);
     const ended=await req(db,`/games/${c.data.game.id}/actions`,{type:'end',expectedRevision:0,requestId:crypto.randomUUID()},c.data.token);
-    assert.equal(ended.data.game.category.id,'private-import-list');
+    assert.equal(ended.data.game.category.id,id);
     assert.equal(ended.data.game.answers.length,12);
   }finally{close();}
 });
 test('guess identity lookup cannot bypass seat and turn authorization',async()=>{
   const {db,close}=testDatabase();try{
-    const {saveCategory}=await import('../lib/store.ts');
-    const imported={...category,id:'historic',entries:category.entries.map((e,i)=>({...e,playerId:String(900000+i)}))};
+    const imported={...category,id:'import-historic',source:{...category.source,label:'User-supplied CSV'},entries:category.entries.map((e,i)=>({...e,playerId:String(900000+i)}))};
     await saveCategory(db,imported);
-    const c=await req(db,'/games',{categoryId:'historic',name:'Kyle',capacity:2,scoringLimit:10});
+    const c=await req(db,'/games',{categoryId:imported.id,name:'Kyle',capacity:2,scoringLimit:10});
     const guesses=await Promise.all(['900000','999999'].map(guess=>req(db,`/games/${c.data.game.id}/actions`,{type:'guess',guess,expectedRevision:0,requestId:crypto.randomUUID()},'invalid')));
     assert.deepEqual(guesses.map(r=>r.status),[401,401]);
   }finally{close();}
@@ -88,16 +117,16 @@ test('guess identity lookup cannot bypass seat and turn authorization',async()=>
 
 test('cached research is checked against current scope rules before reuse',async()=>{
   const {db,close}=testDatabase();try{
-    const {saveCategory}=await import('../lib/store.ts');
     await saveCategory(db,{...category,id:'old-historical-cache'},'most hits from 1920 to 1948');
     const rejected=await req(db,'/lists/generate',{prompt:'Most hits from 1920 to 1948'});
     assert.equal(rejected.status,422);
-    assert.equal(rejected.data.code,'HISTORICAL_RANGE_UNAVAILABLE');
-    await saveCategory(db,{...category,id:'valid-modern-cache'},'most hits since 2000');
+    assert.equal(rejected.data.code,'RETROSHEET_SCOPE_UNAVAILABLE');
+    const current={...category,id:'retrosheet-valid-modern-cache',source:{...category.source,label:'Retrosheet'}};
+    await saveCategory(db,current,researchCachePrefix+'most hits since 2000');
     const valid=await req(db,'/lists/generate',{prompt:'Most hits since 2000'});
     assert.equal(valid.status,200);
     assert.equal(valid.data.cached,true);
-    assert.equal(valid.data.category.id,'valid-modern-cache');
+    assert.equal(valid.data.category.id,current.id);
   }finally{close();}
 });
 
@@ -186,7 +215,7 @@ test('player-season guesses match by stable player identity and season', async (
   } finally {close();}
 });
 
-test('every player-season on the ready fWAR list is playable in a complete game', async () => {
+test('every player-season on the ready bWAR list is playable in a complete game', async () => {
   const {db,close}=testDatabase();
   try {
     const invoke = async (path:string, body?:unknown, token?:string, ip='192.0.2.1') => {
@@ -222,9 +251,9 @@ test('every player-season on the ready fWAR list is playable in a complete game'
     const scores=[0,0];
     for(const [i,entry] of category.entries.entries()){
       const player=i%2;
-      const guess=entry.playerId==='122566'?'Tris Speaker '+entry.season:entry.playerId+' '+entry.season;
+      const guess=entry.playerId+' '+entry.season;
       result=await action('guess',result.data.game.revision,{guess,playerId:'player-'+(player+1)});
-      assert.equal(result.status,200,JSON.stringify(result.data));
+      assert.equal(result.status,200,`Guess at entry ${i + 1} returned ${result.data.code ?? 'an unexpected response'}.`);
       assert.equal(result.data.result.name,entry.name+' '+entry.season);
       assert.equal(result.data.result.points,entry.rank);
       assert.equal(result.data.result.strike,false);
