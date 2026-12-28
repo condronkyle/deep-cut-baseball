@@ -39,11 +39,13 @@ async function joinUI(page: Page, url: string, name: string) {
 }
 async function guessUI(page:Page,name:string){
   const input=page.getByRole('combobox');await expect(input).toBeEnabled();await input.fill(name);
-  const options=page.getByRole('option').filter({hasText:name});
-  await expect(options.first()).toBeVisible();
-  await (await options.count()>1?options.filter({hasText:ids[names.indexOf(name)]}):options.first()).click();
+  const id = ids[names.indexOf(name)];
+  const option = page.getByRole('option').filter({ hasText: new RegExp('\\bMLB ID ' + id + '\\b') });
+  await expect(option).toBeVisible();
+  const displayName = await option.locator('span').first().innerText();
+  await option.click();
   await page.getByRole('button',{name:'Submit guess',exact:true}).click();
-  await expect(page.locator('.game-log')).toContainText(name);
+  await expect(page.locator('.game-log')).toContainText(displayName);
 }
 
 test('home is usable on a phone and ready/random categories work',async({page})=>{
