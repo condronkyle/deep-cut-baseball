@@ -2,6 +2,10 @@
   "name": "deep-cut-baseball",
   "account_id": "425bb6881fa1601a3292177ab6e093fe",
   "compatibility_date": "2026-12-24",
+  "durable_objects": {
+    "bindings": [{ "name": "PASSWORD_HASHER", "class_name": "PasswordHasher" }]
+  },
+  "migrations": [{ "tag": "password-hasher-v1", "new_sqlite_classes": ["PasswordHasher"] }],
   "d1_databases": [
     {
       "binding": "DB",

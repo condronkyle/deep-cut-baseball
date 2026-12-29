@@ -75,8 +75,8 @@ details[open] > summary .disclosure-arrow { transform: rotate(180deg); }
 .account-dialog p { color: var(--muted); }
 .account-dialog form { padding-top: 14px; border-top: 1px solid var(--line); }
 .account-dialog .text-button { justify-self: start; }
-.email-code-form { width: min(100%, 24rem); }
-.email-code-form p, .account-settings p { overflow-wrap: anywhere; }
+.account-form { width: min(100%, 24rem); }
+.account-form p, .account-settings p { overflow-wrap: anywhere; }
 .account-screen { display: grid; justify-items: start; gap: 16px; padding-block: 24px 40px; }
 .saved-games { display: grid; gap: 8px; width: 100%; padding: 0; list-style: none; }
 .saved-games:empty { display: none; }
