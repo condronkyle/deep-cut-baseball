@@ -72,7 +72,7 @@ test('email sign-in is hidden when the Worker has no email transport', async t =
   const { db, close } = testDatabase();
   t.after(close);
   const browser = new Browser(db);
-  assert.deepEqual((await browser.api('')).body, { account: null, emailSignIn: false });
+  assert.deepEqual((await browser.api('')).body, { account: null, emailSignIn: false, passwordSignIn: false });
   const blocked = await browser.api('/email/request', { email });
   assert.equal(blocked.status, 503);
   assert.equal(blocked.body.code, 'email_unavailable');

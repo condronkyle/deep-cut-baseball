@@ -10,6 +10,7 @@ import { isoBase64URL } from '@simplewebauthn/server/helpers';
 import { accountSeatToken, linkGuestSeat } from './game.ts';
 import { readGame, saveGame } from './store.ts';
 import { emailCodeLifetime, emailCookieName, issueEmailCode, verifyEmailCode, type EmailSignIn } from './email-login.ts';
+import { findPasswordAccount, passwordInput, setPasswordAccount, type HashPassword } from './password.ts';
 
 const sessionCookie = '__Host-deepcut-session';
 const challengeCookie = '__Host-deepcut-challenge';
@@ -19,7 +20,7 @@ const publicHost = 'deep-cut-baseball.condronkyle.workers.dev';
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 const roomId = /^[a-zA-Z0-9-]{1,64}$/;
 
-type Account = { id: string; name: string; email?: string | null };
+type Account = { id: string; name: string; email?: string | null; username?: string | null };
 type SessionAccount = Account & { sessionHash: string; expiresAt: number };
 type Challenge = { challenge: string; account_id: string | null; session_hash: string | null; name: string | null };
 type Passkey = { id: string; account_id: string; public_key: string; counter: number };
@@ -56,8 +57,8 @@ function reply(body: unknown, cookies: string[] = []) {
   return Response.json(body, { headers });
 }
 
-function profile({ id, name, email }: Account) {
-  return { id, name, ...(email ? { email } : {}) };
+function profile({ id, name, email, username }: Account) {
+  return { id, name, ...(email ? { email } : {}), ...(username ? { username } : {}) };
 }
 
 async function hashSession(key: string) {
@@ -68,9 +69,11 @@ async function hashSession(key: string) {
 export async function currentAccount(request: Request, db: D1Database) {
   const token = cookieValue(request, sessionCookie);
   if (!token) return null;
-  return db.prepare(`SELECT accounts.id, accounts.name, account_emails.email, token_hash AS sessionHash, expires_at AS expiresAt FROM account_sessions
+  return db.prepare(`SELECT accounts.id, accounts.name, account_emails.email, account_passwords.username,
+      token_hash AS sessionHash, expires_at AS expiresAt FROM account_sessions
     JOIN accounts ON accounts.id = account_sessions.account_id
     LEFT JOIN account_emails ON account_emails.account_id = accounts.id
+    LEFT JOIN account_passwords ON account_passwords.account_id = accounts.id
     WHERE token_hash = ? AND expires_at > ?`).bind(await hashSession(token), now()).first<SessionAccount>();
 }
 
@@ -190,19 +193,21 @@ async function accountForEmail(db: D1Database, email: string) {
       SELECT ?, id FROM accounts WHERE id = ?
       ON CONFLICT (email) DO NOTHING`).bind(email, id),
   ]);
-  const owner = await db.prepare(`SELECT accounts.id, accounts.name, account_emails.email
-    FROM account_emails JOIN accounts ON accounts.id = account_emails.account_id WHERE account_emails.email = ?`)
+  const owner = await db.prepare(`SELECT accounts.id, accounts.name, account_emails.email, account_passwords.username
+    FROM account_emails JOIN accounts ON accounts.id = account_emails.account_id
+    LEFT JOIN account_passwords ON account_passwords.account_id = accounts.id WHERE account_emails.email = ?`)
     .bind(email).first<Account>();
   if (!owner) throw new Error('Verified email account was not saved');
   return owner;
 }
 
-export async function handleAccount(request: Request, db: D1Database, url: URL, path: string, readJson: ParseBody, mail?: EmailSignIn) {
+export async function handleAccount(request: Request, db: D1Database, url: URL, path: string, readJson: ParseBody,
+  { emailSignIn: mail, hashPassword }: { emailSignIn?: EmailSignIn; hashPassword?: HashPassword }) {
   const account = await currentAccount(request, db);
   const expectedAccount = request.headers.get('x-deepcut-account');
   if (account && expectedAccount && expectedAccount !== account.id) throw accountChanged();
   if (request.method === 'GET' && path === '/api/account') {
-    return reply({ account: account && profile(account), emailSignIn: !!mail });
+    return reply({ account: account && profile(account), emailSignIn: !!mail, passwordSignIn: !!hashPassword });
   }
   if (request.method === 'GET' && path === '/api/account/games') return gamesForAccount(db, url, requireAccount(request, account));
   if (request.method !== 'POST') return undefined;
@@ -210,6 +215,33 @@ export async function handleAccount(request: Request, db: D1Database, url: URL, 
     throw new AccountError(403, 'origin_rejected', 'Open the game on its own website to change your account.');
   }
   const body = await readJson(request, 32768);
+
+  if (path === '/api/account/password/register' || path === '/api/account/password/login') {
+    if (!hashPassword) throw new AccountError(503, 'password_unavailable', 'Password sign-in is not available yet.');
+    if (url.protocol !== 'https:' && url.hostname !== 'localhost') {
+      throw new AccountError(403, 'secure_origin_required', 'Open the secure Deep Cut Baseball site to sign in.');
+    }
+    const signup = path.endsWith('/register');
+    if ((!signup && account) || (expectedAccount && !account)) throw accountChanged();
+    const target = account ? requireAccount(request, account) : undefined;
+    if (target?.username) throw new AccountError(409, 'password_already_set', 'This account already has a username and password.');
+    requireRecentSignIn(account, 'a username and password');
+    const input = passwordInput(body, signup);
+    const ip = request.headers.get('cf-connecting-ip') ?? 'local';
+    let owner: Account;
+    if (signup) {
+      const saved = await setPasswordAccount(db, hashPassword, input, ip, target && {
+        id: target.id, sessionHash: target.sessionHash, minimumSessionSecondsRemaining: sessionLifetime - challengeLifetime,
+      });
+      if (target) return reply({ account: profile({ ...target, username: saved.username }) });
+      owner = { ...saved, name: saved.username };
+    } else {
+      owner = await findPasswordAccount(db, hashPassword, input, ip);
+    }
+    const session = await newSession(db, owner.id);
+    await db.batch([db.prepare('DELETE FROM account_sessions WHERE expires_at <= ?').bind(now()), session.statement]);
+    return reply({ account: profile(owner) }, [session.cookie]);
+  }
 
   if (path === '/api/account/email/request' || path === '/api/account/email/verify') {
     if (!mail) throw new AccountError(503, 'email_unavailable', 'Email sign-in is not available yet.');
@@ -324,8 +356,9 @@ export async function handleAccount(request: Request, db: D1Database, url: URL, 
     const update = await db.prepare('UPDATE account_passkeys SET counter = ? WHERE id = ? AND counter = ?')
       .bind(result.authenticationInfo.newCounter, key.id, key.counter).run();
     if (update.meta.changes !== 1) throw badPasskey();
-    const owner = await db.prepare(`SELECT accounts.id, accounts.name, account_emails.email FROM accounts
-      LEFT JOIN account_emails ON account_emails.account_id = accounts.id WHERE accounts.id = ?`)
+    const owner = await db.prepare(`SELECT accounts.id, accounts.name, account_emails.email, account_passwords.username FROM accounts
+      LEFT JOIN account_emails ON account_emails.account_id = accounts.id
+      LEFT JOIN account_passwords ON account_passwords.account_id = accounts.id WHERE accounts.id = ?`)
       .bind(key.account_id).first<Account>();
     if (!owner) throw badPasskey();
     const session = await newSession(db, owner.id);

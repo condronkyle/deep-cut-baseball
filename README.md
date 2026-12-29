@@ -57,7 +57,11 @@ The browser suite verifies Retrosheet generation, a weighted category's cutoff, 
 
 The default screens keep examples, CSV format, rules, and category evidence behind optional controls. Historical and modern namesakes use the neutral player search. Retrosheet supplies player records and the Chadwick Register supplies identifier crosswalks. [Chadwick Register](https://github.com/chadwickbureau/register).
 
-Sign in with a passkey to see your hosted and joined games under My Games. Use a synced passkey, a supported phone QR flow, or a second passkey when switching devices. To move a guest game to your account, sign in on the browser where you played and use **Save games from this browser**. Guest play remains available from invite links.
+Create an account with a username and password to see your hosted and joined games under My Games from another device. Save the password in a password manager. There is no email reset for a password-only account. An existing passkey can still sign in and add a username and password in My Games while retaining the same games.
+
+To move a guest game to your account, sign in on the browser where you played and use **Save games from this browser**. Guest play remains available from invite links.
+
+The Worker uses an internal SQLite-backed Durable Object to run scrypt within the Workers Free plan. The D1 database stores the salted password verifier and the existing account and game records. The **PasswordHasher** class migration in Wrangler and the D1 migrations are both required. [Cloudflare Durable Object limits](https://developers.cloudflare.com/durable-objects/platform/limits/).
 
 Passkeys are scoped to the public `deep-cut-baseball.condronkyle.workers.dev` hostname or `localhost` in development. Keep access to a registered passkey or add a second one after signing in. Plan passkey re-enrollment before changing the public hostname.
 

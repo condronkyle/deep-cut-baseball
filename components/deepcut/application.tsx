@@ -27,6 +27,7 @@ export function GameApplication({ initialGameCode, initialMyGames }: { initialGa
   const [created, setCreated] = useState<{ response: GameResponse; saved: boolean } | null>(null);
   const [account, setAccount] = useState<Account | null>();
   const [emailSignIn, setEmailSignIn] = useState(false);
+  const [passwordSignIn, setPasswordSignIn] = useState(false);
   const [accountVersion, setAccountVersion] = useState(0);
   const [signInOpen, setSignInOpen] = useState(false);
 
@@ -46,10 +47,11 @@ export function GameApplication({ initialGameCode, initialMyGames }: { initialGa
     const controller = new AbortController();
     let disposed = false;
     const timeout = window.setTimeout(() => controller.abort(), 5000);
-    api<AccountStatusResponse>("/api/account", { signal: controller.signal }).then(({ account, emailSignIn }) => {
+    api<AccountStatusResponse>("/api/account", { signal: controller.signal }).then(({ account, emailSignIn, passwordSignIn }) => {
       if (!disposed) {
         setAccount(account);
         setEmailSignIn(emailSignIn === true);
+        setPasswordSignIn(passwordSignIn === true);
       }
     }).catch(() => {
       if (!disposed) setAccount(null);
@@ -100,11 +102,12 @@ export function GameApplication({ initialGameCode, initialMyGames }: { initialGa
         : roomId ? <RoomScreen key={`${roomId}:${accountVersion}`} roomId={roomId} initial={created?.response.game.id === roomId ? created : null}
           signedIn={account === undefined ? undefined : account !== null} onHome={goHome} />
         : !myGames ? <HomeScreen initial={rematch} onCreated={enterCreatedGame} />
-        : account ? <MyGames account={account} emailSignIn={emailSignIn} onHome={() => goHome()} onAccountUpdated={setAccount} onSignOut={() => changeAccount(null)} />
+        : account ? <MyGames account={account} emailSignIn={emailSignIn} passwordSignIn={passwordSignIn} onHome={() => goHome()}
+          onAccountUpdated={setAccount} onSignOut={() => changeAccount(null)} />
         : <main id="main-content" className="shell account-screen"><BackLink onClick={() => goHome()} /><h1>My Games</h1>
           {account === undefined ? <Busy>Loading account…</Busy> : <p className="muted">Sign in to see your saved games.</p>}
         </main>}
-      {signInOpen && <AccountDialog emailSignIn={emailSignIn} onClose={() => setSignInOpen(false)} onSignIn={changeAccount} />}
+      {signInOpen && <AccountDialog emailSignIn={emailSignIn} passwordSignIn={passwordSignIn} onClose={() => setSignInOpen(false)} onSignIn={changeAccount} />}
     </>
   );
 }

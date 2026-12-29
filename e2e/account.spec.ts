@@ -27,6 +27,8 @@ async function authenticator(page: Page) {
 async function register(page: Page, name: string) {
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Sign in' });
+  const passkey = dialog.getByRole('button', { name: 'Use a passkey', exact: true });
+  if (await passkey.isVisible()) await passkey.click();
   await dialog.getByRole('textbox', { name: 'Account name' }).fill(name);
   await dialog.getByRole('button', { name: 'Create account' }).click();
   await expect(page.getByRole('link', { name: 'My Games' })).toBeVisible();
@@ -35,6 +37,8 @@ async function register(page: Page, name: string) {
 async function signIn(page: Page) {
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Sign in' });
+  const passkey = dialog.getByRole('button', { name: 'Use a passkey', exact: true });
+  if (await passkey.isVisible()) await passkey.click();
   await dialog.getByRole('button', { name: 'Sign in with a passkey' }).click();
   await expect(page.getByRole('link', { name: 'My Games' })).toBeVisible();
 }
@@ -148,4 +152,36 @@ test('signing in does not discard an unconfirmed guest join', async ({ page, req
   await page.getByRole('button', { name: 'Retry joining as Guest visitor' }).click();
   await expect(page.getByText('Waiting for the host to start.')).toBeVisible();
   await expect(page.getByText('2 of 2 seats filled')).toBeVisible();
+});
+
+test('a passkey account keeps its room when it adds a username and password', async ({ page }) => {
+  await authenticator(page);
+  await page.goto('/');
+  await register(page, 'Established player');
+  await page.getByLabel('Your name', { exact: true }).fill('Established host');
+  await page.getByRole('button', { name: 'Create game', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Add local player', exact: true })).toBeEnabled();
+  const invite = page.url();
+
+  await page.getByRole('link', { name: 'My Games', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Resume game', exact: true })).toHaveAttribute('href', '/' + new URL(invite).search);
+  await page.getByRole('button', { name: 'Add username and password', exact: true }).click();
+  const settings = page.getByRole('region', { name: 'Account settings' });
+  const username = 'legacy-' + crypto.randomUUID().slice(0, 8);
+  const password = 'A fresh password for an existing account.';
+  await settings.getByLabel('Username', { exact: true }).fill(username);
+  await settings.getByLabel('Password', { exact: true }).fill(password);
+  await settings.getByRole('button', { name: 'Save username and password', exact: true }).click();
+  await expect(settings.getByText(username, { exact: true })).toBeVisible();
+  await expect(settings.getByRole('heading', { name: 'Established player', exact: true })).toBeVisible();
+  await settings.getByRole('button', { name: 'Sign out', exact: true }).click();
+
+  await page.goto(invite);
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Username', { exact: true }).fill(username);
+  await dialog.getByLabel('Password', { exact: true }).fill(password);
+  await dialog.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Add local player', exact: true })).toBeEnabled();
+  await expect(page).toHaveURL(invite);
 });
