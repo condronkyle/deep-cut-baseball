@@ -8,8 +8,9 @@ import { api, ApiError, errorMessage } from "./api";
 import { browserSeats, inviteLink } from "./session";
 import { BackLink, Busy, Notice } from "./ui";
 
-export type Account = { id: string; name: string };
+export type Account = { id: string; name: string; email?: string };
 export type AccountResponse = { account: Account | null };
+export type AccountStatusResponse = AccountResponse & { emailSignIn: boolean };
 type SignedInResponse = { account: Account };
 type SavedGame = { id: string; title: string; status: "lobby" | "playing" | "finished"; updatedAt: string };
 type GamesResponse = { games: SavedGame[]; nextOffset: number | null };
@@ -43,11 +44,89 @@ function reloadChangedAccount(error: unknown) {
   return true;
 }
 
-export function AccountDialog({ onClose, onSignIn }: { onClose: () => void; onSignIn: (account: Account) => void }) {
+function EmailCodeForm({ accountId, pending, blocked, onPending, onVerified, onCancel }: {
+  accountId?: string;
+  pending: boolean;
+  blocked?: boolean;
+  onPending: (pending: boolean) => void;
+  onVerified: (account: Account) => void;
+  onCancel?: () => void;
+}) {
+  const [email, setEmail] = useState("");
+  const [sentTo, setSentTo] = useState<string>();
+  const [code, setCode] = useState("");
+  const [problem, setProblem] = useState("");
+  const field = useRef<HTMLInputElement>(null);
+  const disabled = pending || blocked;
+
+  useEffect(() => { field.current?.focus(); }, [sentTo]);
+
+  async function send(address: string) {
+    if (disabled) return;
+    setProblem("");
+    onPending(true);
+    try {
+      await api<{ sent: true }>("/api/account/email/request", { body: { email: address }, accountId });
+      setSentTo(address);
+      setCode("");
+    } catch (error) {
+      if (!reloadChangedAccount(error)) setProblem(errorMessage(error, "Could not send a code. Try again."));
+    } finally {
+      onPending(false);
+    }
+  }
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (disabled) return;
+    if (!sentTo) {
+      if (email.trim()) await send(email.trim());
+      return;
+    }
+    if (!/^\d{6}$/.test(code)) return;
+    setProblem("");
+    onPending(true);
+    try {
+      const { account } = await api<SignedInResponse>("/api/account/email/verify", { body: { code }, accountId });
+      onVerified(account);
+    } catch (error) {
+      if (!reloadChangedAccount(error)) setProblem(errorMessage(error, "Could not verify your code. Try again."));
+    } finally {
+      onPending(false);
+    }
+  }
+
+  return (
+    <form className="form-stack email-code-form" onSubmit={(event) => void submit(event)}>
+      {sentTo ? <>
+        <p role="status">Check your inbox for a code sent to {sentTo}.</p>
+        <label className="field-label">Sign-in code
+          <input ref={field} value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
+            autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{6}" required disabled={disabled} />
+        </label>
+        <button type="submit" className="button primary" disabled={disabled || code.length !== 6}>Verify code</button>
+        <div className="account-buttons">
+          <button type="button" className="text-button" onClick={() => void send(sentTo)} disabled={disabled}>Resend code</button>
+          <button type="button" className="text-button" onClick={() => { setSentTo(undefined); setProblem(""); }} disabled={disabled}>Change email</button>
+        </div>
+      </> : <>
+        <label className="field-label">Email address
+          <input ref={field} type="email" value={email} autoComplete="email" maxLength={254} onChange={(event) => setEmail(event.target.value)} required disabled={disabled} />
+        </label>
+        <button type="submit" className="button primary" disabled={disabled || !email.trim()}>Send code</button>
+      </>}
+      {pending && <Busy>Working…</Busy>}
+      {problem && <Notice>{problem}</Notice>}
+      {onCancel && <button type="button" className="text-button" onClick={onCancel} disabled={disabled}>Cancel</button>}
+    </form>
+  );
+}
+
+export function AccountDialog({ emailSignIn, onClose, onSignIn }: { emailSignIn: boolean; onClose: () => void; onSignIn: (account: Account) => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [name, setName] = useState("");
   const [problem, setProblem] = useState("");
-  const [pending, setPending] = useState(false);
+  const [pending, setPending] = useState<"email" | "passkey" | null>(null);
 
   useEffect(() => {
     const element = dialog.current;
@@ -58,18 +137,18 @@ export function AccountDialog({ onClose, onSignIn }: { onClose: () => void; onSi
   async function submit(create: boolean) {
     if (pending) return;
     if (!browserSupportsWebAuthn()) {
-      setProblem("This browser does not support passkeys. You can still play as a guest.");
+      setProblem(emailSignIn ? "Use email or try your passkey in another browser." : "This browser does not support passkeys. You can still play as a guest.");
       return;
     }
     setProblem("");
-    setPending(true);
+    setPending("passkey");
     try {
       const { account } = await (create ? addPasskey({ name: name.trim() }) : signIn());
       onSignIn(account);
     } catch (error) {
       if (!reloadChangedAccount(error)) setProblem(passkeyError(error));
     } finally {
-      setPending(false);
+      setPending(null);
     }
   }
 
@@ -84,17 +163,24 @@ export function AccountDialog({ onClose, onSignIn }: { onClose: () => void; onSi
       if (!pending) onClose();
     }}>
       <h2 id="sign-in-title">Sign in</h2>
-      <p>Use a passkey to resume your games on another device.</p>
-      <button type="button" className="button primary" onClick={() => void submit(false)} disabled={pending}>Sign in with a passkey</button>
-      <form className="form-stack" onSubmit={register}>
-        <label className="field-label">Account name
-          <input autoComplete="nickname" value={name} maxLength={24} onChange={(event) => setName(event.target.value)} required disabled={pending} />
-        </label>
-        <button type="submit" className="button secondary" disabled={pending || !name.trim()}>Create account</button>
-      </form>
-      {pending && <Busy>Waiting for your passkey…</Busy>}
+      {emailSignIn ? <>
+        <p>Already saved games with a passkey? Use it first, then add your email in My Games.</p>
+        <EmailCodeForm pending={pending === "email"} blocked={pending === "passkey"}
+          onPending={(active) => { setProblem(""); setPending(active ? "email" : null); }} onVerified={onSignIn} />
+        <button type="button" className="button secondary" onClick={() => void submit(false)} disabled={Boolean(pending)}>Use an existing passkey</button>
+      </> : <>
+        <p>Use a passkey to resume your games on another device.</p>
+        <button type="button" className="button primary" onClick={() => void submit(false)} disabled={Boolean(pending)}>Sign in with a passkey</button>
+        <form className="form-stack" onSubmit={register}>
+          <label className="field-label">Account name
+            <input autoComplete="nickname" value={name} maxLength={24} onChange={(event) => setName(event.target.value)} required disabled={Boolean(pending)} />
+          </label>
+          <button type="submit" className="button secondary" disabled={Boolean(pending) || !name.trim()}>Create account</button>
+        </form>
+      </>}
+      {pending === "passkey" && <Busy>Waiting for your passkey…</Busy>}
       {problem && <Notice>{problem}</Notice>}
-      <button type="button" className="text-button" onClick={onClose} disabled={pending}>Close</button>
+      <button type="button" className="text-button" onClick={onClose} disabled={Boolean(pending)}>Close</button>
     </dialog>
   );
 }
@@ -105,13 +191,22 @@ const statusText: Record<SavedGame["status"], string> = {
   finished: "Complete",
 };
 
-export function MyGames({ account, onHome, onSignOut }: { account: Account; onHome: () => void; onSignOut: () => void }) {
+type AccountAction = "claim" | "passkey" | "logout" | "more";
+
+export function MyGames({ account, emailSignIn, onHome, onAccountUpdated, onSignOut }: {
+  account: Account;
+  emailSignIn: boolean;
+  onHome: () => void;
+  onAccountUpdated: (account: Account) => void;
+  onSignOut: () => void;
+}) {
   const [list, setList] = useState<GamesResponse>();
   const [reload, setReload] = useState(0);
   const [listProblem, setListProblem] = useState("");
   const [problem, setProblem] = useState("");
   const [notice, setNotice] = useState("");
-  const [pending, setPending] = useState<"claim" | "passkey" | "logout" | "more" | null>(null);
+  const [pending, setPending] = useState<AccountAction | "email" | null>(null);
+  const [emailFormOpen, setEmailFormOpen] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -128,7 +223,7 @@ export function MyGames({ account, onHome, onSignOut }: { account: Account; onHo
     setReload((value) => value + 1);
   }
 
-  async function run(action: NonNullable<typeof pending>) {
+  async function run(action: AccountAction) {
     if (pending) return;
     setPending(action);
     setNotice("");
@@ -169,6 +264,16 @@ export function MyGames({ account, onHome, onSignOut }: { account: Account; onHo
     }
   }
 
+  function saveEmail(next: Account) {
+    if (next.id !== account.id) {
+      window.location.reload();
+      return;
+    }
+    onAccountUpdated(next);
+    setEmailFormOpen(false);
+    setNotice("Email sign-in added.");
+  }
+
   return (
     <main id="main-content" className="shell account-screen">
       <BackLink onClick={onHome} />
@@ -187,13 +292,21 @@ export function MyGames({ account, onHome, onSignOut }: { account: Account; onHo
       {list?.nextOffset != null && <button type="button" className="button secondary" disabled={Boolean(pending)} onClick={() => void run("more")}>Show more games</button>}
       <section className="panel account-settings" aria-label="Account settings">
         <h2>{account.name}</h2>
-        <p className="muted">Add a second passkey so you can sign in if you lose access to the first one.</p>
+        {account.email && <p className="muted">{account.email}</p>}
+        {!emailSignIn && <p className="muted">Add a second passkey so you can sign in if you lose access to the first one.</p>}
         <div className="account-buttons">
           <button type="button" className="button secondary" disabled={Boolean(pending)} onClick={() => void run("claim")}>Save games from this browser</button>
-          <button type="button" className="button secondary" disabled={Boolean(pending)} onClick={() => void run("passkey")}>Add a passkey</button>
+          {!emailSignIn && <button type="button" className="button secondary" disabled={Boolean(pending)} onClick={() => void run("passkey")}>Add a passkey</button>}
+          {emailSignIn && !account.email && !emailFormOpen && <button type="button" className="button secondary" disabled={Boolean(pending)} onClick={() => {
+            setNotice("");
+            setProblem("");
+            setEmailFormOpen(true);
+          }}>Add email sign-in</button>}
           <button type="button" className="text-button" disabled={Boolean(pending)} onClick={() => void run("logout")}>Sign out</button>
         </div>
-        {pending && <Busy>{pending === "passkey" ? "Waiting for your passkey…" : "Working…"}</Busy>}
+        {emailFormOpen && <EmailCodeForm accountId={account.id} pending={pending === "email"} blocked={Boolean(pending && pending !== "email")}
+          onPending={(active) => setPending(active ? "email" : null)} onVerified={saveEmail} onCancel={() => setEmailFormOpen(false)} />}
+        {pending && pending !== "email" && <Busy>{pending === "passkey" ? "Waiting for your passkey…" : "Working…"}</Busy>}
         {problem && <Notice>{problem}</Notice>}
         {notice && <Notice tone="info">{notice}</Notice>}
       </section>

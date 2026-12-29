@@ -1,5 +1,6 @@
 import {accountSeatToken,applyAction,createGame,GameError,guestSeatToken,joinGame,projectGame} from './game.ts';
 import {currentAccount,handleAccount} from './account.ts';
+import type {EmailSignIn} from './email-login.ts';
 import {generateCategory,getBuiltinCategories,getDirectory,parseResearchQuery,researchCachePrefix} from './baseball.ts';
 import {queryExamples} from './query.ts';
 import {RETROSHEET_SOURCE} from './retrosheet.ts';
@@ -7,7 +8,7 @@ import {importCategory} from './csv.ts';
 import {consumeLimit,insertGame,readCategory,readGame,readPrompt,saveCategory,saveGame} from './store.ts';
 import type {Category,CategoryMeta,DirectoryPlayer,GameAction,PrivateGame} from './types.ts';
 
-type Dependencies={categories?:Category[];directory?:DirectoryPlayer[]};
+type Dependencies={categories?:Category[];directory?:DirectoryPlayer[];emailSignIn?:EmailSignIn};
 class ApiError extends Error {readonly status:number;readonly code:string;constructor(status:number,code:string,message:string){super(message);this.status=status;this.code=code;}}
 const metadata=(category:Category):CategoryMeta=>{const {entries,...meta}=category;return {...meta,count:entries.length};};
 const normalize=(s:string)=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -71,7 +72,7 @@ export async function handleApi(request:Request,db:D1Database,deps:Dependencies=
     }
     const categories=()=>deps.categories??bundledCategories,directory=()=>deps.directory??bundledDirectory;
     if(pathname==='/api/account'||pathname.startsWith('/api/account/')){
-      const response=await handleAccount(request,db,url,pathname,readJson);
+      const response=await handleAccount(request,db,url,pathname,readJson,deps.emailSignIn);
       if(response)return response;
       throw new ApiError(405,'method_not_allowed','This account action is not supported.');
     }

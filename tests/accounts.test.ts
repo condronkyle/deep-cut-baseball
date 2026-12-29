@@ -49,7 +49,7 @@ test('account status stays optional and My Games requires a valid session', asyn
   t.after(close);
   const anon = await api(db, '/account');
   assert.equal(anon.status, 200);
-  assert.deepEqual(anon.body, { account: null });
+  assert.deepEqual(anon.body, { account: null, emailSignIn: false });
   assert.equal((await api(db, '/account/games')).status, 401);
   const expired = await signedIn(db, 'Expired', -1);
   assert.equal((await api(db, '/account/games', { cookie: expired })).status, 401);

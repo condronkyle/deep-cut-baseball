@@ -9,6 +9,7 @@ import {
 import { isoBase64URL } from '@simplewebauthn/server/helpers';
 import { accountSeatToken, linkGuestSeat } from './game.ts';
 import { readGame, saveGame } from './store.ts';
+import { emailCodeLifetime, emailCookieName, issueEmailCode, verifyEmailCode, type EmailSignIn } from './email-login.ts';
 
 const sessionCookie = '__Host-deepcut-session';
 const challengeCookie = '__Host-deepcut-challenge';
@@ -18,7 +19,7 @@ const publicHost = 'deep-cut-baseball.condronkyle.workers.dev';
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 const roomId = /^[a-zA-Z0-9-]{1,64}$/;
 
-type Account = { id: string; name: string };
+type Account = { id: string; name: string; email?: string | null };
 type SessionAccount = Account & { sessionHash: string; expiresAt: number };
 type Challenge = { challenge: string; account_id: string | null; session_hash: string | null; name: string | null };
 type Passkey = { id: string; account_id: string; public_key: string; counter: number };
@@ -55,6 +56,10 @@ function reply(body: unknown, cookies: string[] = []) {
   return Response.json(body, { headers });
 }
 
+function profile({ id, name, email }: Account) {
+  return { id, name, ...(email ? { email } : {}) };
+}
+
 async function hashSession(key: string) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key));
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
@@ -63,8 +68,9 @@ async function hashSession(key: string) {
 export async function currentAccount(request: Request, db: D1Database) {
   const token = cookieValue(request, sessionCookie);
   if (!token) return null;
-  return db.prepare(`SELECT accounts.id, accounts.name, token_hash AS sessionHash, expires_at AS expiresAt FROM account_sessions
+  return db.prepare(`SELECT accounts.id, accounts.name, account_emails.email, token_hash AS sessionHash, expires_at AS expiresAt FROM account_sessions
     JOIN accounts ON accounts.id = account_sessions.account_id
+    LEFT JOIN account_emails ON account_emails.account_id = accounts.id
     WHERE token_hash = ? AND expires_at > ?`).bind(await hashSession(token), now()).first<SessionAccount>();
 }
 
@@ -117,9 +123,9 @@ async function takeChallenge(request: Request, db: D1Database, kind: 'register' 
   return pending;
 }
 
-function requireRecentSignIn(account: SessionAccount | null) {
+function requireRecentSignIn(account: SessionAccount | null, item = 'another passkey') {
   if (account && account.expiresAt - sessionLifetime + challengeLifetime <= now()) {
-    throw new AccountError(403, 'passkey_sign_in_required', 'Sign out and sign in again before adding another passkey.');
+    throw new AccountError(403, 'passkey_sign_in_required', 'Sign out and sign in again before adding ' + item + '.');
   }
 }
 
@@ -174,12 +180,29 @@ async function claimSeats(db: D1Database, input: unknown, account: Account) {
   return reply({ saved });
 }
 
-export async function handleAccount(request: Request, db: D1Database, url: URL, path: string, readJson: ParseBody) {
+async function accountForEmail(db: D1Database, email: string) {
+  const id = crypto.randomUUID();
+  await db.batch([
+    db.prepare(`INSERT INTO accounts (id, name)
+      SELECT ?, ? WHERE NOT EXISTS (SELECT 1 FROM account_emails WHERE email = ?)`)
+      .bind(id, email.split('@')[0].slice(0,24), email),
+    db.prepare(`INSERT INTO account_emails (email, account_id)
+      SELECT ?, id FROM accounts WHERE id = ?
+      ON CONFLICT (email) DO NOTHING`).bind(email, id),
+  ]);
+  const owner = await db.prepare(`SELECT accounts.id, accounts.name, account_emails.email
+    FROM account_emails JOIN accounts ON accounts.id = account_emails.account_id WHERE account_emails.email = ?`)
+    .bind(email).first<Account>();
+  if (!owner) throw new Error('Verified email account was not saved');
+  return owner;
+}
+
+export async function handleAccount(request: Request, db: D1Database, url: URL, path: string, readJson: ParseBody, mail?: EmailSignIn) {
   const account = await currentAccount(request, db);
   const expectedAccount = request.headers.get('x-deepcut-account');
   if (account && expectedAccount && expectedAccount !== account.id) throw accountChanged();
   if (request.method === 'GET' && path === '/api/account') {
-    return reply({ account: account && { id: account.id, name: account.name } });
+    return reply({ account: account && profile(account), emailSignIn: !!mail });
   }
   if (request.method === 'GET' && path === '/api/account/games') return gamesForAccount(db, url, requireAccount(request, account));
   if (request.method !== 'POST') return undefined;
@@ -188,18 +211,45 @@ export async function handleAccount(request: Request, db: D1Database, url: URL, 
   }
   const body = await readJson(request, 32768);
 
+  if (path === '/api/account/email/request' || path === '/api/account/email/verify') {
+    if (!mail) throw new AccountError(503, 'email_unavailable', 'Email sign-in is not available yet.');
+    relyingParty(url);
+    if (expectedAccount && !account) throw accountChanged();
+    const target = account ? requireAccount(request, account) : undefined;
+    if (target?.email) throw new AccountError(409, 'email_already_set', 'This account already has an email address.');
+    requireRecentSignIn(account, 'an email address');
+    const previous = cookieValue(request, emailCookieName);
+    if (path.endsWith('/request')) {
+      const id = await issueEmailCode(db, mail, body.email, request.headers.get('cf-connecting-ip') ?? 'local', previous, target);
+      return reply({ sent: true }, [setCookie(emailCookieName, id, emailCodeLifetime)]);
+    }
+    const email = await verifyEmailCode(db, mail, previous, body.code, target);
+    const clearEmailCookie = setCookie(emailCookieName, '', 0);
+    if (target) {
+      const attached = await db.prepare('INSERT INTO account_emails (email, account_id) VALUES (?, ?) ON CONFLICT DO NOTHING RETURNING email')
+        .bind(email, target.id).first<{email:string}>();
+      if (!attached) throw new AccountError(409, 'email_already_linked', 'This email is already linked to an account.');
+      return reply({ account: profile({ ...target, email }) }, [clearEmailCookie]);
+    }
+    const owner = await accountForEmail(db, email);
+    const session = await newSession(db, owner.id);
+    await db.batch([db.prepare('DELETE FROM account_sessions WHERE expires_at <= ?').bind(now()), session.statement]);
+    return reply({ account: profile(owner) }, [clearEmailCookie, session.cookie]);
+  }
+
   if (path === '/api/account/claim') return claimSeats(db, body.seats, requireAccount(request, account));
   if (path === '/api/account/logout') {
     if (account) requireAccount(request, account);
     const token = cookieValue(request, sessionCookie);
     if (token) await db.prepare('DELETE FROM account_sessions WHERE token_hash = ?').bind(await hashSession(token)).run();
-    return reply({ account: null }, [setCookie(sessionCookie, '', 0), setCookie(challengeCookie, '', 0)]);
+    return reply({ account: null }, [setCookie(sessionCookie, '', 0), setCookie(challengeCookie, '', 0), setCookie(emailCookieName, '', 0)]);
   }
 
   const rpID = relyingParty(url);
   if (path === '/api/account/register/options') {
     const signup = Object.hasOwn(body, 'name');
     if (signup && account) throw accountChanged();
+    if (signup && mail) throw new AccountError(409, 'email_sign_up', 'Enter your email address to create an account.');
     if (!signup) requireAccount(request, account);
     requireRecentSignIn(account);
     const accountId = account?.id ?? crypto.randomUUID();
@@ -239,7 +289,7 @@ export async function handleAccount(request: Request, db: D1Database, url: URL, 
     const clearChallenge = setCookie(challengeCookie, '', 0);
     if (account) {
       await addKey.run();
-      return reply({ account: { id: account.id, name: account.name } }, [clearChallenge]);
+      return reply({ account: profile(account) }, [clearChallenge]);
     }
     const session = await newSession(db, pending.account_id);
     await db.batch([
@@ -274,11 +324,13 @@ export async function handleAccount(request: Request, db: D1Database, url: URL, 
     const update = await db.prepare('UPDATE account_passkeys SET counter = ? WHERE id = ? AND counter = ?')
       .bind(result.authenticationInfo.newCounter, key.id, key.counter).run();
     if (update.meta.changes !== 1) throw badPasskey();
-    const owner = await db.prepare('SELECT id, name FROM accounts WHERE id = ?').bind(key.account_id).first<Account>();
+    const owner = await db.prepare(`SELECT accounts.id, accounts.name, account_emails.email FROM accounts
+      LEFT JOIN account_emails ON account_emails.account_id = accounts.id WHERE accounts.id = ?`)
+      .bind(key.account_id).first<Account>();
     if (!owner) throw badPasskey();
     const session = await newSession(db, owner.id);
     await db.batch([db.prepare('DELETE FROM account_sessions WHERE expires_at <= ?').bind(now()), session.statement]);
-    return reply({ account: owner }, [setCookie(challengeCookie, '', 0), session.cookie]);
+    return reply({ account: profile(owner) }, [setCookie(challengeCookie, '', 0), session.cookie]);
   }
 
   return undefined;
