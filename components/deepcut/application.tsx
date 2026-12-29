@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { CategoryMeta, GameResponse } from "@/lib/types";
 import { AccountDialog, MyGames, myGamesLink } from "@/components/deepcut/account";
-import type { Account, AccountResponse } from "@/components/deepcut/account";
+import type { Account, AccountStatusResponse } from "@/components/deepcut/account";
 import { api } from "@/components/deepcut/api";
 import { inviteLink, saveToken } from "@/components/deepcut/session";
 import { HomeScreen } from "@/components/deepcut/home";
@@ -26,6 +26,7 @@ export function GameApplication({ initialGameCode, initialMyGames }: { initialGa
   const [rematch, setRematch] = useState<CategoryMeta | null>(null);
   const [created, setCreated] = useState<{ response: GameResponse; saved: boolean } | null>(null);
   const [account, setAccount] = useState<Account | null>();
+  const [emailSignIn, setEmailSignIn] = useState(false);
   const [accountVersion, setAccountVersion] = useState(0);
   const [signInOpen, setSignInOpen] = useState(false);
 
@@ -45,8 +46,11 @@ export function GameApplication({ initialGameCode, initialMyGames }: { initialGa
     const controller = new AbortController();
     let disposed = false;
     const timeout = window.setTimeout(() => controller.abort(), 5000);
-    api<AccountResponse>("/api/account", { signal: controller.signal }).then(({ account }) => {
-      if (!disposed) setAccount(account);
+    api<AccountStatusResponse>("/api/account", { signal: controller.signal }).then(({ account, emailSignIn }) => {
+      if (!disposed) {
+        setAccount(account);
+        setEmailSignIn(emailSignIn === true);
+      }
     }).catch(() => {
       if (!disposed) setAccount(null);
     }).finally(() => window.clearTimeout(timeout));
@@ -96,11 +100,11 @@ export function GameApplication({ initialGameCode, initialMyGames }: { initialGa
         : roomId ? <RoomScreen key={`${roomId}:${accountVersion}`} roomId={roomId} initial={created?.response.game.id === roomId ? created : null}
           signedIn={account === undefined ? undefined : account !== null} onHome={goHome} />
         : !myGames ? <HomeScreen initial={rematch} onCreated={enterCreatedGame} />
-        : account ? <MyGames account={account} onHome={() => goHome()} onSignOut={() => changeAccount(null)} />
+        : account ? <MyGames account={account} emailSignIn={emailSignIn} onHome={() => goHome()} onAccountUpdated={setAccount} onSignOut={() => changeAccount(null)} />
         : <main id="main-content" className="shell account-screen"><BackLink onClick={() => goHome()} /><h1>My Games</h1>
           {account === undefined ? <Busy>Loading account…</Busy> : <p className="muted">Sign in to see your saved games.</p>}
         </main>}
-      {signInOpen && <AccountDialog onClose={() => setSignInOpen(false)} onSignIn={changeAccount} />}
+      {signInOpen && <AccountDialog emailSignIn={emailSignIn} onClose={() => setSignInOpen(false)} onSignIn={changeAccount} />}
     </>
   );
 }

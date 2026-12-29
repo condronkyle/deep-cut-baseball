@@ -50,6 +50,8 @@ export default defineConfig(async () => {
           main: "./worker/index.ts",
           compatibility_flags: ["nodejs_compat"],
           d1_databases: [{ binding: "DB", database_name: deploymentDatabase?.database_name ?? "local", database_id: deploymentDatabase?.database_id ?? "00000000-0000-4000-8000-000000000000" }],
+          ...(deploymentConfig?.send_email ? { send_email: deploymentConfig.send_email } : {}),
+          ...(deploymentConfig?.vars?.EMAIL_FROM ? { vars: { EMAIL_FROM: deploymentConfig.vars.EMAIL_FROM } } : {}),
         },
       }),
     ],

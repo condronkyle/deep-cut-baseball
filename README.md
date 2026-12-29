@@ -60,3 +60,18 @@ The default screens keep examples, CSV format, rules, and category evidence behi
 Sign in with a passkey to see your hosted and joined games under My Games. Use a synced passkey, a supported phone QR flow, or a second passkey when switching devices. To move a guest game to your account, sign in on the browser where you played and use **Save games from this browser**. Guest play remains available from invite links.
 
 Passkeys are scoped to the public `deep-cut-baseball.condronkyle.workers.dev` hostname or `localhost` in development. Keep access to a registered passkey or add a second one after signing in. Plan passkey re-enrollment before changing the public hostname.
+
+### Email sign-in
+
+When a sender is configured, the sign-in dialog emails a six-digit code that expires in ten minutes. Players with an existing passkey should use it to sign in and select **Add email sign-in** in My Games. Verifying the address there keeps their original account and rooms.
+
+For public delivery, onboard a verified sender on a Cloudflare-managed domain and use Workers Paid. The game URL can stay on `workers.dev`. The `workers.dev` sending address is for verified test destinations. [Cloudflare Email Service setup](https://developers.cloudflare.com/email-service/get-started/send-emails/).
+
+After sender onboarding, add the sender configuration to `wrangler.d1.json`, rebuild, and store a randomly generated `EMAIL_CODE_SECRET` of at least 32 characters as a Worker secret. Apply the D1 migrations before deploying. Verify delivery and sign-in from a real inbox before sharing email sign-in publicly.
+
+```json
+{
+  "vars": { "EMAIL_FROM": "signin@example.com" },
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["signin@example.com"] }]
+}
+```
