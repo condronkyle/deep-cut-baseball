@@ -1,0 +1,630 @@
+{
+  "id": "playoff-bwar-2026",
+  "title": "2026 WAR on Playoff Teams (bWAR)",
+  "description": "Top 100 by 2026 regular-season Baseball-Reference batting and pitching WAR earned with playoff clubs.",
+  "source": {
+    "label": "Baseball-Reference bWAR and Retrosheet",
+    "urls": [
+      "https://www.baseball-reference.com/data/war_daily_bat.txt",
+      "https://www.baseball-reference.com/data/war_daily_pitch.txt",
+      "https://www.baseball-reference.com/about/war_explained.shtml",
+      "https://www.baseball-reference.com/about/war_explained_comparison.shtml",
+      "https://www.retrosheet.org/fall2026release.html",
+      "https://github.com/chadwickbureau/register"
+    ],
+    "asOf": "2026-12-11"
+  },
+  "validation": {
+    "status": "verified",
+    "checkedPlayers": 626,
+    "notes": [
+      "Baseball-Reference WAR export dated 2026-11-06. Values use published stint hundredths.",
+      "Retrosheet postseason game records identify all 12 qualifying clubs. Retrosheet and Baseball-Reference agree on regular-season PA and pitching outs for all 30 clubs.",
+      "Only stints with qualifying clubs count.",
+      "Equal values share a competition rank. Names and player IDs resolve cutoff ties.",
+      "The cutoff is 1.94 bWAR. Included 1 of 3 players tied at the cutoff."
+    ]
+  },
+  "entries": [
+    {
+      "playerId": "691718",
+      "name": "Pete Crow-Armstrong",
+      "value": 9.83,
+      "rank": 1
+    },
+    {
+      "playerId": "650911",
+      "name": "Cristopher Sánchez",
+      "value": 8.11,
+      "rank": 2
+    },
+    {
+      "playerId": "668930",
+      "name": "Brice Turang",
+      "value": 7.34,
+      "rank": 3
+    },
+    {
+      "playerId": "693645",
+      "name": "Cam Schlittler",
+      "value": 7.01,
+      "rank": 4
+    },
+    {
+      "playerId": "670541",
+      "name": "Yordan Alvarez",
+      "value": 6.78,
+      "rank": 5
+    },
+    {
+      "playerId": "666200",
+      "name": "Jesús Luzardo",
+      "value": 6.51,
+      "rank": 6
+    },
+    {
+      "playerId": "660271",
+      "name": "Shohei Ohtani",
+      "value": 6.45,
+      "rank": 7
+    },
+    {
+      "playerId": "694819",
+      "name": "Jacob Misiorowski",
+      "value": 6.43,
+      "rank": 8
+    },
+    {
+      "playerId": "800048",
+      "name": "Parker Messick",
+      "value": 6.33,
+      "rank": 9
+    },
+    {
+      "playerId": "554430",
+      "name": "Zack Wheeler",
+      "value": 6.05,
+      "rank": 10
+    },
+    {
+      "playerId": "681624",
+      "name": "Andy Pages",
+      "value": 5.99,
+      "rank": 11
+    },
+    {
+      "playerId": "808967",
+      "name": "Yoshinobu Yamamoto",
+      "value": 5.93,
+      "rank": 12
+    },
+    {
+      "playerId": "677800",
+      "name": "Wilyer Abreu",
+      "value": 5.86,
+      "rank": 13
+    },
+    {
+      "playerId": "608324",
+      "name": "Alex Bregman",
+      "value": 5.79,
+      "rank": 14
+    },
+    {
+      "playerId": "691406",
+      "name": "Junior Caminero",
+      "value": 5.75,
+      "rank": 15
+    },
+    {
+      "playerId": "678882",
+      "name": "Ceddanne Rafaela",
+      "value": 5.69,
+      "rank": 16
+    },
+    {
+      "playerId": "519242",
+      "name": "Chris Sale",
+      "value": 5.49,
+      "rank": 17
+    },
+    {
+      "playerId": "678246",
+      "name": "Miguel Vargas",
+      "value": 5.36,
+      "rank": 18
+    },
+    {
+      "playerId": "680757",
+      "name": "Steven Kwan",
+      "value": 5.34,
+      "rank": 19
+    },
+    {
+      "playerId": "671739",
+      "name": "Michael Harris II",
+      "value": 5.14,
+      "rank": 20
+    },
+    {
+      "playerId": "673548",
+      "name": "Seiya Suzuki",
+      "value": 5.11,
+      "rank": 21
+    },
+    {
+      "playerId": "694192",
+      "name": "Jackson Chourio",
+      "value": 4.89,
+      "rank": 22
+    },
+    {
+      "playerId": "641355",
+      "name": "Cody Bellinger",
+      "value": 4.62,
+      "rank": 23
+    },
+    {
+      "playerId": "656876",
+      "name": "Drew Rasmussen",
+      "value": 4.62,
+      "rank": 23
+    },
+    {
+      "playerId": "575929",
+      "name": "Willson Contreras",
+      "value": 4.57,
+      "rank": 25
+    },
+    {
+      "playerId": "664034",
+      "name": "Ty France",
+      "value": 4.48,
+      "rank": 26
+    },
+    {
+      "playerId": "805367",
+      "name": "Chase Meidroth",
+      "value": 4.47,
+      "rank": 27
+    },
+    {
+      "playerId": "702332",
+      "name": "Caleb Durbin",
+      "value": 4.38,
+      "rank": 28
+    },
+    {
+      "playerId": "665487",
+      "name": "Fernando Tatis Jr.",
+      "value": 4.35,
+      "rank": 29
+    },
+    {
+      "playerId": "621566",
+      "name": "Matt Olson",
+      "value": 4.35,
+      "rank": 29
+    },
+    {
+      "playerId": "543243",
+      "name": "Sonny Gray",
+      "value": 4.31,
+      "rank": 31
+    },
+    {
+      "playerId": "650633",
+      "name": "Michael King",
+      "value": 4.26,
+      "rank": 32
+    },
+    {
+      "playerId": "680732",
+      "name": "Sean Burke",
+      "value": 4.19,
+      "rank": 33
+    },
+    {
+      "playerId": "670623",
+      "name": "Isaac Paredes",
+      "value": 4.14,
+      "rank": 34
+    },
+    {
+      "playerId": "571970",
+      "name": "Max Muncy",
+      "value": 4.05,
+      "rank": 35
+    },
+    {
+      "playerId": "686948",
+      "name": "Drake Baldwin",
+      "value": 3.89,
+      "rank": 36
+    },
+    {
+      "playerId": "607259",
+      "name": "Nick Martinez",
+      "value": 3.89,
+      "rank": 36
+    },
+    {
+      "playerId": "605141",
+      "name": "Mookie Betts",
+      "value": 3.83,
+      "rank": 38
+    },
+    {
+      "playerId": "608331",
+      "name": "Max Fried",
+      "value": 3.73,
+      "rank": 39
+    },
+    {
+      "playerId": "700250",
+      "name": "Ben Rice",
+      "value": 3.71,
+      "rank": 40
+    },
+    {
+      "playerId": "665161",
+      "name": "Jeremy Peña",
+      "value": 3.71,
+      "rank": 40
+    },
+    {
+      "playerId": "671976",
+      "name": "Tristan Peters",
+      "value": 3.63,
+      "rank": 42
+    },
+    {
+      "playerId": "670764",
+      "name": "Taylor Walls",
+      "value": 3.52,
+      "rank": 43
+    },
+    {
+      "playerId": "669003",
+      "name": "Garrett Mitchell",
+      "value": 3.51,
+      "rank": 44
+    },
+    {
+      "playerId": "800050",
+      "name": "Chase DeLauter",
+      "value": 3.47,
+      "rank": 45
+    },
+    {
+      "playerId": "661395",
+      "name": "Jhoan Duran",
+      "value": 3.37,
+      "rank": 46
+    },
+    {
+      "playerId": "701538",
+      "name": "Jackson Merrill",
+      "value": 3.34,
+      "rank": 47
+    },
+    {
+      "playerId": "701656",
+      "name": "Logan Henderson",
+      "value": 3.28,
+      "rank": 48
+    },
+    {
+      "playerId": "641343",
+      "name": "Jake Bauers",
+      "value": 3.26,
+      "rank": 49
+    },
+    {
+      "playerId": "621020",
+      "name": "Dansby Swanson",
+      "value": 3.18,
+      "rank": 50
+    },
+    {
+      "playerId": "605400",
+      "name": "Aaron Nola",
+      "value": 3.12,
+      "rank": 51
+    },
+    {
+      "playerId": "695243",
+      "name": "Mason Miller",
+      "value": 3.11,
+      "rank": 52
+    },
+    {
+      "playerId": "621112",
+      "name": "Paul Blackburn",
+      "value": 3.1,
+      "rank": 53
+    },
+    {
+      "playerId": "547180",
+      "name": "Bryce Harper",
+      "value": 3.08,
+      "rank": 54
+    },
+    {
+      "playerId": "668909",
+      "name": "Gavin Williams",
+      "value": 3.08,
+      "rank": 54
+    },
+    {
+      "playerId": "663567",
+      "name": "Peter Lambert",
+      "value": 3.04,
+      "rank": 56
+    },
+    {
+      "playerId": "527048",
+      "name": "Martín Pérez",
+      "value": 2.97,
+      "rank": 57
+    },
+    {
+      "playerId": "641329",
+      "name": "Bryan Baker",
+      "value": 2.94,
+      "rank": 58
+    },
+    {
+      "playerId": "671922",
+      "name": "Cade Smith",
+      "value": 2.92,
+      "rank": 59
+    },
+    {
+      "playerId": "801139",
+      "name": "Payton Tolle",
+      "value": 2.92,
+      "rank": 59
+    },
+    {
+      "playerId": "683748",
+      "name": "Víctor Mesa Jr.",
+      "value": 2.88,
+      "rank": 61
+    },
+    {
+      "playerId": "661388",
+      "name": "William Contreras",
+      "value": 2.88,
+      "rank": 61
+    },
+    {
+      "playerId": "691799",
+      "name": "Grant Taylor",
+      "value": 2.8,
+      "rank": 63
+    },
+    {
+      "playerId": "683953",
+      "name": "Travis Bazzana",
+      "value": 2.79,
+      "rank": 64
+    },
+    {
+      "playerId": "664023",
+      "name": "Ian Happ",
+      "value": 2.74,
+      "rank": 65
+    },
+    {
+      "playerId": "518692",
+      "name": "Freddie Freeman",
+      "value": 2.73,
+      "rank": 66
+    },
+    {
+      "playerId": "656550",
+      "name": "Grant Holmes",
+      "value": 2.71,
+      "rank": 67
+    },
+    {
+      "playerId": "677587",
+      "name": "Brayan Rocchio",
+      "value": 2.7,
+      "rank": 68
+    },
+    {
+      "playerId": "543037",
+      "name": "Gerrit Cole",
+      "value": 2.7,
+      "rank": 68
+    },
+    {
+      "playerId": "623352",
+      "name": "Josh Hader",
+      "value": 2.69,
+      "rank": 70
+    },
+    {
+      "playerId": "624133",
+      "name": "Ranger Suarez",
+      "value": 2.69,
+      "rank": 70
+    },
+    {
+      "playerId": "643289",
+      "name": "Mauricio Dubón",
+      "value": 2.66,
+      "rank": 72
+    },
+    {
+      "playerId": "608070",
+      "name": "José Ramírez",
+      "value": 2.62,
+      "rank": 73
+    },
+    {
+      "playerId": "687396",
+      "name": "Brent Headrick",
+      "value": 2.59,
+      "rank": 74
+    },
+    {
+      "playerId": "687401",
+      "name": "Joey Ortiz",
+      "value": 2.58,
+      "rank": 75
+    },
+    {
+      "playerId": "656941",
+      "name": "Kyle Schwarber",
+      "value": 2.58,
+      "rank": 75
+    },
+    {
+      "playerId": "803011",
+      "name": "Sam Antonacci",
+      "value": 2.48,
+      "rank": 77
+    },
+    {
+      "playerId": "802415",
+      "name": "Chandler Simpson",
+      "value": 2.47,
+      "rank": 78
+    },
+    {
+      "playerId": "686613",
+      "name": "Hunter Brown",
+      "value": 2.41,
+      "rank": 79
+    },
+    {
+      "playerId": "650490",
+      "name": "Yandy Díaz",
+      "value": 2.38,
+      "rank": 80
+    },
+    {
+      "playerId": "800311",
+      "name": "Didier Fuentes",
+      "value": 2.32,
+      "rank": 81
+    },
+    {
+      "playerId": "663436",
+      "name": "Davis Martin",
+      "value": 2.29,
+      "rank": 82
+    },
+    {
+      "playerId": "595345",
+      "name": "Steven Okert",
+      "value": 2.29,
+      "rank": 82
+    },
+    {
+      "playerId": "682842",
+      "name": "Abner Uribe",
+      "value": 2.27,
+      "rank": 84
+    },
+    {
+      "playerId": "680736",
+      "name": "Justin Wrobleski",
+      "value": 2.27,
+      "rank": 84
+    },
+    {
+      "playerId": "808959",
+      "name": "Munetaka Murakami",
+      "value": 2.23,
+      "rank": 86
+    },
+    {
+      "playerId": "677960",
+      "name": "Ryan Weathers",
+      "value": 2.22,
+      "rank": 87
+    },
+    {
+      "playerId": "673513",
+      "name": "Yuki Matsui",
+      "value": 2.22,
+      "rank": 87
+    },
+    {
+      "playerId": "676962",
+      "name": "Ben Brown",
+      "value": 2.2,
+      "rank": 89
+    },
+    {
+      "playerId": "666018",
+      "name": "Jonathan Aranda",
+      "value": 2.2,
+      "rank": 89
+    },
+    {
+      "playerId": "676609",
+      "name": "José Caballero",
+      "value": 2.19,
+      "rank": 91
+    },
+    {
+      "playerId": "593428",
+      "name": "Xander Bogaerts",
+      "value": 2.17,
+      "rank": 92
+    },
+    {
+      "playerId": "607074",
+      "name": "Carlos Rodón",
+      "value": 2.15,
+      "rank": 93
+    },
+    {
+      "playerId": "663538",
+      "name": "Nico Hoerner",
+      "value": 2.14,
+      "rank": 94
+    },
+    {
+      "playerId": "572233",
+      "name": "Christian Walker",
+      "value": 2.04,
+      "rank": 95
+    },
+    {
+      "playerId": "684007",
+      "name": "Shota Imanaga",
+      "value": 2.02,
+      "rank": 96
+    },
+    {
+      "playerId": "607200",
+      "name": "Erick Fedde",
+      "value": 2.01,
+      "rank": 97
+    },
+    {
+      "playerId": "656794",
+      "name": "Sean Newcomb",
+      "value": 1.98,
+      "rank": 98
+    },
+    {
+      "playerId": "676477",
+      "name": "Garrett Whitlock",
+      "value": 1.96,
+      "rank": 99
+    },
+    {
+      "playerId": "547973",
+      "name": "Aroldis Chapman",
+      "value": 1.94,
+      "rank": 100
+    }
+  ]
+}

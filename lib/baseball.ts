@@ -5,12 +5,14 @@ import statsFile from '../data/retrosheet-stats.json' with { type: 'json' };
 import modernPlayers from '../data/retrosheet-players.json' with { type: 'json' };
 import countLists from '../data/retrosheet-ready.json' with { type: 'json' };
 import bwarLists from '../data/retrosheet-bwar.json' with { type: 'json' };
+import playoffBwar from '../data/playoff-bwar-2026.json' with { type: 'json' };
 import historicalPlayers from '../data/bwar-players.json' with { type: 'json' };
 
 const snapshot = statsFile as unknown as RetrosheetSnapshot;
-const readyLists = [...countLists, ...bwarLists] as Category[];
+const readyLists = [...countLists, ...bwarLists, playoffBwar] as Category[];
 const spotlightIds = [
   'non-playoff-bwar-2026',
+  'playoff-bwar-2026',
   'free-90-club-2017-2026',
   'top-500-total-bwar-seasons-1871-2026',
   'career-position-player-war-minus-tenth-hr-1871-2026',

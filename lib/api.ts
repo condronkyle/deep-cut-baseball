@@ -1,4 +1,5 @@
-import {applyAction,createGame,GameError,joinGame,projectGame} from './game.ts';
+import {accountSeatToken,applyAction,createGame,GameError,guestSeatToken,joinGame,projectGame} from './game.ts';
+import {currentAccount,handleAccount} from './account.ts';
 import {generateCategory,getBuiltinCategories,getDirectory,parseResearchQuery,researchCachePrefix} from './baseball.ts';
 import {queryExamples} from './query.ts';
 import {RETROSHEET_SOURCE} from './retrosheet.ts';
@@ -58,6 +59,7 @@ function isCurrentSavedCategory(category:Category):boolean {
 
 export async function handleApi(request:Request,db:D1Database,deps:Dependencies={}):Promise<Response>{
   let room:PrivateGame|null=null;
+  let seatTokenForRoom:((game:PrivateGame)=>string|undefined)|undefined;
   try{
     const url=new URL(request.url),pathname=url.pathname.replace(/\/$/,'');
     if(!db)throw new ApiError(503,'storage_unavailable','Game storage is not available. Please retry.');
@@ -68,6 +70,11 @@ export async function handleApi(request:Request,db:D1Database,deps:Dependencies=
       if(!await consumeLimit(db,`actions:${ip}`,180,60))throw new ApiError(429,'too_many_requests','Too many actions. Wait one minute and retry.');
     }
     const categories=()=>deps.categories??bundledCategories,directory=()=>deps.directory??bundledDirectory;
+    if(pathname==='/api/account'||pathname.startsWith('/api/account/')){
+      const response=await handleAccount(request,db,url,pathname,readJson);
+      if(response)return response;
+      throw new ApiError(405,'method_not_allowed','This account action is not supported.');
+    }
     if(pathname==='/api/health'&&request.method==='GET'){
       await db.prepare('SELECT 1 AS ok').first();return json({ok:true,categories:categories().length,storage:'D1',version:'1.0.0'});
     }
@@ -99,29 +106,34 @@ export async function handleApi(request:Request,db:D1Database,deps:Dependencies=
       const category=bundled??(saved&&isCurrentSavedCategory(saved)?saved:null);
       if(!category)throw new ApiError(404,'category_not_found','Choose a category before creating a game.');
       const seatToken=crypto.randomUUID(),id=crypto.randomUUID().replaceAll('-','');
-      const state=createGame({id,category,name:text(body.name,100),capacity:body.capacity as number,scoringLimit:body.scoringLimit as number|undefined,token:seatToken});
-      await insertGame(db,state);return json({...projectGame(state,seatToken),token:seatToken},201);
+      const account=await currentAccount(request,db);
+      const state=createGame({id,category,name:text(body.name,100),capacity:body.capacity as number,scoringLimit:body.scoringLimit as number|undefined,token:seatToken,accountId:account?.id});
+      await insertGame(db,state);
+      return json({...projectGame(state,seatToken),...(!account?{token:seatToken}:{})},201);
     }
     const match=pathname.match(/^\/api\/games\/([a-zA-Z0-9-]{1,64})(?:\/(join|actions))?$/);
     if(!match)throw new ApiError(404,'not_found','This page or game was not found.');
     const [,id,operation]=match;room=await readGame(db,id);
     if(!room)throw new ApiError(404,'game_not_found','This game does not exist. Check the shared link or create a new game.');
-    if(!operation&&request.method==='GET')return json(projectGame(room,token(request)));
+    const account=await currentAccount(request,db);
+    const guestToken=token(request);
+    seatTokenForRoom=game=>(account?accountSeatToken(game,account.id):undefined)??guestSeatToken(game,guestToken);
+    if(!operation&&request.method==='GET')return json(projectGame(room,seatTokenForRoom(room)));
     if(operation==='join'&&request.method==='POST'){
       const body=await readJson(request),name=text(body.name,100),joinId=requestId(body.requestId),seatToken=crypto.randomUUID();
       for(let attempt=0;attempt<4;attempt++){
-        const joined=joinGame(room,{name,token:seatToken,requestId:joinId});
+        const joined=joinGame(room,{name,token:seatToken,requestId:joinId,accountId:account?.id});
         if(joined.state===room||await saveGame(db,room,joined.state)){
           const existingToken=joined.state.seats.find(s=>s.playerId===joined.playerId)?.token;
           if(!existingToken)throw new ApiError(409,'join_conflict','This seat cannot be resumed. Create a new join request.');
-          return json({...projectGame(joined.state,existingToken),token:existingToken});
+          return json({...projectGame(joined.state,existingToken),...(!account?{token:existingToken}:{})});
         }
         room=await readGame(db,id);if(!room)throw new ApiError(404,'game_not_found','This game was not found.');
       }
       throw new ApiError(409,'revision_conflict','The lobby changed. Retry your join.');
     }
     if(operation==='actions'&&request.method==='POST'){
-      const body=await readJson(request),seatToken=token(request)??'';
+      const body=await readJson(request),seatToken=seatTokenForRoom(room)??'';
       const action={...body,requestId:requestId(body.requestId)} as GameAction;
       const actor=projectGame(room,seatToken).you;
       if(!actor)throw new ApiError(401,'unauthorized','A valid seat token is required.');
@@ -137,8 +149,9 @@ export async function handleApi(request:Request,db:D1Database,deps:Dependencies=
       const transition=applyAction(room,seatToken,action,resolved);
       if(transition.state===room||await saveGame(db,room,transition.state))return json({...projectGame(transition.state,seatToken),...(transition.result?{result:transition.result}:{})});
       room=await readGame(db,id);if(!room)throw new ApiError(404,'game_not_found','This game was not found.');
-      const freshActor=projectGame(room,seatToken).you;
-      if(freshActor&&room.requests.some(r=>r.id===`action:${action.requestId}`&&r.actor===freshActor.playerId))return json(projectGame(room,seatToken));
+      const freshSeatToken=seatTokenForRoom(room);
+      const freshActor=projectGame(room,freshSeatToken).you;
+      if(freshActor&&room.requests.some(r=>r.id===`action:${action.requestId}`&&r.actor===freshActor.playerId))return json(projectGame(room,freshSeatToken));
       throw new ApiError(409,'revision_conflict','Another action was accepted first. Check the current turn before guessing again.');
     }
     throw new ApiError(405,'method_not_allowed','This action is not supported.');
@@ -147,6 +160,6 @@ export async function handleApi(request:Request,db:D1Database,deps:Dependencies=
     const expected=e instanceof ApiError||e instanceof GameError||(typeof e.status==='number'&&e.status>=400&&e.status<=599);
     const status=expected?e.status??400:500;
     if(!expected)console.error('API request failed',e.name,e.message.slice(0,200));
-    return json({error:expected?e.message:'The server could not complete this request. Please retry.',code:expected?e.code??'invalid_request':'server_error',...(room&&status===409?{game:projectGame(room,token(request)).game}:{})},status);
+    return json({error:expected?e.message:'The server could not complete this request. Please retry.',code:expected?e.code??'invalid_request':'server_error',...(room&&status===409?{game:projectGame(room,seatTokenForRoom?.(room)).game}:{})},status);
   }
 }

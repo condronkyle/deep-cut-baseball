@@ -15,6 +15,7 @@ from pathlib import Path
 
 YEAR = 2026
 LIMIT = 500
+PLAYOFF_LIMIT = 100
 BREF = "https://www.baseball-reference.com/"
 LAHMAN = "https://sabr.org/lahman-database/"
 LAHMAN_LICENSE = "https://creativecommons.org/licenses/by-sa/3.0/"
@@ -100,7 +101,7 @@ def category(identifier, title, description, source, urls, as_of, count, notes, 
     }
 
 
-def rank_entries(values, people, seasonal=False):
+def rank_entries(values, people, seasonal=False, limit=LIMIT):
     def sort_key(item):
         key, score = item
         player, year = key if seasonal else (key, YEAR)
@@ -109,10 +110,10 @@ def rank_entries(values, people, seasonal=False):
                 (0, int(identifier)) if identifier.isdecimal() else (1, identifier))
 
     ranking = sorted(values.items(), key=sort_key)
-    checked(len(ranking) > LIMIT, "Not enough candidates to prove a top-500 cutoff")
+    checked(len(ranking) > limit, f"Not enough candidates to prove a top-{limit} cutoff")
     result = []
     previous = None
-    for index, (key, score) in enumerate(ranking[:LIMIT], 1):
+    for index, (key, score) in enumerate(ranking[:limit], 1):
         player, year = key if seasonal else (key, None)
         if score != previous:
             rank = index
@@ -123,13 +124,14 @@ def rank_entries(values, people, seasonal=False):
         result.append(entry)
         previous = score
     ids = {(entry["playerId"], entry.get("season")) for entry in result}
-    checked(len(ids) == LIMIT, "The selected entries have conflicting player identities")
+    checked(len(ids) == limit, "The selected entries have conflicting player identities")
+    cutoff_score = ranking[limit - 1][1]
     cutoff = {
-        "scoreCents": ranking[LIMIT - 1][1],
+        "scoreCents": cutoff_score,
         "rank": result[-1]["rank"],
-        "firstExcludedCents": ranking[LIMIT][1],
-        "tiesAtCutoff": sum(score == ranking[LIMIT - 1][1] for _, score in ranking),
-        "selectedTies": sum(score == ranking[LIMIT - 1][1] for _, score in ranking[:LIMIT]),
+        "firstExcludedCents": ranking[limit][1],
+        "tiesAtCutoff": sum(score == cutoff_score for _, score in ranking),
+        "selectedTies": sum(score == cutoff_score for _, score in ranking[:limit]),
     }
     return result, cutoff
 
@@ -301,7 +303,7 @@ def load_home_runs(lahman, archives, first_year, lahman_key, retro_to_bref, leag
     return home_runs, coverage, years
 
 
-def nonplayoff_war(modern, archive):
+def postseason_team_war(modern, archive):
     scheduled = list(archive_rows(archive, YEAR, "gameinfo"))
     regular = {current_team(r[column]) for r in scheduled if r["gametype"] in REGULAR_TYPES
                for column in ("hometeam", "visteam")}
@@ -309,30 +311,34 @@ def nonplayoff_war(modern, archive):
     playoff = {current_team(r[column]) for r in postseason for column in ("hometeam", "visteam")}
     checked(len(regular) == 30 and len(playoff) == 12 and playoff <= regular,
             "Incomplete Retrosheet regular-season or 2026 postseason team coverage")
-    eligible = regular - playoff
-    candidates, roles, omissions = Counter(), Counter(), Counter()
+    candidates = {"playoff": Counter(), "nonPlayoff": Counter()}
+    roles = {scope: Counter() for scope in candidates}
+    omissions = {scope: Counter() for scope in candidates}
     for role, rows2026 in modern.items():
         checked({r["team_ID"] for r in rows2026} == regular, f"2026 {role} WAR clubs differ")
         bref_key, retro_key = ("PA", "b_pa") if role == "batting" else ("IPouts", "p_ipouts")
         bref_counts, retro_counts = Counter(), Counter()
         for row in rows2026:
-            bref_counts[row["team_ID"]] += stat(row[bref_key])
-            if row["team_ID"] not in eligible:
-                continue
+            team = row["team_ID"]
+            bref_counts[team] += stat(row[bref_key])
+            scope = "playoff" if team in playoff else "nonPlayoff"
             value = hundredths(row["WAR"])
             if value is None:
                 checked(stat(row[bref_key]) == 0, f"Unpublished 2026 WAR with {role} playing time")
-                omissions[role] += 1
+                omissions[scope][role] += 1
                 continue
-            roles[role] += 1
-            candidates[row["player_ID"]] += value
+            roles[scope][role] += 1
+            candidates[scope][row["player_ID"]] += value
         for row in archive_rows(archive, YEAR, "teamstats"):
             if row["gametype"] in REGULAR_TYPES and row["stattype"] == "value":
                 retro_counts[current_team(row["team"])] += int(row[retro_key])
         checked(bref_counts == retro_counts, f"2026 {role} playing time does not reconcile by club")
-    return candidates, {"playoffTeams": len(playoff), "postseasonGames": len(postseason),
-                        "eligibleTeams": len(eligible), "eligibleStints": dict(roles),
-                        "unpublishedZeroPlayingTime": dict(omissions)}
+    checks = {}
+    for scope, eligible in [("playoff", playoff), ("nonPlayoff", regular - playoff)]:
+        checks[scope] = {"playoffTeams": len(playoff), "postseasonGames": len(postseason),
+                         "eligibleTeams": len(eligible), "eligibleStints": dict(roles[scope]),
+                         "unpublishedZeroPlayingTime": dict(omissions[scope])}
+    return candidates, checks
 
 
 def main():
@@ -361,8 +367,10 @@ def main():
                       default=None)
     checked(max_omitted is None or max_omitted < career_cutoff["scoreCents"],
             "Unmatched career home-run histories could reach the cutoff")
-    nonplayoff, postseason_checks = nonplayoff_war(modern, args.retrosheet_dir / f"{YEAR}csvs.zip")
+    team_scores, postseason_checks = postseason_team_war(modern, args.retrosheet_dir / f"{YEAR}csvs.zip")
+    nonplayoff, playoff = team_scores["nonPlayoff"], team_scores["playoff"]
     team_entries, team_cutoff = rank_entries(nonplayoff, people)
+    playoff_entries, playoff_cutoff = rank_entries(playoff, people, limit=PLAYOFF_LIMIT)
     season_entries, season_cutoff = rank_entries(combined, people, seasonal=True)
     career_coverage = (
         f"SABR Lahman (CC BY-SA 3.0) supplies 1871–{first_year - 1} regular-season HR. "
@@ -371,6 +379,9 @@ def main():
     tie = "Equal values share a competition rank. Names and player IDs resolve cutoff ties."
     war_stints = f"Baseball-Reference WAR export dated {args.war_as_of}. Values use published stint hundredths."
     base_urls = credited_war_sources(["bat", "pitch"])
+    team_sources = base_urls + [RETRO_RELEASE, CHADWICK]
+    club_check = ("Retrosheet postseason game records identify all 12 qualifying clubs. "
+                  "Retrosheet and Baseball-Reference agree on regular-season PA and pitching outs for all 30 clubs.")
     categories = [
         category("career-position-player-war-minus-tenth-hr-1871-2026",
                  "Career Position-Player WAR − 0.1×HR (1871–2026)",
@@ -380,11 +391,8 @@ def main():
                  args.retrosheet_as_of, len(career_scores), [war_stints, career_coverage, tie], career),
         category("non-playoff-bwar-2026", "2026 WAR on Non-Playoff Teams (bWAR)",
                  "Top 500 by 2026 regular-season Baseball-Reference WAR earned with clubs that missed the playoffs.",
-                 "Baseball-Reference bWAR and Retrosheet", base_urls + [RETRO_RELEASE, CHADWICK],
-                 args.retrosheet_as_of, len(nonplayoff),
-                 [war_stints, "Retrosheet postseason game records identify all 12 qualifying clubs. "
-                  "Retrosheet and Baseball-Reference agree on regular-season PA and pitching outs for all 30 clubs.", tie],
-                 team_entries),
+                 "Baseball-Reference bWAR and Retrosheet", team_sources,
+                 args.retrosheet_as_of, len(nonplayoff), [war_stints, club_check, tie], team_entries),
         category("top-500-total-bwar-seasons-1871-2026", "Top 500 bWAR Seasons",
                  "Top 500 regular-season player years by combined Baseball-Reference batting and pitching WAR, 1871–2026.",
                  "Baseball-Reference bWAR", base_urls + [CHADWICK], args.war_as_of,
@@ -394,6 +402,15 @@ def main():
                   "Equal values share a rank. Cutoff ties favor recent years, then name and player ID."],
                  season_entries, guessFormat="player-season"),
     ]
+    cutoff_score = playoff_cutoff["scoreCents"] / 100
+    playoff_tie = (f"The cutoff is {cutoff_score:.2f} bWAR. "
+                   f"Included {playoff_cutoff['selectedTies']} of {playoff_cutoff['tiesAtCutoff']} players tied at the cutoff.")
+    playoff_category = category(
+        "playoff-bwar-2026", "2026 WAR on Playoff Teams (bWAR)",
+        "Top 100 by 2026 regular-season Baseball-Reference batting and pitching WAR earned with playoff clubs.",
+        "Baseball-Reference bWAR and Retrosheet", team_sources, args.retrosheet_as_of, len(playoff),
+        [war_stints, club_check, "Only stints with qualifying clubs count.", tie, playoff_tie], playoff_entries,
+    )
     selected = {entry["playerId"] for group in categories for entry in group["entries"]}
     directory = sorted((person for person in people.values() if person["id"] in selected),
                        key=lambda person: person["id"])
@@ -411,12 +428,14 @@ def main():
         "retrosheet": retro_years,
         "career": {"candidates": len(career_scores), "omittedWithWar": len(uncovered & position.keys()),
                    "maximumOmittedScoreCents": max_omitted, "cutoff": career_cutoff},
-        "nonPlayoff": {"candidates": len(nonplayoff), **postseason_checks, "cutoff": team_cutoff},
+        "nonPlayoff": {"candidates": len(nonplayoff), **postseason_checks["nonPlayoff"], "cutoff": team_cutoff},
+        "playoff": {"candidates": len(playoff), **postseason_checks["playoff"], "cutoff": playoff_cutoff},
         "playerSeason": {"candidates": len(combined), "cutoff": season_cutoff},
         "directory": {"players": len(directory),
                       "fallbackIDs": sum(not person["id"].isdecimal() for person in directory)},
     }
     for path, values in [(args.data_dir / "retrosheet-bwar.json", categories),
+                         (args.data_dir / "playoff-bwar-2026.json", playoff_category),
                          (args.data_dir / "bwar-players.json", directory), (args.audit, audit)]:
         path.write_text(json.dumps(values, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in audit.items() if k not in {"sources", "retrosheet"}}))

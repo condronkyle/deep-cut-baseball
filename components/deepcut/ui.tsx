@@ -1,7 +1,7 @@
 import { ArrowLeft, ChevronDown, CircleAlert, CircleHelp, Database, LoaderCircle } from "lucide-react";
 import type { CategoryMeta } from "@/lib/types";
 
-export function Brand({ onHome }: { onHome: () => void }) {
+export function Brand({ onHome, accountControl }: { onHome: () => void; accountControl: React.ReactNode }) {
   return (
     <header className="site-header">
       <div className="shell header-inner">
@@ -9,18 +9,21 @@ export function Brand({ onHome }: { onHome: () => void }) {
           <span className="brand-mark" aria-hidden="true"><i /></span>
           <span className="brand-text">Deep Cut <span>Baseball</span></span>
         </a>
-        <details className="rules-disclosure">
-          <summary><CircleHelp size={17} /> How to play <ChevronDown size={15} className="disclosure-arrow" /></summary>
-          <div className="rules-popover">
-            <ol>
-              <li>Take turns naming MLB players.</li>
-              <li>Within the scoring limit, a guess earns its rank in points.</li>
-              <li>Outside the scoring ranks, a guess costs a strike. Three strikes put you out. A repeat guess keeps the turn.</li>
-              <li>With two strikes, ranks 101–110 are foul tips. Your turn ends with no points or strike.</li>
-              <li>Play until everyone is out or all scoring answers are named. Highest score wins. Ties share the win.</li>
-            </ol>
-          </div>
-        </details>
+        <div className="header-actions">
+          <details className="rules-disclosure">
+            <summary><CircleHelp size={17} /> How to play <ChevronDown size={15} className="disclosure-arrow" /></summary>
+            <div className="rules-popover">
+              <ol>
+                <li>Take turns naming MLB players.</li>
+                <li>Within the scoring limit, a guess earns its rank in points.</li>
+                <li>Outside the scoring ranks, a guess costs a strike. Three strikes put you out. A repeat guess keeps the turn.</li>
+                <li>With two strikes, ranks 101–110 are foul tips. Your turn ends with no points or strike.</li>
+                <li>Play until everyone is out or all scoring answers are named. Highest score wins. Ties share the win.</li>
+              </ol>
+            </div>
+          </details>
+          {accountControl}
+        </div>
       </div>
     </header>
   );

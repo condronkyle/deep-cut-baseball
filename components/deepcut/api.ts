@@ -10,8 +10,9 @@ export async function api<T>(path: string, options: {
   body?: object;
   token?: string | null;
   signal?: AbortSignal;
+  credentials?: RequestCredentials;
 } = {}): Promise<T> {
-  const { body, token, signal } = options;
+  const { body, token, signal, credentials } = options;
   const headers = new Headers({ Accept: "application/json" });
   if (token) headers.set("Authorization", `Bearer ${token}`);
   if (body) headers.set("Content-Type", "application/json");
@@ -22,6 +23,7 @@ export async function api<T>(path: string, options: {
     body: body ? JSON.stringify(body) : undefined,
     cache: "no-store",
     signal,
+    credentials,
   });
   const data: unknown = await response.json().catch(() => null);
   if (!response.ok || data === null) {

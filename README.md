@@ -14,7 +14,7 @@ The host can skip a stalled turn with a visible strike, or end a game early. Fin
 
 ## Categories and evidence
 
-The 2026 non-playoff category sums Baseball-Reference position-player and pitching WAR for stints with the 18 clubs that missed the playoffs. Retrosheet game records identify the playoff teams. Top 500 bWAR Seasons combines position-player and pitching WAR by player and season. It accepts a player and year. [Baseball-Reference WAR exports](https://www.baseball-reference.com/data/).
+The 2026 playoff and non-playoff categories sum Baseball-Reference position-player and pitching WAR earned during regular-season stints with eligible clubs. The playoff list has 100 players from 12 qualifying clubs. The non-playoff list has 500 players from the other 18 clubs. Retrosheet game records identify the playoff teams. Top 500 bWAR Seasons combines position-player and pitching WAR by player and season. It accepts a player and year. [Baseball-Reference WAR exports](https://www.baseball-reference.com/data/).
 
 The Free 90 Club adds walks, hit-by-pitches, and stolen bases in the 2017–2026 regular seasons. The career category subtracts 0.1 point per home run from Baseball-Reference position-player WAR through 2026. It uses Retrosheet for recent home runs and the credited SABR Lahman database for earlier coverage. [SABR Lahman Baseball Database](https://sabr.org/lahman-database/).
 
@@ -22,7 +22,7 @@ The ready counting lists and category builder use Retrosheet regular-season reco
 
 Combine up to six counting stats from the same group with plus, minus, and decimal multipliers. For example, request `Most stolen bases minus 0.3 times caught stealing plus 0.1 times hit-by-pitches in 2026`. The team and playing-time filters apply to the full formula. The generator uses exact arithmetic to rank the eligible players.
 
-Lists include up to 500 eligible players, with a minimum of ten. Fixed 500-row lists can split the final statistical tie, as stated in their validation notes. Each room keeps the category as it was at creation. A rematch from a retired category opens the current catalog.
+Lists include up to 500 eligible players, with a minimum of ten. Fixed-size lists can split the final statistical tie, as stated in their validation notes. Each room keeps the category as it was at creation. A rematch from a retired category opens the current catalog.
 
 CSV imports support 10–500 players in rank order with `name` (or `player`) and `value` or `rank`. Use `mlb_player_id` for names shared by two players. The prior home-run CSV schema is supported. Imports are labeled user-supplied; historical IDs outside the neutral player directory are not independently verified.
 
@@ -45,10 +45,18 @@ Database schema changes are ordered SQL files in `drizzle/`. Apply migrations be
 
 ## Development and tests
 
-Use Node.js 22.13 or later. Install with `npm ci`, then use `npm run dev`. Build with `npm run build`. Apply `drizzle/0000_game.sql` to the local D1 binding before creating rooms. Apply hosted migrations explicitly before deployment.
+Use Node.js 22.13 or later. Install with `npm ci`. Apply the local migrations, then use `npm run dev` or build with `npm run build`. Apply hosted migrations before deployment.
+
+```sh
+npx wrangler d1 migrations apply DB --local --config wrangler.d1.json --persist-to .wrangler/state
+```
 
 Run `npm test` for rule, data, CSV, recovery, API, and SQLite race tests. Run `npm run typecheck` for TypeScript. Run `npm run test:e2e` with a local server on port 4173, or set `BASE_URL` to a deployed origin. Local browser tests use installed Chrome; CI installs Playwright Chromium and starts the built server. Browser tests use separate contexts for remote players and include mobile, refresh, lost join responses, and unsupported queries.
 
 The browser suite verifies Retrosheet generation, a weighted category's cutoff, a dated OPS request, bWAR gameplay, answer privacy, and data credits. It uses the app's bundled season data.
 
 The default screens keep examples, CSV format, rules, and category evidence behind optional controls. Historical and modern namesakes use the neutral player search. Retrosheet supplies player records and the Chadwick Register supplies identifier crosswalks. [Chadwick Register](https://github.com/chadwickbureau/register).
+
+Sign in with a passkey to see your hosted and joined games under My Games. Use a synced passkey, a supported phone QR flow, or a second passkey when switching devices. To move a guest game to your account, sign in on the browser where you played and use **Save games from this browser**. Guest play remains available from invite links.
+
+Passkeys are scoped to the public `deep-cut-baseball.condronkyle.workers.dev` hostname or `localhost` in development. Keep access to a registered passkey or add a second one after signing in. Plan passkey re-enrollment before changing the public hostname.
