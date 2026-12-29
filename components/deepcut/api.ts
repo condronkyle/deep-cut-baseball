@@ -9,11 +9,14 @@ export class ApiError extends Error {
 export async function api<T>(path: string, options: {
   body?: object;
   token?: string | null;
+  accountId?: string;
   signal?: AbortSignal;
+  credentials?: RequestCredentials;
 } = {}): Promise<T> {
-  const { body, token, signal } = options;
+  const { body, token, accountId, signal, credentials } = options;
   const headers = new Headers({ Accept: "application/json" });
   if (token) headers.set("Authorization", `Bearer ${token}`);
+  if (accountId) headers.set("X-DeepCut-Account", accountId);
   if (body) headers.set("Content-Type", "application/json");
 
   const response = await fetch(path, {
@@ -22,6 +25,7 @@ export async function api<T>(path: string, options: {
     body: body ? JSON.stringify(body) : undefined,
     cache: "no-store",
     signal,
+    credentials,
   });
   const data: unknown = await response.json().catch(() => null);
   if (!response.ok || data === null) {

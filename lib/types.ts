@@ -19,7 +19,7 @@ export type PublicGame = {
 export type You = { playerId: string; isHost: boolean; controlledPlayerIds: string[] } | null;
 export type GameResponse = { game: PublicGame; you: You; token?: string; result?: Guess };
 export type PrivateGame = Omit<PublicGame,'category'|'answers'> & {
-  category: Category; seats: {playerId:string; token:string; controlledBy:string}[];
+  category: Category; seats: {playerId:string; token:string; controlledBy:string; accountId?:string}[];
   requests: {id:string; actor:string}[];
 };
 export type GameAction = {

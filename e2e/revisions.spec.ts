@@ -1,8 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import readyBwar from '../data/retrosheet-bwar.json' with { type: 'json' };
+import playoffBwar from '../data/playoff-bwar-2026.json' with { type: 'json' };
 import type { Category, GameResponse } from '../lib/types';
 
-const bwarCategories: Category[] = readyBwar as Category[];
+const bwarCategories: Category[] = [...readyBwar, playoffBwar] as Category[];
 
 const namesakeList = [
   ['Billy Hamilton', '115386'],
@@ -148,7 +149,8 @@ for (const category of bwarCategories.filter(list => !list.guessFormat)) {
   test(category.title + ' scores the cutoff guess and keeps answers private', async ({ page, request }) => {
     const cutoff = category.entries.at(-1);
     if (!cutoff) throw new Error('The bWAR fixture must have a cutoff entry.');
-    await openReadyGame(page, category.title);
+    const scoringLimit = category.entries.length;
+    await openReadyGame(page, category.title, scoringLimit);
     await page.getByRole('combobox', { name: 'MLB player name' }).fill(cutoff.playerId);
     await page.getByRole('button', { name: 'Submit guess', exact: true }).click();
 
@@ -157,18 +159,18 @@ for (const category of bwarCategories.filter(list => !list.guessFormat)) {
     await expect.poll(async () => (await getGame()).guesses.length).toBe(1);
     const game = await getGame();
     expect(game.category.title).toBe(category.title);
-    expect(game.category.count).toBe(500);
-    expect(game.scoringLimit).toBe(500);
+    expect(game.category.count).toBe(scoringLimit);
+    expect(game.scoringLimit).toBe(scoringLimit);
     expect(game.answers).toBeUndefined();
     const { value, points, strike } = game.guesses[0];
     expect({ value, points, strike }).toEqual({ value: cutoff.value, points: cutoff.rank, strike: false });
   });
 }
 
-async function openReadyGame(page: Page, title: string) {
+async function openReadyGame(page: Page, title: string, scoringLimit = 500) {
   await page.goto('/');
   await page.getByRole('button', { name: title, exact: true }).click();
-  await page.getByRole('combobox', { name: 'Scoring limit', exact: true }).selectOption('500');
+  await page.getByRole('combobox', { name: 'Scoring limit', exact: true }).selectOption(String(scoringLimit));
   await page.getByLabel('Your name', { exact: true }).fill('Host');
   await page.getByRole('button', { name: 'Create game', exact: true }).click();
   await expect(page).toHaveURL(/\?game=/);

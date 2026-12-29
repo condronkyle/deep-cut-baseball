@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import type { CategoryMeta, DirectoryPlayer, GameAction, GameResponse, Guess, PublicGame, You } from "@/lib/types";
 import { api, ApiError, errorMessage, requestId } from "./api";
-import { readPendingJoin, readToken, rememberPendingJoin, saveJoinedToken } from "./session";
+import { clearPendingJoin, inviteLink, readPendingJoin, readToken, rememberPendingJoin, saveJoinedToken } from "./session";
 import type { PendingJoin } from "./session";
 import { BackLink, Busy, Notice, number, SourceDetails } from "./ui";
 
@@ -17,9 +17,10 @@ type InitialRoom = { response: GameResponse; saved: boolean };
 type Pending = GameAction["type"] | "join" | null;
 type ActionInput = Omit<GameAction, "expectedRevision" | "requestId">;
 
-export function RoomScreen({ roomId, initial, onHome }: {
+export function RoomScreen({ roomId, initial, signedIn, onHome }: {
   roomId: string;
   initial: InitialRoom | null;
+  signedIn?: boolean;
   onHome: (category?: CategoryMeta) => void;
 }) {
   const [current, setCurrent] = useState<GameResponse | null>(initial?.response ?? null);
@@ -71,6 +72,7 @@ export function RoomScreen({ roomId, initial, onHome }: {
       try {
         const response = await api<GameResponse>(roomPath, { token: sentToken, signal: controller.signal });
         if (disposed || sentToken !== token.current) return;
+        if (response.you && !sentToken) setStorageSaved(true);
         accept(response);
         lastRead.current = Date.now();
         setFatal("");
@@ -138,10 +140,14 @@ export function RoomScreen({ roomId, initial, onHome }: {
   }
 
   async function join(name: string) {
-    if (!canWrite()) return;
+    if (signedIn === undefined || !canWrite()) return;
     if (joinRecovery && joinRecovery.name !== name && !joinRejected) return;
 
-    const attempt = joinRecovery?.name === name ? joinRecovery : { name, requestId: requestId() };
+    const attempt: PendingJoin = joinRecovery?.name === name ? joinRecovery : {
+      name,
+      requestId: requestId(),
+      ...(signedIn ? { signedIn: true } : {}),
+    };
     busy.current = true;
     setPending("join");
     setProblem("");
@@ -151,17 +157,19 @@ export function RoomScreen({ roomId, initial, onHome }: {
 
     try {
       const response = await api<GameResponse>(`${roomPath}/join`, {
-        body: attempt,
+        body: { name: attempt.name, requestId: attempt.requestId },
+        credentials: attempt.signedIn ? "same-origin" : "omit",
         signal: AbortSignal.timeout(12_000),
       });
-      if (!response.token) throw new Error("Join response did not include a seat token.");
-      token.current = response.token;
-      const saved = saveJoinedToken(roomId, response.token, attempt);
+      if (!response.you) throw new Error("Join response did not include a seat.");
+      token.current = response.token ?? null;
+      const saved = !response.token || saveJoinedToken(roomId, response.token, attempt);
+      if (!response.token) clearPendingJoin(roomId, attempt);
       setStorageSaved(saved);
       if (saved) setJoinRecovery(null);
       accept(response);
     } catch (error) {
-      const rejectedCodes = ["duplicate_name", "invalid_name", "invalid_input", "game_full", "lobby_closed"];
+      const rejectedCodes = ["duplicate_name", "invalid_name", "invalid_input", "game_full", "lobby_closed", "request_conflict"];
       setJoinRejected(error instanceof ApiError && Boolean(error.code && rejectedCodes.includes(error.code)));
       reportFailure(error, "Could not confirm that you joined. Check the lobby and try again.");
     } finally {
@@ -171,7 +179,7 @@ export function RoomScreen({ roomId, initial, onHome }: {
   }
 
   async function act(input: ActionInput) {
-    if (!token.current || !current || !canWrite()) return false;
+    if (!current?.you || !canWrite()) return false;
     busy.current = true;
     setPending(input.type);
     setProblem("");
@@ -203,6 +211,7 @@ export function RoomScreen({ roomId, initial, onHome }: {
   const currentPlayer = game.players.find((player) => player.id === game.currentPlayerId);
   const controlsTurn = Boolean(currentPlayer && you?.controlledPlayerIds.includes(currentPlayer.id));
   const disabled = connection !== "live" || Boolean(pending);
+  const joinDisabled = disabled || signedIn === undefined;
   const heading = game.status === "lobby" ? "Game lobby" : game.status === "playing" ? "Game in progress" : "Game complete";
 
   function hostAction(type: "forfeit-turn" | "end") {
@@ -229,14 +238,15 @@ export function RoomScreen({ roomId, initial, onHome }: {
         <div className="cutoff-counter"><span className="eyebrow">Scoring ranks</span><strong>1–{game.scoringLimit}</strong></div>
       </section>
 
-      {!storageSaved && <Notice tone="info">Keep this tab open. Your seat could not be saved.</Notice>}
+      {!storageSaved && you && <Notice tone="info">Keep this tab open. Your seat could not be saved.</Notice>}
       {problem && <Notice>{problem}</Notice>}
       {joinRecovery && !you && !joinRejected && pending !== "join" && <Notice tone="info">
-        <button className="text-button" type="button" disabled={disabled} onClick={() => void join(joinRecovery.name)}>Retry joining as {joinRecovery.name}</button>
+        <button className="text-button" type="button" disabled={joinDisabled} onClick={() => void join(joinRecovery.name)}>Retry joining as {joinRecovery.name}</button>
       </Notice>}
 
       {game.status === "lobby" ? (
-        <Lobby game={game} you={you} pending={pending} disabled={disabled} pendingJoin={Boolean(joinRecovery) && !joinRejected} onJoin={join} onAction={act} />
+        <Lobby game={game} you={you} pending={pending} disabled={disabled} joinDisabled={joinDisabled}
+          pendingJoin={Boolean(joinRecovery) && !joinRejected} onJoin={join} onAction={act} />
       ) : (
         <div className="room-grid">
           <div className="room-stack">
@@ -280,11 +290,12 @@ export function RoomPlaceholder({ onHome, children }: { onHome: () => void; chil
   return <main id="main-content" className="shell room-screen"><BackLink onClick={onHome} /><div className="room-placeholder panel">{children}</div></main>;
 }
 
-function Lobby({ game, you, pending, disabled, pendingJoin, onJoin, onAction }: {
+function Lobby({ game, you, pending, disabled, joinDisabled, pendingJoin, onJoin, onAction }: {
   game: PublicGame;
   you: You;
   pending: Pending;
   disabled: boolean;
+  joinDisabled: boolean;
   pendingJoin: boolean;
   onJoin: (name: string) => Promise<void>;
   onAction: (input: ActionInput) => Promise<boolean>;
@@ -339,7 +350,7 @@ function Lobby({ game, you, pending, disabled, pendingJoin, onJoin, onAction }: 
             <label className="field-label">Your name
               <input value={name} onChange={(event) => setName(event.target.value)} maxLength={24} required autoComplete="nickname" />
             </label>
-            <button type="submit" className="button primary" disabled={disabled || !name.trim()}>
+            <button type="submit" className="button primary" disabled={joinDisabled || !name.trim()}>
               {pending === "join" ? <Busy>Joining…</Busy> : <>Join game <ArrowRight size={17} /></>}
             </button>
           </form>
@@ -359,9 +370,7 @@ function SharePanel({ gameId }: { gameId: string }) {
   const [copyState, setCopyState] = useState<"ready" | "copied" | "manual">("ready");
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    const url = new URL(window.location.pathname, window.location.origin);
-    url.searchParams.set("game", gameId);
-    setShareUrl(url.toString());
+    setShareUrl(new URL(inviteLink(gameId), window.location.origin).toString());
   }, [gameId]);
 
   async function copyShareLink() {

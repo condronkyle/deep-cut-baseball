@@ -10,10 +10,11 @@ type CreateInput = {
   capacity: number;
   scoringLimit?: number;
   token: string;
+  accountId?: string;
   now?: Date | string;
 };
 
-type JoinInput = { name: string; token: string; requestId: string };
+type JoinInput = { name: string; token: string; requestId: string; accountId?: string };
 type ResolvedGuess = { id: string; name: string; season?: number };
 type Transition = { state: PrivateGame; result?: Guess };
 
@@ -61,7 +62,26 @@ function authenticate(state: PrivateGame, token: string | undefined) {
   return state.seats.find((seat) => seat.token === token && seat.playerId === seat.controlledBy);
 }
 
-function addSeat(state: PrivateGame, name: string, token: string, controller?: string) {
+export function accountSeatToken(state: PrivateGame, accountId: string) {
+  return state.seats.find(seat => seat.accountId === accountId && seat.playerId === seat.controlledBy)?.token;
+}
+
+export function guestSeatToken(state: PrivateGame, token: string | undefined) {
+  const seat = authenticate(state, token);
+  return seat && !seat.accountId ? seat.token : undefined;
+}
+
+export function linkGuestSeat(state: PrivateGame, token: string, accountId: string): PrivateGame | undefined {
+  const seat = authenticate(state, token);
+  if (!seat || seat.accountId || accountSeatToken(state, accountId)) return undefined;
+  return {
+    ...state,
+    revision: state.revision + 1,
+    seats: state.seats.map(candidate => candidate === seat ? { ...seat, accountId, token: crypto.randomUUID() } : candidate),
+  };
+}
+
+function addSeat(state: PrivateGame, name: string, token: string, controller?: string, accountId?: string) {
   if (state.status !== 'lobby') {
     throw new GameError(409, 'lobby_closed', 'This game has already left the lobby.');
   }
@@ -78,12 +98,12 @@ function addSeat(state: PrivateGame, name: string, token: string, controller?: s
     state: {
       ...state,
       players: [...state.players, player],
-      seats: [...state.seats, { playerId: player.id, token, controlledBy: controller ?? player.id }],
+      seats: [...state.seats, { playerId: player.id, token, controlledBy: controller ?? player.id, ...(accountId ? { accountId } : {}) }],
     },
   };
 }
 
-export function createGame({ id, category, name, capacity, scoringLimit, token, now = new Date() }: CreateInput): PrivateGame {
+export function createGame({ id, category, name, capacity, scoringLimit, token, accountId, now = new Date() }: CreateInput): PrivateGame {
   if (!Number.isInteger(capacity) || capacity < 2 || capacity > 4) {
     throw new GameError(400, 'invalid_capacity', 'Choose between 2 and 4 seats.');
   }
@@ -106,7 +126,7 @@ export function createGame({ id, category, name, capacity, scoringLimit, token, 
     currentPlayerId: null,
     createdAt: new Date(now).toISOString(),
     players: [host],
-    seats: [{ playerId: host.id, token, controlledBy: host.id }],
+    seats: [{ playerId: host.id, token, controlledBy: host.id, ...(accountId ? { accountId } : {}) }],
     guesses: [],
     requests: [],
     winnerIds: [],
@@ -120,10 +140,13 @@ function recordRequest(state: PrivateGame, id: string, actor: string): PrivateGa
 export function joinGame(state: PrivateGame, input: JoinInput): { state: PrivateGame; playerId: string } {
   const id = requestKey('join', input.requestId);
   const name = playerName(input.name);
+  const existing = input.accountId && state.seats.find(seat => seat.accountId === input.accountId);
+  if (existing) return { state, playerId: existing.playerId };
   const prior = state.requests.find((request) => request.id === id);
   if (prior) {
     const player = state.players.find((candidate) => candidate.id === prior.actor);
-    if (!player || comparisonKey(player.name) !== comparisonKey(name)) {
+    const seat = state.seats.find(candidate => candidate.playerId === prior.actor);
+    if (!player || !seat || seat.accountId !== input.accountId || comparisonKey(player.name) !== comparisonKey(name)) {
       throw new GameError(409, 'request_conflict', 'This join request already belongs to another name.');
     }
     return { state, playerId: player.id };
@@ -132,7 +155,7 @@ export function joinGame(state: PrivateGame, input: JoinInput): { state: Private
     throw new GameError(400, 'invalid_token', 'A new seat token is required.');
   }
 
-  const added = addSeat(state, name, input.token);
+  const added = addSeat(state, name, input.token, undefined, input.accountId);
   return { state: recordRequest(added.state, id, added.player.id), playerId: added.player.id };
 }
 

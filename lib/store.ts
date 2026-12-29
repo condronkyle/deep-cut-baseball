@@ -10,9 +10,9 @@ export async function readGame(db:D1Database,id:string):Promise<PrivateGame|null
 }
 export async function saveGame(db:D1Database,previous:PrivateGame,next:PrivateGame):Promise<boolean> {
   if(previous.id!==next.id||next.revision!==previous.revision+1) throw new Error('Invalid game revision update.');
-  const result=await db.prepare('UPDATE games SET state = ?, revision = ?, updated_at = ? WHERE id = ? AND revision = ?')
-    .bind(JSON.stringify(next),next.revision,new Date().toISOString(),previous.id,previous.revision).run();
-  return result.meta.changes===1;
+  const updated=await db.prepare('UPDATE games SET state = ?, revision = ?, updated_at = ? WHERE id = ? AND revision = ? RETURNING id')
+    .bind(JSON.stringify(next),next.revision,new Date().toISOString(),previous.id,previous.revision).first<{id:string}>();
+  return updated!==null;
 }
 export async function saveCategory(db:D1Database,category:Category,prompt?:string) {
   await db.prepare('INSERT INTO categories (id, data, prompt, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO NOTHING')

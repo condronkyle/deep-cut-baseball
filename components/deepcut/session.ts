@@ -1,6 +1,10 @@
-export type PendingJoin = { name: string; requestId: string };
+export type PendingJoin = { name: string; requestId: string; signedIn?: true };
 
 type RoomStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
+
+export function inviteLink(roomId: string) {
+  return `/?game=${encodeURIComponent(roomId)}`;
+}
 
 function seatKey(roomId: string) {
   return `deep-cut:room:${roomId}`;
@@ -35,7 +39,7 @@ export function readPendingJoin(roomId: string, storage?: RoomStorage): PendingJ
     if (!raw) return null;
     const candidate = JSON.parse(raw) as Partial<PendingJoin> | null;
     return typeof candidate?.name === "string" && typeof candidate.requestId === "string"
-      ? { name: candidate.name, requestId: candidate.requestId }
+      ? { name: candidate.name, requestId: candidate.requestId, ...(candidate.signedIn === true ? { signedIn: true } : {}) }
       : null;
   } catch {
     return null;
@@ -56,14 +60,31 @@ export function rememberPendingJoin(roomId: string, attempt: PendingJoin, storag
 
 export function saveJoinedToken(roomId: string, token: string, attempt: PendingJoin, storage?: RoomStorage) {
   if (!saveToken(roomId, token, storage)) return false;
+  clearPendingJoin(roomId, attempt, storage);
+  return true;
+}
+
+export function clearPendingJoin(roomId: string, attempt: PendingJoin, storage?: RoomStorage) {
   try {
     const store = storage ?? localStorage;
     const saved = readPendingJoin(roomId, store);
-    if (saved?.requestId === attempt.requestId && saved.name === attempt.name) {
+    if (saved?.requestId === attempt.requestId && saved.name === attempt.name && saved.signedIn === attempt.signedIn) {
       store.removeItem(pendingKey(roomId));
     }
   } catch {
-    // The seat is saved even if the browser fails to remove the pending entry.
+    // A saved seat can resume even if the browser fails to remove the pending entry.
   }
-  return true;
+}
+
+export function browserSeats() {
+  try {
+    return Object.keys(localStorage).flatMap((key) => {
+      const gameId = /^deep-cut:room:([a-zA-Z0-9-]{1,64})$/.exec(key)?.[1];
+      if (!gameId) return [];
+      const token = readToken(gameId).token;
+      return token && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(token) ? [{ gameId, token }] : [];
+    });
+  } catch {
+    return [];
+  }
 }

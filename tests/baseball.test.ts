@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { generateCategory, getBuiltinCategories, getDirectory } from '../lib/baseball.ts';
 import type { Category } from '../lib/types.ts';
 
-function checkCompetitionRanks(category: Category) {
-  assert.equal(category.entries.length, 500);
+function checkCompetitionRanks(category: Category, expectedCount = 500) {
+  assert.equal(category.entries.length, expectedCount);
   const identities = new Set(category.entries.map(entry => entry.playerId + ':' + (entry.season ?? '')));
-  assert.equal(identities.size, 500);
+  assert.equal(identities.size, expectedCount);
   const directory = new Set(getDirectory().map(player => player.id));
   for (const [index, entry] of category.entries.entries()) {
     const previous = category.entries[index - 1];
@@ -17,14 +17,14 @@ function checkCompetitionRanks(category: Category) {
   }
 }
 
-test('ready categories use the approved source pair and include verifiable 500-player rankings', () => {
+test('ready categories use the approved source pair and include verifiable rankings', () => {
   const lists = getBuiltinCategories();
-  assert.equal(lists.length, 16);
+  assert.equal(lists.length, 17);
   assert.equal(new Set(lists.map(list => list.id)).size, lists.length);
   assert.equal(lists.filter(c => c.source.label === 'Retrosheet').length, 13);
   for (const list of lists) {
     assert(!list.source.urls.some(url => /statsapi\.mlb\.com|fangraphs\.com/.test(url)));
-    checkCompetitionRanks(list);
+    checkCompetitionRanks(list, list.id === 'playoff-bwar-2026' ? 100 : 500);
   }
 });
 

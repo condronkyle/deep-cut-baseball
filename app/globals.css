@@ -48,6 +48,8 @@ svg { flex-shrink: 0; vertical-align: middle; }
 
 .site-header { min-height: 73px; background: var(--header); border-bottom: 1px solid var(--line); }
 .header-inner { min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+.header-actions { display: flex; align-items: center; gap: 14px; }
+.header-actions .account-link { white-space: nowrap; }
 .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--fg); }
 .brand-mark { position: relative; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #6e8d53; border-radius: 10px; background: #233827; }
 .brand-mark::before, .brand-mark::after, .brand-mark i { content: ""; position: absolute; width: 15px; height: 15px; border: 1px solid var(--lime); transform: rotate(45deg); border-radius: 2px; }
@@ -66,6 +68,22 @@ details[open] > summary .disclosure-arrow { transform: rotate(180deg); }
 .rules-popover ol { padding-left: 20px; color: var(--muted); }
 .rules-popover li + li { margin-top: 9px; }
 .rules-popover li::marker { color: var(--lime); font-family: var(--mono); font-weight: 700; }
+
+.account-dialog { width: min(410px, calc(100% - 32px)); max-height: calc(100% - 24px); padding: 22px; }
+.account-dialog[open] { display: grid; gap: 14px; }
+.account-dialog::backdrop { background: #060b16bf; }
+.account-dialog p { color: var(--muted); }
+.account-dialog form { padding-top: 14px; border-top: 1px solid var(--line); }
+.account-dialog .text-button { justify-self: start; }
+.account-screen { display: grid; justify-items: start; gap: 16px; padding-block: 24px 40px; }
+.saved-games { display: grid; gap: 8px; width: 100%; padding: 0; list-style: none; }
+.saved-games:empty { display: none; }
+.saved-game { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; width: 100%; padding: 14px; }
+.saved-game h2 { font-size: 1rem; overflow-wrap: anywhere; }
+.saved-game a { flex-shrink: 0; }
+.account-settings { display: grid; gap: 10px; width: 100%; padding: 14px; }
+.account-settings h2 { overflow-wrap: anywhere; }
+.account-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 
 .home-screen { padding-block: 24px 42px; }
 .home-hero { position: relative; display: flex; align-items: center; min-height: 172px; padding: 26px 32px; isolation: isolate; overflow: hidden; background: linear-gradient(110deg, #162422 0%, #14251f 40%, #1b3025 100%); border: 1px solid #44563e; border-radius: 20px; }
@@ -302,7 +320,11 @@ td:first-child, td:nth-child(3), td:nth-child(4) { font-family: var(--mono); }
   .brand-mark { width: 31px; height: 31px; }
   .brand-text { flex-direction: column; gap: 3px; font-size: .98rem; }
   .brand-text span { font-size: .55rem; }
+  .header-actions { gap: 7px; }
+  .header-actions .account-link { padding-inline: 7px; font-size: .83rem; }
   .rules-disclosure summary { gap: 5px; font-size: .83rem; }
+  .rules-disclosure .rules-popover { position: fixed; top: 68px; right: 14px; }
+  .rules-disclosure .disclosure-arrow { display: none; }
   .home-screen { padding-top: 17px; }
   .home-hero { min-height: 138px; padding: 15px; border-radius: 13px; }
   .hero-copy h1 { font-size: clamp(2.55rem, 11.5vw, 3.65rem); }
