@@ -68,8 +68,13 @@ export async function currentAccount(request: Request, db: D1Database) {
     WHERE token_hash = ? AND expires_at > ?`).bind(await hashSession(token), now()).first<SessionAccount>();
 }
 
-function requireAccount(account: Account | null): Account {
+function accountChanged() {
+  return new AccountError(409, 'account_changed', 'Your signed-in account changed. Refresh to continue.');
+}
+
+function requireAccount(request: Request, account: SessionAccount | null): SessionAccount {
   if (!account) throw new AccountError(401, 'sign_in_required', 'Sign in to see your games.');
+  if (request.headers.get('x-deepcut-account') !== account.id) throw accountChanged();
   return account;
 }
 
@@ -171,18 +176,21 @@ async function claimSeats(db: D1Database, input: unknown, account: Account) {
 
 export async function handleAccount(request: Request, db: D1Database, url: URL, path: string, readJson: ParseBody) {
   const account = await currentAccount(request, db);
+  const expectedAccount = request.headers.get('x-deepcut-account');
+  if (account && expectedAccount && expectedAccount !== account.id) throw accountChanged();
   if (request.method === 'GET' && path === '/api/account') {
-    return reply({ account: account && { name: account.name } });
+    return reply({ account: account && { id: account.id, name: account.name } });
   }
-  if (request.method === 'GET' && path === '/api/account/games') return gamesForAccount(db, url, requireAccount(account));
+  if (request.method === 'GET' && path === '/api/account/games') return gamesForAccount(db, url, requireAccount(request, account));
   if (request.method !== 'POST') return undefined;
   if (request.headers.get('origin') !== url.origin) {
     throw new AccountError(403, 'origin_rejected', 'Open the game on its own website to change your account.');
   }
   const body = await readJson(request, 32768);
 
-  if (path === '/api/account/claim') return claimSeats(db, body.seats, requireAccount(account));
+  if (path === '/api/account/claim') return claimSeats(db, body.seats, requireAccount(request, account));
   if (path === '/api/account/logout') {
+    if (account) requireAccount(request, account);
     const token = cookieValue(request, sessionCookie);
     if (token) await db.prepare('DELETE FROM account_sessions WHERE token_hash = ?').bind(await hashSession(token)).run();
     return reply({ account: null }, [setCookie(sessionCookie, '', 0), setCookie(challengeCookie, '', 0)]);
@@ -190,6 +198,9 @@ export async function handleAccount(request: Request, db: D1Database, url: URL, 
 
   const rpID = relyingParty(url);
   if (path === '/api/account/register/options') {
+    const signup = Object.hasOwn(body, 'name');
+    if (signup && account) throw accountChanged();
+    if (!signup) requireAccount(request, account);
     requireRecentSignIn(account);
     const accountId = account?.id ?? crypto.randomUUID();
     const name = account?.name ?? accountName(body.name);
@@ -214,7 +225,8 @@ export async function handleAccount(request: Request, db: D1Database, url: URL, 
     const pending = await takeChallenge(request, db, 'register');
     const newAccount = pending.name !== null;
     const sameSession = account?.id === pending.account_id && account.sessionHash === pending.session_hash;
-    if (!pending.account_id || (newAccount ? !!account : !sameSession)) throw badPasskey();
+    if (newAccount && account) throw accountChanged();
+    if (!pending.account_id || (!newAccount && (!sameSession || expectedAccount !== account?.id))) throw badPasskey();
     const credential = authResponse<RegistrationResponseJSON>(body.credential);
     const result = await verifyRegistrationResponse({
       response: credential, expectedChallenge: pending.challenge, expectedOrigin: url.origin,
@@ -227,7 +239,7 @@ export async function handleAccount(request: Request, db: D1Database, url: URL, 
     const clearChallenge = setCookie(challengeCookie, '', 0);
     if (account) {
       await addKey.run();
-      return reply({ account: { name: account.name } }, [clearChallenge]);
+      return reply({ account: { id: account.id, name: account.name } }, [clearChallenge]);
     }
     const session = await newSession(db, pending.account_id);
     await db.batch([
@@ -235,15 +247,17 @@ export async function handleAccount(request: Request, db: D1Database, url: URL, 
       addKey,
       session.statement,
     ]);
-    return reply({ account: { name: pending.name } }, [clearChallenge, session.cookie]);
+    return reply({ account: { id: pending.account_id, name: pending.name } }, [clearChallenge, session.cookie]);
   }
 
   if (path === '/api/account/login/options') {
+    if (account) throw accountChanged();
     const options = await generateAuthenticationOptions({ rpID, userVerification: 'required', timeout: 120000 });
     return reply({ options }, [await saveChallenge(db, 'login', options.challenge, null, null)]);
   }
 
   if (path === '/api/account/login/verify') {
+    if (account) throw accountChanged();
     const pending = await takeChallenge(request, db, 'login');
     const response = authResponse<AuthenticationResponseJSON>(body.credential);
     const key = await db.prepare('SELECT id, account_id, public_key, counter FROM account_passkeys WHERE id = ?')
@@ -263,11 +277,8 @@ export async function handleAccount(request: Request, db: D1Database, url: URL, 
     const owner = await db.prepare('SELECT id, name FROM accounts WHERE id = ?').bind(key.account_id).first<Account>();
     if (!owner) throw badPasskey();
     const session = await newSession(db, owner.id);
-    const previous = cookieValue(request, sessionCookie);
-    const cleanup = [db.prepare('DELETE FROM account_sessions WHERE expires_at <= ?').bind(now())];
-    if (previous) cleanup.push(db.prepare('DELETE FROM account_sessions WHERE token_hash = ?').bind(await hashSession(previous)));
-    await db.batch([...cleanup, session.statement]);
-    return reply({ account: { name: owner.name } }, [setCookie(challengeCookie, '', 0), session.cookie]);
+    await db.batch([db.prepare('DELETE FROM account_sessions WHERE expires_at <= ?').bind(now()), session.statement]);
+    return reply({ account: owner }, [setCookie(challengeCookie, '', 0), session.cookie]);
   }
 
   return undefined;

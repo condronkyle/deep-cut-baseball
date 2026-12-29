@@ -5,6 +5,7 @@ import type { Category, GameResponse } from '../lib/types.ts';
 import { testDatabase } from './sqlite.ts';
 
 const origin = 'https://deep-cut-baseball.condronkyle.workers.dev';
+const issuedAccounts = new Map<string, string>();
 const category: Category = {
   id: 'fixture', title: 'Fixture hits', description: 'Account ownership test',
   entries: Array.from({ length: 10 }, (_, i) => ({ playerId: String(i + 1), name: `Ballplayer ${i + 1}`, value: 10 - i, rank: i + 1 })),
@@ -12,8 +13,8 @@ const category: Category = {
   validation: { status: 'test', checkedPlayers: 0, notes: [] },
 };
 
-async function api<T>(db: D1Database, path: string, options: { body?: unknown; cookie?: string; token?: string; from?: string } = {}) {
-  const { body, cookie, token, from } = options;
+async function api<T>(db: D1Database, path: string, options: { body?: unknown; cookie?: string; token?: string; from?: string; expectedAccount?: string } = {}) {
+  const { body, cookie, token, from, expectedAccount } = options;
   const headers = new Headers();
   if (body !== undefined) {
     headers.set('origin', from ?? origin);
@@ -21,6 +22,8 @@ async function api<T>(db: D1Database, path: string, options: { body?: unknown; c
   }
   if (cookie) headers.set('cookie', cookie);
   if (token) headers.set('authorization', `Bearer ${token}`);
+  const accountId = expectedAccount ?? (cookie && issuedAccounts.get(cookie));
+  if (accountId) headers.set('x-deepcut-account', accountId);
   const response = await handleApi(new Request(origin + '/api' + path, {
     method: body === undefined ? 'GET' : 'POST', headers,
     body: body === undefined ? undefined : JSON.stringify(body),
@@ -36,7 +39,9 @@ async function signedIn(db: D1Database, name: string, seconds = 3600) {
   await db.prepare('INSERT INTO accounts (id, name) VALUES (?, ?)').bind(user, name).run();
   await db.prepare('INSERT INTO account_sessions (token_hash, account_id, expires_at) VALUES (?, ?, ?)')
     .bind(hash, user, Math.floor(Date.now() / 1000) + seconds).run();
-  return `__Host-deepcut-session=${key}`;
+  const cookie = `__Host-deepcut-session=${key}`;
+  issuedAccounts.set(cookie, user);
+  return cookie;
 }
 
 test('account status stays optional and My Games requires a valid session', async t => {
@@ -82,6 +87,32 @@ test('adding a new passkey requires a recent passkey sign-in', async t => {
   const options = await api<{ code: string }>(db, '/account/register/options', { body: {}, cookie: oldSession });
   assert.equal(options.status, 403);
   assert.equal(options.body.code, 'passkey_sign_in_required');
+});
+
+test('a tab showing one account cannot act on a different account signed into its browser', async t => {
+  const { db, close } = testDatabase();
+  t.after(close);
+  const visible = await signedIn(db, 'Visible');
+  const actual = await signedIn(db, 'Actual', 30 * 24 * 60 * 60);
+  const shown = await api<{ account: { id: string } }>(db, '/account', { cookie: visible });
+  const created = await api<GameResponse>(db, '/games', { body: { name: 'Guest host', capacity: 2, categoryId: 'fixture' } });
+  assert(created.body.token);
+  assert(shown.body.account.id);
+  const switched = { cookie: actual, expectedAccount: shown.body.account.id };
+  for (const [path, body] of [
+    ['/account/games', undefined],
+    ['/account/claim', { seats: [{ gameId: created.body.game.id, token: created.body.token }] }],
+    ['/account/register/options', {}],
+    ['/account/logout', {}],
+  ] as const) {
+    const response = await api<{ code: string }>(db, path, { ...switched, body });
+    assert.equal(response.status, 409);
+    assert.equal(response.body.code, 'account_changed');
+  }
+  const signup = await api<{ code: string }>(db, '/account/register/options', { cookie: actual, body: { name: 'New account' } });
+  assert.equal(signup.status, 409);
+  assert.equal(signup.body.code, 'account_changed');
+  assert.equal((await api<GameResponse>(db, '/games/' + created.body.game.id, { token: created.body.token })).body.you?.isHost, true);
 });
 
 test('accounts resume only their own seats without receiving or supplying a game token', async t => {

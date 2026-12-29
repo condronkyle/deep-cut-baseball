@@ -43,13 +43,18 @@ export function GameApplication({ initialGameCode, initialMyGames }: { initialGa
 
   useEffect(() => {
     const controller = new AbortController();
-    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(5000)]);
-    api<AccountResponse>("/api/account", { signal }).then(({ account }) => {
-      if (!controller.signal.aborted) setAccount(account);
+    let disposed = false;
+    const timeout = window.setTimeout(() => controller.abort(), 5000);
+    api<AccountResponse>("/api/account", { signal: controller.signal }).then(({ account }) => {
+      if (!disposed) setAccount(account);
     }).catch(() => {
-      if (!controller.signal.aborted) setAccount(null);
-    });
-    return () => controller.abort();
+      if (!disposed) setAccount(null);
+    }).finally(() => window.clearTimeout(timeout));
+    return () => {
+      disposed = true;
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
   }, []);
 
   function navigate(id: string | null) {

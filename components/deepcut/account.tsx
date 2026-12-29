@@ -8,7 +8,7 @@ import { api, ApiError, errorMessage } from "./api";
 import { browserSeats, inviteLink } from "./session";
 import { BackLink, Busy, Notice } from "./ui";
 
-export type Account = { name: string };
+export type Account = { id: string; name: string };
 export type AccountResponse = { account: Account | null };
 type SignedInResponse = { account: Account };
 type SavedGame = { id: string; title: string; status: "lobby" | "playing" | "finished"; updatedAt: string };
@@ -16,12 +16,14 @@ type GamesResponse = { games: SavedGame[]; nextOffset: number | null };
 
 export const myGamesLink = "/?view=my-games";
 
-async function addPasskey(name?: string) {
+async function addPasskey(input: { name: string } | { accountId: string }) {
+  const accountId = "accountId" in input ? input.accountId : undefined;
   const { options } = await api<{ options: PublicKeyCredentialCreationOptionsJSON }>("/api/account/register/options", {
-    body: name === undefined ? {} : { name },
+    body: "name" in input ? { name: input.name } : {},
+    accountId,
   });
   const credential = await startRegistration({ optionsJSON: options });
-  return api<SignedInResponse>("/api/account/register/verify", { body: { credential } });
+  return api<SignedInResponse>("/api/account/register/verify", { body: { credential }, accountId });
 }
 
 async function signIn() {
@@ -33,6 +35,12 @@ async function signIn() {
 function passkeyError(error: unknown) {
   if (error instanceof Error && error.name === "NotAllowedError") return "No passkey was used. Try again.";
   return errorMessage(error, "The browser could not use this passkey. Try again or use another device.");
+}
+
+function reloadChangedAccount(error: unknown) {
+  if (!(error instanceof ApiError) || error.code !== "account_changed") return false;
+  window.location.reload();
+  return true;
 }
 
 export function AccountDialog({ onClose, onSignIn }: { onClose: () => void; onSignIn: (account: Account) => void }) {
@@ -56,10 +64,10 @@ export function AccountDialog({ onClose, onSignIn }: { onClose: () => void; onSi
     setProblem("");
     setPending(true);
     try {
-      const { account } = await (create ? addPasskey(name.trim()) : signIn());
+      const { account } = await (create ? addPasskey({ name: name.trim() }) : signIn());
       onSignIn(account);
     } catch (error) {
-      setProblem(passkeyError(error));
+      if (!reloadChangedAccount(error)) setProblem(passkeyError(error));
     } finally {
       setPending(false);
     }
@@ -107,13 +115,13 @@ export function MyGames({ account, onHome, onSignOut }: { account: Account; onHo
 
   useEffect(() => {
     const controller = new AbortController();
-    api<GamesResponse>("/api/account/games?offset=0", { signal: controller.signal }).then((response) => {
+    api<GamesResponse>("/api/account/games?offset=0", { accountId: account.id, signal: controller.signal }).then((response) => {
       if (!controller.signal.aborted) setList(response);
     }).catch((error: unknown) => {
-      if (!controller.signal.aborted) setListProblem(errorMessage(error, "Could not load your games."));
+      if (!controller.signal.aborted && !reloadChangedAccount(error)) setListProblem(errorMessage(error, "Could not load your games."));
     });
     return () => controller.abort();
-  }, [reload]);
+  }, [account.id, reload]);
 
   function retryList() {
     setListProblem("");
@@ -127,13 +135,13 @@ export function MyGames({ account, onHome, onSignOut }: { account: Account; onHo
     setProblem("");
     try {
       if (action === "logout") {
-        await api<AccountResponse>("/api/account/logout", { body: {} });
+        await api<AccountResponse>("/api/account/logout", { body: {}, accountId: account.id });
         onSignOut();
       } else if (action === "passkey") {
-        await addPasskey();
+        await addPasskey({ accountId: account.id });
         setNotice("Passkey added.");
       } else if (action === "more" && list?.nextOffset != null) {
-        const page = await api<GamesResponse>(`/api/account/games?offset=${list.nextOffset}`);
+        const page = await api<GamesResponse>(`/api/account/games?offset=${list.nextOffset}`, { accountId: account.id });
         const loaded = new Set(list.games.map((game) => game.id));
         setList({ games: [...list.games, ...page.games.filter((game) => !loaded.has(game.id))], nextOffset: page.nextOffset });
       } else if (action === "claim") {
@@ -141,7 +149,7 @@ export function MyGames({ account, onHome, onSignOut }: { account: Account; onHo
         let saved = 0;
         try {
           for (let index = 0; index < seats.length; index += 20) {
-            const result = await api<{ saved: number }>("/api/account/claim", { body: { seats: seats.slice(index, index + 20) } });
+            const result = await api<{ saved: number }>("/api/account/claim", { body: { seats: seats.slice(index, index + 20) }, accountId: account.id });
             saved += result.saved;
           }
           setNotice(saved ? `Saved ${saved} ${saved === 1 ? "game" : "games"}.` : "No new games to save from this browser.");
@@ -150,6 +158,7 @@ export function MyGames({ account, onHome, onSignOut }: { account: Account; onHo
         }
       }
     } catch (error) {
+      if (reloadChangedAccount(error)) return;
       if (error instanceof ApiError && error.status === 401) {
         onSignOut();
       } else {
