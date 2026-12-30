@@ -1,9 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
-import readyBwar from '../data/retrosheet-bwar.json' with { type: 'json' };
-import playoffBwar from '../data/playoff-bwar-2026.json' with { type: 'json' };
-import type { Category, GameResponse } from '../lib/types';
+import { getBuiltinCategories } from '../lib/baseball.ts';
+import type { GameResponse } from '../lib/types';
 
-const bwarCategories: Category[] = [...readyBwar, playoffBwar] as Category[];
+const readyCategories = getBuiltinCategories().filter(category =>
+  category.source.label.includes('Baseball-Reference') || category.id === 'lowest-whip-2020-2026' || category.id === 'top-fwar-2020-2026');
 
 const namesakeList = [
   ['Billy Hamilton', '115386'],
@@ -110,7 +110,7 @@ test('a rank-101 foul tip leaves the host on two strikes and passes the turn', a
   expect(result.game.guesses.at(-1)).toMatchObject({ kind: 'foul-tip', rank: 101, points: 0, strike: false });
 });
 
-const seasonWar = bwarCategories.find(category => category.guessFormat === 'player-season')!;
+const seasonWar = readyCategories.find(category => category.guessFormat === 'player-season')!;
 
 test('the ready bWAR category accepts separate seasons for the same player', async ({ page, request }) => {
   await openReadyGame(page, seasonWar.title);
@@ -145,10 +145,10 @@ test('the ready bWAR category accepts separate seasons for the same player', asy
   );
 });
 
-for (const category of bwarCategories.filter(list => !list.guessFormat)) {
+for (const category of readyCategories.filter(list => !list.guessFormat)) {
   test(category.title + ' scores the cutoff guess and keeps answers private', async ({ page, request }) => {
     const cutoff = category.entries.at(-1);
-    if (!cutoff) throw new Error('The bWAR fixture must have a cutoff entry.');
+    if (!cutoff) throw new Error('The ready category must have a cutoff entry.');
     const scoringLimit = category.entries.length;
     await openReadyGame(page, category.title, scoringLimit);
     await page.getByRole('combobox', { name: 'MLB player name' }).fill(cutoff.playerId);
@@ -169,7 +169,12 @@ for (const category of bwarCategories.filter(list => !list.guessFormat)) {
 
 async function openReadyGame(page: Page, title: string, scoringLimit = 500) {
   await page.goto('/');
-  await page.getByRole('button', { name: title, exact: true }).click();
+  const category = page.getByRole('button', { name: title, exact: true });
+  await expect(page.getByRole('button', { name: /^Show all \d+ categories$/ })).toBeVisible();
+  if (!(await category.isVisible())) {
+    await page.getByRole('button', { name: /^Show all \d+ categories$/ }).click();
+  }
+  await category.click();
   await page.getByRole('combobox', { name: 'Scoring limit', exact: true }).selectOption(String(scoringLimit));
   await page.getByLabel('Your name', { exact: true }).fill('Host');
   await page.getByRole('button', { name: 'Create game', exact: true }).click();
