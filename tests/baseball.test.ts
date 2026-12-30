@@ -8,24 +8,52 @@ function checkCompetitionRanks(category: Category, expectedCount = 500) {
   const identities = new Set(category.entries.map(entry => entry.playerId + ':' + (entry.season ?? '')));
   assert.equal(identities.size, expectedCount);
   const directory = new Set(getDirectory().map(player => player.id));
+  const ascending = category.query?.direction === 'asc';
   for (const [index, entry] of category.entries.entries()) {
     const previous = category.entries[index - 1];
     assert(directory.has(entry.playerId));
     assert(Number.isFinite(entry.value));
-    assert(!previous || previous.value >= entry.value);
+    if (previous) assert(ascending ? previous.value <= entry.value : previous.value >= entry.value);
     assert.equal(entry.rank, previous?.value === entry.value ? previous.rank : index + 1);
   }
 }
 
-test('ready categories use the approved source pair and include verifiable rankings', () => {
+test('ready categories credit their sources and include verifiable rankings', () => {
   const lists = getBuiltinCategories();
-  assert.equal(lists.length, 17);
+  assert.equal(lists.length, 19);
   assert.equal(new Set(lists.map(list => list.id)).size, lists.length);
-  assert.equal(lists.filter(c => c.source.label === 'Retrosheet').length, 13);
+  assert.equal(lists.filter(c => c.source.label === 'Retrosheet').length, 14);
+  const listSizes = new Map([
+    ['playoff-bwar-2026', 100],
+    ['lowest-whip-2020-2026', 250],
+    ['top-fwar-2020-2026', 250],
+  ]);
   for (const list of lists) {
-    assert(!list.source.urls.some(url => /statsapi\.mlb\.com|fangraphs\.com/.test(url)));
-    checkCompetitionRanks(list, list.id === 'playoff-bwar-2026' ? 100 : 500);
+    assert.equal(list.source.urls.some(url => /statsapi\.mlb\.com|fangraphs\.com/.test(url)), list.id === 'top-fwar-2020-2026');
+    checkCompetitionRanks(list, listSizes.get(list.id) ?? 500);
   }
+});
+
+test('the ready WHIP category matches the exact Retrosheet order through the cutoff', () => {
+  const list = getBuiltinCategories().find(category => category.id === 'lowest-whip-2020-2026');
+  assert(list);
+  assert.equal(list.guessFormat, undefined);
+  const fresh = generateCategory('Lowest WHIP from 2020 to 2026, minimum 150 IP');
+  assert.equal(list.validation.checkedPlayers, 590);
+  assert.equal(list.entries.at(-1)?.value, 633 / 505);
+  assert.equal(fresh.entries[250].value, 331 / 264);
+  assert.deepEqual(list.entries, fresh.entries.slice(0, 250));
+});
+
+test('the ready fWAR category uses one combined regular-season ranking per player', () => {
+  const list = getBuiltinCategories().find(category => category.id === 'top-fwar-2020-2026');
+  assert(list);
+  assert.match(list.source.label, /FanGraphs/);
+  assert.equal(list.guessFormat, undefined);
+  assert(list.entries.every(entry => entry.season === undefined));
+  assert.equal(list.validation.checkedPlayers, 3097);
+  assert.equal(list.entries.at(-1)?.value, 8.0830478);
+  assert.equal(list.entries.at(-1)?.rank, 250);
 });
 
 test('the bWAR player-season answers use published values and distinct player and season pairs', () => {

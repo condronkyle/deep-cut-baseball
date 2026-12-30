@@ -6,10 +6,12 @@ import modernPlayers from '../data/retrosheet-players.json' with { type: 'json' 
 import countLists from '../data/retrosheet-ready.json' with { type: 'json' };
 import bwarLists from '../data/retrosheet-bwar.json' with { type: 'json' };
 import playoffBwar from '../data/playoff-bwar-2026.json' with { type: 'json' };
+import lowestWhip from '../data/lowest-whip-2020-2026.json' with { type: 'json' };
+import topFwar from '../data/top-fwar-2020-2026.json' with { type: 'json' };
 import historicalPlayers from '../data/bwar-players.json' with { type: 'json' };
 
 const snapshot = statsFile as unknown as RetrosheetSnapshot;
-const readyLists = [...countLists, ...bwarLists, playoffBwar] as Category[];
+const readyLists = [...countLists, ...bwarLists, playoffBwar, lowestWhip, topFwar] as Category[];
 const spotlightIds = [
   'non-playoff-bwar-2026',
   'playoff-bwar-2026',

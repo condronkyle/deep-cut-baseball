@@ -28,5 +28,13 @@ lists.push({
 for (const list of lists) {
   if (list.entries.length !== 500) throw new Error(`The ready list ${list.id} needs 500 verified players.`);
 }
-await writeFile(dataFile('retrosheet-ready'), JSON.stringify(lists) + '\n');
-console.log(`Built ${lists.length} verified 500-player lists from Retrosheet.`);
+
+const whipPlan = parseQuery('Lowest WHIP from 2020 to 2026, minimum 150 IP', snapshot.endYear);
+const whip = rankRetrosheetCategory(whipPlan, snapshot, directory, 250);
+if (whip.entries.length !== 250) throw new Error('The ready WHIP list needs 250 verified players.');
+
+await Promise.all([
+  writeFile(dataFile('retrosheet-ready'), JSON.stringify(lists) + '\n'),
+  writeFile(dataFile('lowest-whip-2020-2026'), JSON.stringify({ ...whip, id: 'lowest-whip-2020-2026' }) + '\n'),
+]);
+console.log(`Built ${lists.length + 1} verified lists from Retrosheet.`);

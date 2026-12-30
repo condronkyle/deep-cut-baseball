@@ -107,7 +107,7 @@ function playerTotals(plan: QueryPlan, snapshot: RetrosheetSnapshot): Map<string
   return totals;
 }
 
-export function rankRetrosheetCategory(plan: QueryPlan, snapshot: RetrosheetSnapshot, directory: readonly DirectoryPlayer[]): Category {
+export function rankRetrosheetCategory(plan: QueryPlan, snapshot: RetrosheetSnapshot, directory: readonly DirectoryPlayer[], limit = 500): Category {
   const names = new Map(directory.map(player => [player.id, player.name]));
   const totals = playerTotals(plan, snapshot);
   const candidates: { playerId: string; name: string; score: Fraction }[] = [];
@@ -135,7 +135,7 @@ export function rankRetrosheetCategory(plan: QueryPlan, snapshot: RetrosheetSnap
     return a.playerId.localeCompare(b.playerId, 'en', { numeric: true });
   });
   let rank = 1;
-  const entries: Entry[] = candidates.slice(0, 500).map(({ playerId, name, score }, index) => {
+  const entries: Entry[] = candidates.slice(0, limit).map(({ playerId, name, score }, index) => {
     if (index > 0 && compare(score, candidates[index - 1].score) !== 0) rank = index + 1;
     return { playerId, name, value: Number(score.numerator) / Number(score.denominator), rank };
   });
@@ -144,8 +144,8 @@ export function rankRetrosheetCategory(plan: QueryPlan, snapshot: RetrosheetSnap
     'Retrosheet game records are summed by player, team and season. The snapshot uses completed regular seasons.',
     'Rankings use exact arithmetic. Equal values share a competition rank.',
   ];
-  if (candidates.length > 500 && compare(candidates[499].score, candidates[500].score) === 0) {
-    notes.push('The 500-player boundary splits a tie. Name and then player ID order decide which tied entries fit.');
+  if (candidates.length > limit && compare(candidates[limit - 1].score, candidates[limit].score) === 0) {
+    notes.push(`The ${limit}-player boundary splits a tie. Name and then player ID order decide which tied entries fit.`);
   }
   return {
     id: `retrosheet-${crypto.randomUUID()}`, title: plan.title, description: plan.description, entries,
