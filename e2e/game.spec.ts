@@ -131,6 +131,11 @@ for(const capacity of [2,3,4])test(`${capacity} isolated browsers complete a sha
     for(let i=1;i<capacity;i++)await joinUI(pages[i],url,`Guest ${i}`);
     await expect(pages[0].getByRole('button',{name:'Start game',exact:true})).toBeEnabled();await pages[0].getByRole('button',{name:'Start game',exact:true}).click();
     for(const page of pages)await expect(page.getByText('Game in progress',{exact:true})).toBeVisible();
+    if (capacity === 2) {
+      const board = pages[0].getByRole('region', { name: 'Top 12', exact: true });
+      await expect(board.locator('tbody tr')).toHaveCount(12);
+      await expect(board).toContainText('0 found');
+    }
     await pages[1].reload();await expect(pages[1].getByText('Game in progress',{exact:true})).toBeVisible();
     for(let turn=0;turn<10;turn++)await guessUI(pages[turn%capacity],names[turn]);
     for(const page of pages)await expect(page.getByText('Game complete',{exact:true})).toBeVisible();

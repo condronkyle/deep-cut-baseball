@@ -143,6 +143,15 @@ test('the ready bWAR category accepts separate seasons for the same player', asy
       strike: false,
     })),
   );
+
+  await page.getByText('Host controls', { exact: true }).click();
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button', { name: 'End game', exact: true }).click();
+  const results = page.getByRole('region', { name: 'Full leaderboard', exact: true });
+  for (const [entry, owner] of [[first, 'Host'], [second, 'Guest']] as const) {
+    const name = page.getByRole('cell', { name: entry.name + ' ' + entry.season, exact: true });
+    await expect(results.getByRole('row').filter({ has: name }).getByRole('cell', { name: owner, exact: true })).toBeVisible();
+  }
 });
 
 for (const category of readyCategories.filter(list => !list.guessFormat)) {
