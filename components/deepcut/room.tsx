@@ -6,7 +6,7 @@ import {
   ArrowRight, Check, Circle, Copy, Flag, Gavel, Link2, Play, Radio, RotateCcw,
   Search, Trophy, UserPlus, UsersRound, X,
 } from "lucide-react";
-import type { CategoryMeta, DirectoryPlayer, GameAction, GameResponse, Guess, PublicGame, You } from "@/lib/types";
+import type { CategoryMeta, DirectoryPlayer, GameAction, GameResponse, Guess, Player, PublicGame, You } from "@/lib/types";
 import { api, ApiError, errorMessage, requestId } from "./api";
 import { clearPendingJoin, inviteLink, readPendingJoin, readToken, rememberPendingJoin, saveJoinedToken } from "./session";
 import type { PendingJoin } from "./session";
@@ -273,6 +273,7 @@ export function RoomScreen({ roomId, initial, signedIn, onHome }: {
                 </div>
               </details>
             )}
+            {game.status === "playing" && <RankBoard game={game} />}
           </div>
           <GameLog guesses={game.guesses} />
         </div>
@@ -404,11 +405,12 @@ function Scoreboard({ game, you }: { game: PublicGame; you: You }) {
     <section className="panel scoreboard" aria-labelledby="scoreboard-heading">
       <div className="scoreboard-heading"><h2 id="scoreboard-heading">Scoreboard</h2></div>
       <ul className="score-grid" style={{ "--score-columns": game.players.length } as React.CSSProperties}>
-        {game.players.map((player) => {
+        {game.players.map((player, index) => {
           const batting = game.currentPlayerId === player.id;
           return (
             <li key={player.id} className={`score-item ${batting ? "batting" : ""} ${player.eliminated ? "eliminated" : ""}`}>
               <div className="score-player">
+                <SeatMarker seat={index + 1} />
                 <strong>{player.name}</strong>
                 {player.id === you?.playerId && <span>You</span>}
                 {player.local && <span>Local</span>}
@@ -605,6 +607,75 @@ function GuessBox({ playerName, controlsTurn, hasSeat, disabled, pending, player
   );
 }
 
+function SeatMarker({ seat }: { seat: number }) {
+  return <span className="seat-marker" data-seat={seat} aria-hidden="true" />;
+}
+
+function GuessOwner({ guess, players }: { guess: Guess; players: Player[] }) {
+  return <span className="guess-owner">
+    <SeatMarker seat={players.findIndex(player => player.id === guess.playerId) + 1} />
+    <span>{guess.playerName}</span>
+  </span>;
+}
+
+function RankBoard({ game }: { game: PublicGame }) {
+  const latestRow = useRef<HTMLTableRowElement>(null);
+  const limit = Math.min(100, game.category.count);
+  const guessesByRank = new Map<number, Guess[]>();
+  let found = 0;
+  let latest: { id: string; rank: number } | undefined;
+
+  for (const guess of game.guesses) {
+    if (guess.rank === null || guess.rank > limit) continue;
+    const tied = guessesByRank.get(guess.rank) ?? [];
+    tied.push(guess);
+    guessesByRank.set(guess.rank, tied);
+    found++;
+    latest = { id: guess.id, rank: guess.rank };
+  }
+
+  function jumpToLatest() {
+    const row = latestRow.current;
+    if (!row) return;
+    row.scrollIntoView({ block: "center", inline: "nearest" });
+    row.focus({ preventScroll: true });
+  }
+
+  return (
+    <section className="panel rank-board" aria-labelledby="rank-board-title">
+      <div className="rank-board-header">
+        <h2 id="rank-board-title">Top {number(limit)}</h2>
+        <span className="muted" role="status">{number(found)} found</span>
+        {latest && <button className="text-button rank-board-jump" type="button" onClick={jumpToLatest}>Jump to rank {number(latest.rank)}</button>}
+      </div>
+      <div className="table-wrap rank-board-scroll" role="region" aria-label="Ranked guesses" tabIndex={0}>
+        <table>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Guessed by</th></tr></thead>
+          <tbody>
+            {Array.from({ length: limit }, (_, index) => {
+              const rank = index + 1;
+              const guesses = guessesByRank.get(rank);
+              if (!guesses) return (
+                <tr key={rank} className="rank-empty">
+                  <th scope="row">{number(rank)}</th>
+                  <td colSpan={2}><span aria-hidden="true">—</span><span className="sr-only">No guess at this rank</span></td>
+                </tr>
+              );
+              return guesses.map(guess => (
+                <tr key={guess.id} tabIndex={-1} ref={guess.id === latest?.id ? latestRow : undefined}>
+                  <th scope="row">{number(rank)}</th>
+                  <td className="rank-player">{guess.name}</td>
+                  <td><GuessOwner guess={guess} players={game.players} /></td>
+                </tr>
+              ));
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 function GameLog({ guesses }: { guesses: Guess[] }) {
   return (
     <section className="panel game-log" aria-labelledby="log-title">
@@ -631,6 +702,7 @@ function Results({ game, onRematch }: { game: PublicGame; onRematch: () => void 
   const query = normalized(search);
   const winners = game.players.filter((player) => game.winnerIds.includes(player.id));
   const answers = game.answers ?? [];
+  const owners = new Map(game.guesses.filter(guess => guess.rank !== null).map(guess => [guess.guessedId, guess]));
   const playerSeason = game.category.guessFormat === "player-season";
   const label = (name: string, season?: number) => season === undefined ? name : name + " " + season;
   const visible = answers.filter((entry) => [entry.name, ...(entry.aliases ?? [])]
@@ -653,8 +725,16 @@ function Results({ game, onRematch }: { game: PublicGame; onRematch: () => void 
         </div>
         <div className="table-wrap">
           <table>
-            <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Stat</th><th scope="col">Points</th></tr></thead>
-            <tbody>{visible.map((entry) => <tr key={label(entry.playerId, entry.season)}><td>{number(entry.rank)}</td><td>{label(entry.name, entry.season)}</td><td>{number(entry.value)}</td><td className={entry.rank <= game.scoringLimit ? "positive" : "muted"}>{entry.rank <= game.scoringLimit ? number(entry.rank) : "—"}</td></tr>)}</tbody>
+            <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Stat</th><th scope="col">Points</th><th scope="col">Guessed by</th></tr></thead>
+            <tbody>{visible.map((entry) => {
+              const id = entry.season === undefined ? entry.playerId : `${entry.playerId}:${entry.season}`;
+              const guess = owners.get(id);
+              return <tr key={id}>
+                <td>{number(entry.rank)}</td><td>{label(entry.name, entry.season)}</td><td>{number(entry.value)}</td>
+                <td className={entry.rank <= game.scoringLimit ? "positive" : "muted"}>{entry.rank <= game.scoringLimit ? number(entry.rank) : "—"}</td>
+                <td>{guess ? <GuessOwner guess={guess} players={game.players} /> : <span className="muted">—</span>}</td>
+              </tr>;
+            })}</tbody>
           </table>
           {!visible.length && <p className="muted table-empty">No matching answers.</p>}
         </div>
