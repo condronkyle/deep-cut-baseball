@@ -20,7 +20,7 @@ function checkCompetitionRanks(category: Category, expectedCount = 500) {
 
 test('ready categories credit their sources and include verifiable rankings', () => {
   const lists = getBuiltinCategories();
-  assert.equal(lists.length, 20);
+  assert.equal(lists.length, 21);
   assert.equal(new Set(lists.map(list => list.id)).size, lists.length);
   assert.equal(lists.filter(c => c.source.label === 'Retrosheet').length, 14);
   const listSizes = new Map([
@@ -28,6 +28,7 @@ test('ready categories credit their sources and include verifiable rankings', ()
     ['lowest-whip-2020-2026', 250],
     ['top-fwar-2020-2026', 250],
     ['yankees-bwar-1998-2009', 270],
+    ['mariners-bwar-2019-2026', 264],
   ]);
   for (const list of lists) {
     assert.equal(list.source.urls.some(url => /statsapi\.mlb\.com|fangraphs\.com/.test(url)), list.id === 'top-fwar-2020-2026');
@@ -45,6 +46,19 @@ test('the Yankees bWAR list includes the complete 1998–2009 player pool', () =
   assert.equal(list.entries.filter(entry => entry.value === 0).length, 2);
   assert.equal(list.entries.filter(entry => entry.value < 0).length, 116);
   assert.equal(list.entries.at(-1)?.value, -3.10);
+  assert(list.entries.every(entry => entry.season === undefined && /^\d+$/.test(entry.playerId)));
+});
+
+test('the Mariners bWAR list includes the complete 2019–2026 player pool', () => {
+  const list = getBuiltinCategories().find(category => category.id === 'mariners-bwar-2019-2026');
+  assert(list);
+  assert.match(list.source.label, /Baseball-Reference/);
+  assert.equal(list.guessFormat, undefined);
+  assert.equal(list.validation.checkedPlayers, 264);
+  assert.deepEqual(list.entries.slice(0, 3).map(entry => entry.value), [25.38, 21.73, 19.63]);
+  assert.equal(list.entries.filter(entry => entry.value === 0).length, 1);
+  assert.equal(list.entries.filter(entry => entry.value < 0).length, 123);
+  assert.equal(list.entries.at(-1)?.value, -1.79);
   assert(list.entries.every(entry => entry.season === undefined && /^\d+$/.test(entry.playerId)));
 });
 
