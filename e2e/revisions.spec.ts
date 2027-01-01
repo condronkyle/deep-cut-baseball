@@ -156,9 +156,10 @@ test('the ready bWAR category accepts separate seasons for the same player', asy
 
 for (const category of readyCategories.filter(list => !list.guessFormat)) {
   test(category.title + ' scores the cutoff guess and keeps answers private', async ({ page, request }) => {
-    const cutoff = category.entries.at(-1);
+    const scoringLimit = [10, 25, 50, 100, 250, 500].findLast(limit => limit <= category.entries.length);
+    if (!scoringLimit) throw new Error('The ready category must support a scoring limit.');
+    const cutoff = category.entries.findLast(entry => entry.rank <= scoringLimit);
     if (!cutoff) throw new Error('The ready category must have a cutoff entry.');
-    const scoringLimit = category.entries.length;
     await openReadyGame(page, category.title, scoringLimit);
     await page.getByRole('combobox', { name: 'MLB player name' }).fill(cutoff.playerId);
     await page.getByRole('button', { name: 'Submit guess', exact: true }).click();
@@ -168,7 +169,7 @@ for (const category of readyCategories.filter(list => !list.guessFormat)) {
     await expect.poll(async () => (await getGame()).guesses.length).toBe(1);
     const game = await getGame();
     expect(game.category.title).toBe(category.title);
-    expect(game.category.count).toBe(scoringLimit);
+    expect(game.category.count).toBe(category.entries.length);
     expect(game.scoringLimit).toBe(scoringLimit);
     expect(game.answers).toBeUndefined();
     const { value, points, strike } = game.guesses[0];

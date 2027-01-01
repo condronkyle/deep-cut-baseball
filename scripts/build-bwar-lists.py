@@ -16,6 +16,7 @@ from pathlib import Path
 YEAR = 2026
 LIMIT = 500
 PLAYOFF_LIMIT = 100
+YANKEES_YEARS = range(1998, 2010)
 BREF = "https://www.baseball-reference.com/"
 LAHMAN = "https://sabr.org/lahman-database/"
 LAHMAN_LICENSE = "https://creativecommons.org/licenses/by-sa/3.0/"
@@ -110,7 +111,11 @@ def rank_entries(values, people, seasonal=False, limit=LIMIT):
                 (0, int(identifier)) if identifier.isdecimal() else (1, identifier))
 
     ranking = sorted(values.items(), key=sort_key)
-    checked(len(ranking) > limit, f"Not enough candidates to prove a top-{limit} cutoff")
+    if limit is None:
+        checked(bool(ranking), "The verified player pool is empty")
+        limit = len(ranking)
+    else:
+        checked(len(ranking) > limit, f"Not enough candidates to prove a top-{limit} cutoff")
     result = []
     previous = None
     for index, (key, score) in enumerate(ranking[:limit], 1):
@@ -129,7 +134,7 @@ def rank_entries(values, people, seasonal=False, limit=LIMIT):
     cutoff = {
         "scoreCents": cutoff_score,
         "rank": result[-1]["rank"],
-        "firstExcludedCents": ranking[limit][1],
+        "firstExcludedCents": ranking[limit][1] if limit < len(ranking) else None,
         "tiesAtCutoff": sum(score == cutoff_score for _, score in ranking),
         "selectedTies": sum(score == cutoff_score for _, score in ranking[:limit]),
     }
@@ -341,6 +346,61 @@ def postseason_team_war(modern, archive):
     return candidates, checks
 
 
+def yankees_team_war(batting, pitching, archives, retro_to_bref):
+    scores = Counter()
+    appearances = set()
+    playing_time = defaultdict(Counter)
+    stint_counts = Counter()
+    unpublished = Counter()
+    roles = [("batting", batting, "PA", "b_pa"), ("pitching", pitching, "IPouts", "p_ipouts")]
+
+    for role, source, bref_field, _ in roles:
+        stints = set()
+        for row in rows(source):
+            year = int(row["year_ID"])
+            if row["team_ID"] != "NYY" or year not in YANKEES_YEARS:
+                continue
+            player = row["player_ID"]
+            stint = (year, player, row["stint_ID"])
+            checked(stint not in stints and row["lg_ID"] == "AL", f"Invalid Yankees {role} stint in {year}")
+            stints.add(stint)
+            appearances.add((year, player))
+            time = stat(row[bref_field])
+            playing_time[role, year][player] += time
+            war = hundredths(row["WAR"])
+            if war is None:
+                checked(time == 0, f"Unpublished Yankees {role} WAR with playing time in {year}")
+                unpublished[role] += 1
+            else:
+                scores[player] += war
+        stint_counts[role] = len(stints)
+
+    years = {}
+    for year in YANKEES_YEARS:
+        archive = archives / f"{year}csvs.zip"
+        players = set()
+        summary = {"source": fingerprint(archive)}
+        for role, _, bref_field, retro_field in roles:
+            totals = Counter()
+            for row in archive_rows(archive, year, role):
+                if row["gametype"] not in REGULAR_TYPES or row["stattype"] != "value" or current_team(row["team"]) != "NYY":
+                    continue
+                player = retro_to_bref.get(row["id"])
+                checked(player is not None, f"Unmapped Yankees player in {year} Retrosheet {role}")
+                players.add(player)
+                totals[player] += stat(row[retro_field])
+            checked(+totals == +playing_time[role, year], f"Yankees {bref_field} differs by player in {year}")
+            summary[bref_field] = sum(totals.values())
+        checked(bool(players) and players == {player for season, player in appearances if season == year},
+                f"Yankees player pool does not match Retrosheet in {year}")
+        years[year] = {**summary, "players": len(players)}
+
+    checked(set(scores) == {player for _, player in appearances}, "A Yankees player has no published WAR total")
+    checked(10 <= len(scores) <= LIMIT, "The Yankees pool does not fit the ready category")
+    return scores, {"playerSeasons": len(appearances), "stints": stint_counts, "unpublishedZeroPlayingTime": unpublished,
+                    "years": years}
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for name in ("war-batting", "war-pitching", "lahman-batting", "lahman-people",
@@ -372,6 +432,9 @@ def main():
     team_entries, team_cutoff = rank_entries(nonplayoff, people)
     playoff_entries, playoff_cutoff = rank_entries(playoff, people, limit=PLAYOFF_LIMIT)
     season_entries, season_cutoff = rank_entries(combined, people, seasonal=True)
+    yankees, yankees_checks = yankees_team_war(args.war_batting, args.war_pitching, args.retrosheet_dir, retro_to_bref)
+    yankees_entries, yankees_cutoff = rank_entries(yankees, people, limit=None)
+    checked(all(entry["playerId"].isdecimal() for entry in yankees_entries), "Missing MLB ID in Yankees category")
     career_coverage = (
         f"SABR Lahman (CC BY-SA 3.0) supplies 1871–{first_year - 1} regular-season HR. "
         f"Retrosheet supplies {first_year}–{YEAR} HR. Included leagues match the WAR export."
@@ -401,6 +464,12 @@ def main():
                   "Only WAR values published in the exports contribute to a score.",
                   "Equal values share a rank. Cutoff ties favor recent years, then name and player ID."],
                  season_entries, guessFormat="player-season"),
+        category("yankees-bwar-1998-2009", "Yankees bWAR, 1998–2009",
+                 f"All {len(yankees)} Yankees ranked by combined batting and pitching Baseball-Reference WAR "
+                 "earned with New York in the 1998–2009 regular seasons.",
+                 "Baseball-Reference bWAR and Retrosheet", base_urls + [RETROSHEET, CHADWICK], args.war_as_of,
+                 len(yankees), [war_stints, "Verified Yankees player identities, plate appearances and pitching outs "
+                 "against Retrosheet for all 12 seasons. Equal values share a competition rank."], yankees_entries),
     ]
     cutoff_score = playoff_cutoff["scoreCents"] / 100
     playoff_tie = (f"The cutoff is {cutoff_score:.2f} bWAR. "
@@ -431,6 +500,7 @@ def main():
         "nonPlayoff": {"candidates": len(nonplayoff), **postseason_checks["nonPlayoff"], "cutoff": team_cutoff},
         "playoff": {"candidates": len(playoff), **postseason_checks["playoff"], "cutoff": playoff_cutoff},
         "playerSeason": {"candidates": len(combined), "cutoff": season_cutoff},
+        "yankees1998To2009": {"candidates": len(yankees), **yankees_checks, "cutoff": yankees_cutoff},
         "directory": {"players": len(directory),
                       "fallbackIDs": sum(not person["id"].isdecimal() for person in directory)},
     }

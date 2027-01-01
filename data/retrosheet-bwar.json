@@ -9583,5 +9583,1652 @@
       }
     ],
     "guessFormat": "player-season"
+  },
+  {
+    "id": "yankees-bwar-1998-2009",
+    "title": "Yankees bWAR, 1998–2009",
+    "description": "All 270 Yankees ranked by combined batting and pitching Baseball-Reference WAR earned with New York in the 1998–2009 regular seasons.",
+    "source": {
+      "label": "Baseball-Reference bWAR and Retrosheet",
+      "urls": [
+        "https://www.baseball-reference.com/data/war_daily_bat.txt",
+        "https://www.baseball-reference.com/data/war_daily_pitch.txt",
+        "https://www.baseball-reference.com/about/war_explained.shtml",
+        "https://www.baseball-reference.com/about/war_explained_comparison.shtml",
+        "https://www.retrosheet.org/downloads/csvdownloads.html",
+        "https://github.com/chadwickbureau/register"
+      ],
+      "asOf": "2026-11-06"
+    },
+    "validation": {
+      "status": "verified",
+      "checkedPlayers": 270,
+      "notes": [
+        "Baseball-Reference WAR export dated 2026-11-06. Values use published stint hundredths.",
+        "Verified Yankees player identities, plate appearances and pitching outs against Retrosheet for all 12 seasons. Equal values share a competition rank."
+      ]
+    },
+    "entries": [
+      {
+        "playerId": "116539",
+        "name": "Derek Jeter",
+        "value": 59.59,
+        "rank": 1
+      },
+      {
+        "playerId": "121347",
+        "name": "Alex Rodriguez",
+        "value": 41.77,
+        "rank": 2
+      },
+      {
+        "playerId": "120691",
+        "name": "Jorge Posada",
+        "value": 41.44,
+        "rank": 3
+      },
+      {
+        "playerId": "121250",
+        "name": "Mariano Rivera",
+        "value": 39.34,
+        "rank": 4
+      },
+      {
+        "playerId": "119608",
+        "name": "Mike Mussina",
+        "value": 35.05,
+        "rank": 5
+      },
+      {
+        "playerId": "120485",
+        "name": "Andy Pettitte",
+        "value": 27.23,
+        "rank": 6
+      },
+      {
+        "playerId": "124288",
+        "name": "Bernie Williams",
+        "value": 25.61,
+        "rank": 7
+      },
+      {
+        "playerId": "114739",
+        "name": "Jason Giambi",
+        "value": 22.0,
+        "rank": 8
+      },
+      {
+        "playerId": "112388",
+        "name": "Roger Clemens",
+        "value": 21.12,
+        "rank": 9
+      },
+      {
+        "playerId": "425686",
+        "name": "Hideki Matsui",
+        "value": 20.44,
+        "rank": 10
+      },
+      {
+        "playerId": "133340",
+        "name": "Orlando Hernández",
+        "value": 18.76,
+        "rank": 11
+      },
+      {
+        "playerId": "429664",
+        "name": "Robinson Canó",
+        "value": 15.4,
+        "rank": 12
+      },
+      {
+        "playerId": "113028",
+        "name": "Johnny Damon",
+        "value": 14.44,
+        "rank": 13
+      },
+      {
+        "playerId": "425426",
+        "name": "Chien-Ming Wang",
+        "value": 13.78,
+        "rank": 14
+      },
+      {
+        "playerId": "124071",
+        "name": "David Wells",
+        "value": 12.79,
+        "rank": 15
+      },
+      {
+        "playerId": "120028",
+        "name": "Paul O'Neill",
+        "value": 10.43,
+        "rank": 16
+      },
+      {
+        "playerId": "150093",
+        "name": "Alfonso Soriano",
+        "value": 9.72,
+        "rank": 17
+      },
+      {
+        "playerId": "118362",
+        "name": "Tino Martinez",
+        "value": 9.45,
+        "rank": 18
+      },
+      {
+        "playerId": "118947",
+        "name": "Ramiro Mendoza",
+        "value": 9.3,
+        "rank": 19
+      },
+      {
+        "playerId": "122111",
+        "name": "Gary Sheffield",
+        "value": 8.73,
+        "rank": 20
+      },
+      {
+        "playerId": "111515",
+        "name": "Scott Brosius",
+        "value": 8.3,
+        "rank": 21
+      },
+      {
+        "playerId": "112552",
+        "name": "David Cone",
+        "value": 8.06,
+        "rank": 22
+      },
+      {
+        "playerId": "117197",
+        "name": "Chuck Knoblauch",
+        "value": 7.48,
+        "rank": 23
+      },
+      {
+        "playerId": "116615",
+        "name": "Randy Johnson",
+        "value": 7.36,
+        "rank": 24
+      },
+      {
+        "playerId": "110029",
+        "name": "Bobby Abreu",
+        "value": 6.98,
+        "rank": 25
+      },
+      {
+        "playerId": "114971",
+        "name": "Tom Gordon",
+        "value": 6.97,
+        "rank": 26
+      },
+      {
+        "playerId": "501955",
+        "name": "Joba Chamberlain",
+        "value": 6.22,
+        "rank": 27
+      },
+      {
+        "playerId": "282332",
+        "name": "CC Sabathia",
+        "value": 6.2,
+        "rank": 28
+      },
+      {
+        "playerId": "122681",
+        "name": "Mike Stanton",
+        "value": 6.02,
+        "rank": 29
+      },
+      {
+        "playerId": "466320",
+        "name": "Melky Cabrera",
+        "value": 5.67,
+        "rank": 30
+      },
+      {
+        "playerId": "123697",
+        "name": "Robin Ventura",
+        "value": 5.45,
+        "rank": 31
+      },
+      {
+        "playerId": "407893",
+        "name": "Mark Teixeira",
+        "value": 5.27,
+        "rank": 32
+      },
+      {
+        "playerId": "116400",
+        "name": "Hideki Irabu",
+        "value": 4.65,
+        "rank": 33
+      },
+      {
+        "playerId": "150359",
+        "name": "A.J. Burnett",
+        "value": 4.45,
+        "rank": 34
+      },
+      {
+        "playerId": "133341",
+        "name": "Shane Spencer",
+        "value": 3.94,
+        "rank": 35
+      },
+      {
+        "playerId": "116798",
+        "name": "David Justice",
+        "value": 3.7,
+        "rank": 36
+      },
+      {
+        "playerId": "458731",
+        "name": "Brett Gardner",
+        "value": 3.52,
+        "rank": 37
+      },
+      {
+        "playerId": "430663",
+        "name": "Brian Bruney",
+        "value": 3.51,
+        "rank": 38
+      },
+      {
+        "playerId": "119704",
+        "name": "Jeff Nelson",
+        "value": 3.37,
+        "rank": 39
+      },
+      {
+        "playerId": "461833",
+        "name": "Phil Hughes",
+        "value": 3.25,
+        "rank": 40
+      },
+      {
+        "playerId": "112963",
+        "name": "Chad Curtis",
+        "value": 3.18,
+        "rank": 41
+      },
+      {
+        "playerId": "276376",
+        "name": "Nick Johnson",
+        "value": 3.1,
+        "rank": 42
+      },
+      {
+        "playerId": "469686",
+        "name": "Alfredo Aceves",
+        "value": 3.02,
+        "rank": 43
+      },
+      {
+        "playerId": "117758",
+        "name": "Jon Lieber",
+        "value": 2.85,
+        "rank": 44
+      },
+      {
+        "playerId": "429984",
+        "name": "Scott Proctor",
+        "value": 2.79,
+        "rank": 45
+      },
+      {
+        "playerId": "134320",
+        "name": "Javier Vázquez",
+        "value": 2.61,
+        "rank": 46
+      },
+      {
+        "playerId": "116853",
+        "name": "Steve Karsay",
+        "value": 2.52,
+        "rank": 47
+      },
+      {
+        "playerId": "111554",
+        "name": "Kevin Brown",
+        "value": 2.4,
+        "rank": 48
+      },
+      {
+        "playerId": "122864",
+        "name": "Darryl Strawberry",
+        "value": 2.29,
+        "rank": 49
+      },
+      {
+        "playerId": "276336",
+        "name": "Shawn Chacón",
+        "value": 2.2,
+        "rank": 50
+      },
+      {
+        "playerId": "150404",
+        "name": "Ted Lilly",
+        "value": 2.11,
+        "rank": 51
+      },
+      {
+        "playerId": "119247",
+        "name": "Raúl Mondesí",
+        "value": 2.07,
+        "rank": 52
+      },
+      {
+        "playerId": "430897",
+        "name": "Nick Swisher",
+        "value": 1.97,
+        "rank": 53
+      },
+      {
+        "playerId": "122332",
+        "name": "Aaron Small",
+        "value": 1.96,
+        "rank": 54
+      },
+      {
+        "playerId": "111867",
+        "name": "Miguel Cairo",
+        "value": 1.95,
+        "rank": 55
+      },
+      {
+        "playerId": "425747",
+        "name": "José Contreras",
+        "value": 1.9,
+        "rank": 56
+      },
+      {
+        "playerId": "119624",
+        "name": "Mike Myers",
+        "value": 1.69,
+        "rank": 57
+      },
+      {
+        "playerId": "124605",
+        "name": "Jaret Wright",
+        "value": 1.64,
+        "rank": 58
+      },
+      {
+        "playerId": "150035",
+        "name": "Kyle Farnsworth",
+        "value": 1.55,
+        "rank": 59
+      },
+      {
+        "playerId": "115391",
+        "name": "Chris Hammond",
+        "value": 1.52,
+        "rank": 60
+      },
+      {
+        "playerId": "115169",
+        "name": "Jason Grimsley",
+        "value": 1.44,
+        "rank": 61
+      },
+      {
+        "playerId": "111213",
+        "name": "Aaron Boone",
+        "value": 1.41,
+        "rank": 62
+      },
+      {
+        "playerId": "115935",
+        "name": "Glenallen Hill",
+        "value": 1.38,
+        "rank": 63
+      },
+      {
+        "playerId": "137006",
+        "name": "Doug Mientkiewicz",
+        "value": 1.36,
+        "rank": 64
+      },
+      {
+        "playerId": "124185",
+        "name": "Rondell White",
+        "value": 1.36,
+        "rank": 64
+      },
+      {
+        "playerId": "117863",
+        "name": "Kenny Lofton",
+        "value": 1.35,
+        "rank": 66
+      },
+      {
+        "playerId": "133342",
+        "name": "Ricky Ledée",
+        "value": 1.31,
+        "rank": 67
+      },
+      {
+        "playerId": "114947",
+        "name": "Dwight Gooden",
+        "value": 1.28,
+        "rank": 68
+      },
+      {
+        "playerId": "429985",
+        "name": "Chad Gaudin",
+        "value": 1.21,
+        "rank": 69
+      },
+      {
+        "playerId": "213711",
+        "name": "Jeff Weaver",
+        "value": 1.2,
+        "rank": 70
+      },
+      {
+        "playerId": "407842",
+        "name": "José Veras",
+        "value": 1.17,
+        "rank": 71
+      },
+      {
+        "playerId": "113099",
+        "name": "Chili Davis",
+        "value": 1.16,
+        "rank": 72
+      },
+      {
+        "playerId": "117841",
+        "name": "Graeme Lloyd",
+        "value": 1.12,
+        "rank": 73
+      },
+      {
+        "playerId": "150040",
+        "name": "José Molina",
+        "value": 1.07,
+        "rank": 74
+      },
+      {
+        "playerId": "457435",
+        "name": "Phil Coke",
+        "value": 1.03,
+        "rank": 75
+      },
+      {
+        "playerId": "294558",
+        "name": "Xavier Nady",
+        "value": 0.95,
+        "rank": 76
+      },
+      {
+        "playerId": "116100",
+        "name": "Darren Holmes",
+        "value": 0.92,
+        "rank": 77
+      },
+      {
+        "playerId": "120891",
+        "name": "Tim Raines",
+        "value": 0.86,
+        "rank": 78
+      },
+      {
+        "playerId": "120107",
+        "name": "Antonio Osuna",
+        "value": 0.84,
+        "rank": 79
+      },
+      {
+        "playerId": "123982",
+        "name": "Allen Watson",
+        "value": 0.8,
+        "rank": 80
+      },
+      {
+        "playerId": "434480",
+        "name": "Darrell Rasner",
+        "value": 0.75,
+        "rank": 81
+      },
+      {
+        "playerId": "502085",
+        "name": "David Robertson",
+        "value": 0.74,
+        "rank": 82
+      },
+      {
+        "playerId": "111145",
+        "name": "Brian Boehringer",
+        "value": 0.73,
+        "rank": 83
+      },
+      {
+        "playerId": "329092",
+        "name": "Randy Choate",
+        "value": 0.71,
+        "rank": 84
+      },
+      {
+        "playerId": "150430",
+        "name": "Luis Vizcaíno",
+        "value": 0.68,
+        "rank": 85
+      },
+      {
+        "playerId": "123725",
+        "name": "Ron Villone",
+        "value": 0.68,
+        "rank": 85
+      },
+      {
+        "playerId": "407487",
+        "name": "Juan Rivera",
+        "value": 0.61,
+        "rank": 87
+      },
+      {
+        "playerId": "122915",
+        "name": "Tanyon Sturtze",
+        "value": 0.61,
+        "rank": 87
+      },
+      {
+        "playerId": "150020",
+        "name": "Jerry Hairston",
+        "value": 0.6,
+        "rank": 89
+      },
+      {
+        "playerId": "119665",
+        "name": "Dan Naulty",
+        "value": 0.58,
+        "rank": 90
+      },
+      {
+        "playerId": "120824",
+        "name": "Paul Quantrill",
+        "value": 0.57,
+        "rank": 91
+      },
+      {
+        "playerId": "111792",
+        "name": "Homer Bush",
+        "value": 0.56,
+        "rank": 92
+      },
+      {
+        "playerId": "119976",
+        "name": "John Olerud",
+        "value": 0.55,
+        "rank": 93
+      },
+      {
+        "playerId": "445224",
+        "name": "Matt Smith",
+        "value": 0.53,
+        "rank": 94
+      },
+      {
+        "playerId": "117756",
+        "name": "Cory Lidle",
+        "value": 0.52,
+        "rank": 95
+      },
+      {
+        "playerId": "435500",
+        "name": "Dan Giese",
+        "value": 0.5,
+        "rank": 96
+      },
+      {
+        "playerId": "408224",
+        "name": "Aaron Guiel",
+        "value": 0.47,
+        "rank": 97
+      },
+      {
+        "playerId": "465041",
+        "name": "Francisco Cervelli",
+        "value": 0.46,
+        "rank": 98
+      },
+      {
+        "playerId": "407797",
+        "name": "Nick Green",
+        "value": 0.45,
+        "rank": 99
+      },
+      {
+        "playerId": "425428",
+        "name": "Jorge De Paula",
+        "value": 0.44,
+        "rank": 100
+      },
+      {
+        "playerId": "425429",
+        "name": "Andy Phillips",
+        "value": 0.36,
+        "rank": 101
+      },
+      {
+        "playerId": "123639",
+        "name": "John Vander Wal",
+        "value": 0.36,
+        "rank": 101
+      },
+      {
+        "playerId": "123690",
+        "name": "Randy Velarde",
+        "value": 0.36,
+        "rank": 101
+      },
+      {
+        "playerId": "114833",
+        "name": "Joe Girardi",
+        "value": 0.35,
+        "rank": 104
+      },
+      {
+        "playerId": "461904",
+        "name": "Chris Britton",
+        "value": 0.34,
+        "rank": 105
+      },
+      {
+        "playerId": "407905",
+        "name": "Félix Escalona",
+        "value": 0.33,
+        "rank": 106
+      },
+      {
+        "playerId": "134321",
+        "name": "Carl Pavano",
+        "value": 0.31,
+        "rank": 107
+      },
+      {
+        "playerId": "121353",
+        "name": "Félix Rodríguez",
+        "value": 0.31,
+        "rank": 107
+      },
+      {
+        "playerId": "121099",
+        "name": "Alberto Reyes",
+        "value": 0.3,
+        "rank": 109
+      },
+      {
+        "playerId": "114588",
+        "name": "Karim García",
+        "value": 0.27,
+        "rank": 110
+      },
+      {
+        "playerId": "119673",
+        "name": "Denny Neagle",
+        "value": 0.26,
+        "rank": 111
+      },
+      {
+        "playerId": "506673",
+        "name": "Juan Miranda",
+        "value": 0.26,
+        "rank": 111
+      },
+      {
+        "playerId": "110179",
+        "name": "Carlos Almánzar",
+        "value": 0.25,
+        "rank": 113
+      },
+      {
+        "playerId": "115183",
+        "name": "Buddy Groom",
+        "value": 0.24,
+        "rank": 114
+      },
+      {
+        "playerId": "123743",
+        "name": "José Vizcaíno",
+        "value": 0.24,
+        "rank": 114
+      },
+      {
+        "playerId": "433677",
+        "name": "Juan Padilla",
+        "value": 0.23,
+        "rank": 116
+      },
+      {
+        "playerId": "112316",
+        "name": "Tony Clark",
+        "value": 0.23,
+        "rank": 116
+      },
+      {
+        "playerId": "124498",
+        "name": "Mark Wohlers",
+        "value": 0.22,
+        "rank": 118
+      },
+      {
+        "playerId": "150090",
+        "name": "D'Angelo Jimenez",
+        "value": 0.21,
+        "rank": 119
+      },
+      {
+        "playerId": "453343",
+        "name": "Mark Melancon",
+        "value": 0.21,
+        "rank": 119
+      },
+      {
+        "playerId": "123327",
+        "name": "Mike Thurman",
+        "value": 0.2,
+        "rank": 121
+      },
+      {
+        "playerId": "115803",
+        "name": "Félix Heredia",
+        "value": 0.19,
+        "rank": 122
+      },
+      {
+        "playerId": "113875",
+        "name": "Todd Erdos",
+        "value": 0.19,
+        "rank": 122
+      },
+      {
+        "playerId": "110859",
+        "name": "Armando Benítez",
+        "value": 0.18,
+        "rank": 124
+      },
+      {
+        "playerId": "407799",
+        "name": "Brandon Claussen",
+        "value": 0.18,
+        "rank": 124
+      },
+      {
+        "playerId": "456436",
+        "name": "Kevin Reese",
+        "value": 0.18,
+        "rank": 124
+      },
+      {
+        "playerId": "117652",
+        "name": "Al Leiter",
+        "value": 0.17,
+        "rank": 127
+      },
+      {
+        "playerId": "124234",
+        "name": "Chris Widger",
+        "value": 0.17,
+        "rank": 127
+      },
+      {
+        "playerId": "111636",
+        "name": "Jim Bruske",
+        "value": 0.16,
+        "rank": 129
+      },
+      {
+        "playerId": "123302",
+        "name": "Ryan Thompson",
+        "value": 0.15,
+        "rank": 130
+      },
+      {
+        "playerId": "150097",
+        "name": "Ed Yarnall",
+        "value": 0.14,
+        "rank": 131
+      },
+      {
+        "playerId": "453911",
+        "name": "Kevin Thompson",
+        "value": 0.14,
+        "rank": 131
+      },
+      {
+        "playerId": "117526",
+        "name": "Chris Latham",
+        "value": 0.13,
+        "rank": 133
+      },
+      {
+        "playerId": "469735",
+        "name": "Edwar Ramírez",
+        "value": 0.13,
+        "rank": 133
+      },
+      {
+        "playerId": "406324",
+        "name": "Adrián Hernández",
+        "value": 0.12,
+        "rank": 135
+      },
+      {
+        "playerId": "452293",
+        "name": "Jonathan Albaladejo",
+        "value": 0.11,
+        "rank": 136
+      },
+      {
+        "playerId": "124343",
+        "name": "Todd Williams",
+        "value": 0.11,
+        "rank": 136
+      },
+      {
+        "playerId": "111962",
+        "name": "José Canseco",
+        "value": 0.08,
+        "rank": 138
+      },
+      {
+        "playerId": "123387",
+        "name": "Brett Tomko",
+        "value": 0.06,
+        "rank": 139
+      },
+      {
+        "playerId": "136780",
+        "name": "Mike Lowell",
+        "value": 0.06,
+        "rank": 139
+      },
+      {
+        "playerId": "425900",
+        "name": "Dioner Navarro",
+        "value": 0.05,
+        "rank": 141
+      },
+      {
+        "playerId": "114208",
+        "name": "John Flaherty",
+        "value": 0.05,
+        "rank": 141
+      },
+      {
+        "playerId": "430564",
+        "name": "Sam Marsonek",
+        "value": 0.05,
+        "rank": 141
+      },
+      {
+        "playerId": "430686",
+        "name": "Freddy Guzmán",
+        "value": 0.03,
+        "rank": 144
+      },
+      {
+        "playerId": "346869",
+        "name": "Josh Towers",
+        "value": 0.03,
+        "rank": 144
+      },
+      {
+        "playerId": "407801",
+        "name": "Marcus Thames",
+        "value": 0.03,
+        "rank": 144
+      },
+      {
+        "playerId": "150224",
+        "name": "Chad Moeller",
+        "value": 0.02,
+        "rank": 147
+      },
+      {
+        "playerId": "150089",
+        "name": "Michel Hernández",
+        "value": 0.02,
+        "rank": 147
+      },
+      {
+        "playerId": "119023",
+        "name": "Dan Miceli",
+        "value": 0.01,
+        "rank": 149
+      },
+      {
+        "playerId": "150092",
+        "name": "Donzell McDonald",
+        "value": 0.01,
+        "rank": 149
+      },
+      {
+        "playerId": "400134",
+        "name": "Eric Hinske",
+        "value": 0.01,
+        "rank": 149
+      },
+      {
+        "playerId": "458008",
+        "name": "Humberto Sánchez",
+        "value": 0.01,
+        "rank": 149
+      },
+      {
+        "playerId": "120766",
+        "name": "Curtis Pride",
+        "value": 0.0,
+        "rank": 153
+      },
+      {
+        "playerId": "461325",
+        "name": "Tyler Clippard",
+        "value": 0.0,
+        "rank": 153
+      },
+      {
+        "playerId": "113911",
+        "name": "Bobby Estalella",
+        "value": -0.01,
+        "rank": 155
+      },
+      {
+        "playerId": "450363",
+        "name": "Bronson Sardinha",
+        "value": -0.01,
+        "rank": 155
+      },
+      {
+        "playerId": "285068",
+        "name": "Cody Ransom",
+        "value": -0.01,
+        "rank": 155
+      },
+      {
+        "playerId": "136663",
+        "name": "Fernando Seguignol",
+        "value": -0.01,
+        "rank": 155
+      },
+      {
+        "playerId": "110840",
+        "name": "Mark Bellhorn",
+        "value": -0.01,
+        "rank": 155
+      },
+      {
+        "playerId": "445197",
+        "name": "Mike Dunn",
+        "value": -0.01,
+        "rank": 155
+      },
+      {
+        "playerId": "113234",
+        "name": "Wilson Delgado",
+        "value": -0.01,
+        "rank": 155
+      },
+      {
+        "playerId": "462375",
+        "name": "Andy Cannizaro",
+        "value": -0.02,
+        "rank": 162
+      },
+      {
+        "playerId": "431150",
+        "name": "Chris Basak",
+        "value": -0.02,
+        "rank": 162
+      },
+      {
+        "playerId": "111369",
+        "name": "Darren Bragg",
+        "value": -0.02,
+        "rank": 162
+      },
+      {
+        "playerId": "425427",
+        "name": "Jason Anderson",
+        "value": -0.02,
+        "rank": 162
+      },
+      {
+        "playerId": "116603",
+        "name": "Lance Johnson",
+        "value": -0.02,
+        "rank": 162
+      },
+      {
+        "playerId": "114113",
+        "name": "Mike Figga",
+        "value": -0.02,
+        "rank": 162
+      },
+      {
+        "playerId": "456499",
+        "name": "Scott Patterson",
+        "value": -0.02,
+        "rank": 162
+      },
+      {
+        "playerId": "455167",
+        "name": "Shelley Duncan",
+        "value": -0.02,
+        "rank": 162
+      },
+      {
+        "playerId": "276374",
+        "name": "Craig Dingman",
+        "value": -0.04,
+        "rank": 170
+      },
+      {
+        "playerId": "150088",
+        "name": "Darrell Einertson",
+        "value": -0.04,
+        "rank": 170
+      },
+      {
+        "playerId": "118259",
+        "name": "Jeff Manto",
+        "value": -0.04,
+        "rank": 170
+      },
+      {
+        "playerId": "115629",
+        "name": "LaTroy Hawkins",
+        "value": -0.04,
+        "rank": 170
+      },
+      {
+        "playerId": "346867",
+        "name": "Scott Seabol",
+        "value": -0.04,
+        "rank": 170
+      },
+      {
+        "playerId": "408214",
+        "name": "Drew Henson",
+        "value": -0.05,
+        "rank": 175
+      },
+      {
+        "playerId": "110312",
+        "name": "Alex Arias",
+        "value": -0.06,
+        "rank": 176
+      },
+      {
+        "playerId": "400092",
+        "name": "Bret Prinz",
+        "value": -0.06,
+        "rank": 176
+      },
+      {
+        "playerId": "133420",
+        "name": "Charles Gipson",
+        "value": -0.07,
+        "rank": 178
+      },
+      {
+        "playerId": "111244",
+        "name": "Joe Borowski",
+        "value": -0.07,
+        "rank": 178
+      },
+      {
+        "playerId": "430676",
+        "name": "Mike Vento",
+        "value": -0.08,
+        "rank": 180
+      },
+      {
+        "playerId": "451657",
+        "name": "Chase Wright",
+        "value": -0.09,
+        "rank": 181
+      },
+      {
+        "playerId": "120658",
+        "name": "Luis Polonia",
+        "value": -0.09,
+        "rank": 181
+      },
+      {
+        "playerId": "123438",
+        "name": "Bubba Trammell",
+        "value": -0.1,
+        "rank": 183
+      },
+      {
+        "playerId": "451774",
+        "name": "Matt DeSalvo",
+        "value": -0.11,
+        "rank": 184
+      },
+      {
+        "playerId": "136420",
+        "name": "Ryan Bradley",
+        "value": -0.12,
+        "rank": 185
+      },
+      {
+        "playerId": "453178",
+        "name": "Ian Kennedy",
+        "value": -0.13,
+        "rank": 186
+      },
+      {
+        "playerId": "113240",
+        "name": "David Dellucci",
+        "value": -0.14,
+        "rank": 187
+      },
+      {
+        "playerId": "124482",
+        "name": "Jay Witasick",
+        "value": -0.14,
+        "rank": 187
+      },
+      {
+        "playerId": "119809",
+        "name": "C.J. Nitkowski",
+        "value": -0.15,
+        "rank": 189
+      },
+      {
+        "playerId": "123510",
+        "name": "Chris Turner",
+        "value": -0.15,
+        "rank": 189
+      },
+      {
+        "playerId": "455369",
+        "name": "Ramiro Peña",
+        "value": -0.15,
+        "rank": 189
+      },
+      {
+        "playerId": "455755",
+        "name": "Chris Stewart",
+        "value": -0.16,
+        "rank": 192
+      },
+      {
+        "playerId": "122027",
+        "name": "Richie Sexson",
+        "value": -0.16,
+        "rank": 192
+      },
+      {
+        "playerId": "116641",
+        "name": "Russ Johnson",
+        "value": -0.16,
+        "rank": 192
+      },
+      {
+        "playerId": "120415",
+        "name": "Robert Pérez",
+        "value": -0.17,
+        "rank": 195
+      },
+      {
+        "playerId": "150083",
+        "name": "Clay Bellinger",
+        "value": -0.18,
+        "rank": 196
+      },
+      {
+        "playerId": "114325",
+        "name": "Tony Fossas",
+        "value": -0.19,
+        "rank": 197
+      },
+      {
+        "playerId": "444371",
+        "name": "Jeff Karstens",
+        "value": -0.2,
+        "rank": 198
+      },
+      {
+        "playerId": "122803",
+        "name": "Kelly Stinnett",
+        "value": -0.2,
+        "rank": 198
+      },
+      {
+        "playerId": "136585",
+        "name": "Jay Tessmer",
+        "value": -0.21,
+        "rank": 200
+      },
+      {
+        "playerId": "451629",
+        "name": "Justin Christian",
+        "value": -0.21,
+        "rank": 200
+      },
+      {
+        "playerId": "136421",
+        "name": "Ben Ford",
+        "value": -0.22,
+        "rank": 202
+      },
+      {
+        "playerId": "121357",
+        "name": "Henry Rodríguez",
+        "value": -0.22,
+        "rank": 202
+      },
+      {
+        "playerId": "330892",
+        "name": "Kris Wilson",
+        "value": -0.22,
+        "rank": 202
+      },
+      {
+        "playerId": "407896",
+        "name": "Billy Traber",
+        "value": -0.23,
+        "rank": 205
+      },
+      {
+        "playerId": "433517",
+        "name": "Brad Halsey",
+        "value": -0.23,
+        "rank": 205
+      },
+      {
+        "playerId": "430841",
+        "name": "Colter Bean",
+        "value": -0.24,
+        "rank": 207
+      },
+      {
+        "playerId": "408211",
+        "name": "Kevin Cash",
+        "value": -0.24,
+        "rank": 207
+      },
+      {
+        "playerId": "119987",
+        "name": "Joe Oliver",
+        "value": -0.27,
+        "rank": 209
+      },
+      {
+        "playerId": "114031",
+        "name": "Sal Fasano",
+        "value": -0.27,
+        "rank": 209
+      },
+      {
+        "playerId": "116768",
+        "name": "Félix José",
+        "value": -0.28,
+        "rank": 211
+      },
+      {
+        "playerId": "407093",
+        "name": "Brett Jodie",
+        "value": -0.29,
+        "rank": 212
+      },
+      {
+        "playerId": "150409",
+        "name": "Christian Parker",
+        "value": -0.3,
+        "rank": 213
+      },
+      {
+        "playerId": "134162",
+        "name": "Travis Lee",
+        "value": -0.3,
+        "rank": 213
+      },
+      {
+        "playerId": "120085",
+        "name": "Donovan Osborne",
+        "value": -0.31,
+        "rank": 215
+      },
+      {
+        "playerId": "150414",
+        "name": "Jake Westbrook",
+        "value": -0.32,
+        "rank": 216
+      },
+      {
+        "playerId": "400062",
+        "name": "Tim Redding",
+        "value": -0.32,
+        "rank": 216
+      },
+      {
+        "playerId": "488782",
+        "name": "Anthony Claggett",
+        "value": -0.33,
+        "rank": 218
+      },
+      {
+        "playerId": "116785",
+        "name": "Jeff Juden",
+        "value": -0.33,
+        "rank": 218
+      },
+      {
+        "playerId": "400095",
+        "name": "Erick Almonte",
+        "value": -0.34,
+        "rank": 220
+      },
+      {
+        "playerId": "117747",
+        "name": "Jim Leyritz",
+        "value": -0.34,
+        "rank": 220
+      },
+      {
+        "playerId": "124755",
+        "name": "Todd Zeile",
+        "value": -0.35,
+        "rank": 222
+      },
+      {
+        "playerId": "446884",
+        "name": "T.J. Beam",
+        "value": -0.36,
+        "rank": 223
+      },
+      {
+        "playerId": "150239",
+        "name": "Terrence Long",
+        "value": -0.36,
+        "rank": 223
+      },
+      {
+        "playerId": "400140",
+        "name": "Wilson Betemit",
+        "value": -0.36,
+        "rank": 223
+      },
+      {
+        "playerId": "120051",
+        "name": "Jesse Orosco",
+        "value": -0.37,
+        "rank": 226
+      },
+      {
+        "playerId": "133322",
+        "name": "Mike Buddie",
+        "value": -0.38,
+        "rank": 227
+      },
+      {
+        "playerId": "136264",
+        "name": "Mike Jerzembeck",
+        "value": -0.38,
+        "rank": 227
+      },
+      {
+        "playerId": "113884",
+        "name": "Scott Erickson",
+        "value": -0.38,
+        "rank": 227
+      },
+      {
+        "playerId": "276356",
+        "name": "Wayne Franklin",
+        "value": -0.39,
+        "rank": 230
+      },
+      {
+        "playerId": "112107",
+        "name": "Alberto Castillo",
+        "value": -0.4,
+        "rank": 231
+      },
+      {
+        "playerId": "115982",
+        "name": "Sterling Hitchcock",
+        "value": -0.4,
+        "rank": 231
+      },
+      {
+        "playerId": "117566",
+        "name": "Matt Lawton",
+        "value": -0.42,
+        "rank": 233
+      },
+      {
+        "playerId": "150342",
+        "name": "Jim Brower",
+        "value": -0.44,
+        "rank": 234
+      },
+      {
+        "playerId": "121663",
+        "name": "Rey Sánchez",
+        "value": -0.44,
+        "rank": 234
+      },
+      {
+        "playerId": "506432",
+        "name": "Kei Igawa",
+        "value": -0.46,
+        "rank": 236
+      },
+      {
+        "playerId": "116959",
+        "name": "Roberto Kelly",
+        "value": -0.46,
+        "rank": 236
+      },
+      {
+        "playerId": "113833",
+        "name": "Alan Embree",
+        "value": -0.47,
+        "rank": 238
+      },
+      {
+        "playerId": "132260",
+        "name": "Sidney Ponson",
+        "value": -0.47,
+        "rank": 238
+      },
+      {
+        "playerId": "122522",
+        "name": "Luis Sojo",
+        "value": -0.48,
+        "rank": 240
+      },
+      {
+        "playerId": "123094",
+        "name": "Tony Tarasco",
+        "value": -0.49,
+        "rank": 241
+      },
+      {
+        "playerId": "118469",
+        "name": "Darrell May",
+        "value": -0.5,
+        "rank": 242
+      },
+      {
+        "playerId": "407800",
+        "name": "Alex Graman",
+        "value": -0.51,
+        "rank": 243
+      },
+      {
+        "playerId": "124171",
+        "name": "Gabe White",
+        "value": -0.51,
+        "rank": 243
+      },
+      {
+        "playerId": "150482",
+        "name": "Josh Phelps",
+        "value": -0.51,
+        "rank": 243
+      },
+      {
+        "playerId": "136734",
+        "name": "Octavio Dotel",
+        "value": -0.51,
+        "rank": 243
+      },
+      {
+        "playerId": "122218",
+        "name": "Rubén Sierra",
+        "value": -0.52,
+        "rank": 247
+      },
+      {
+        "playerId": "456027",
+        "name": "Ross Ohlendorf",
+        "value": -0.53,
+        "rank": 248
+      },
+      {
+        "playerId": "110536",
+        "name": "Willie Banks",
+        "value": -0.55,
+        "rank": 249
+      },
+      {
+        "playerId": "342892",
+        "name": "Randy Keisler",
+        "value": -0.56,
+        "rank": 250
+      },
+      {
+        "playerId": "408242",
+        "name": "Wil Nieves",
+        "value": -0.56,
+        "rank": 250
+      },
+      {
+        "playerId": "112482",
+        "name": "Michael Coleman",
+        "value": -0.57,
+        "rank": 252
+      },
+      {
+        "playerId": "150122",
+        "name": "Dámaso Marte",
+        "value": -0.6,
+        "rank": 253
+      },
+      {
+        "playerId": "112641",
+        "name": "Ron Coomer",
+        "value": -0.67,
+        "rank": 254
+      },
+      {
+        "playerId": "407556",
+        "name": "Ángel Berroa",
+        "value": -0.71,
+        "rank": 255
+      },
+      {
+        "playerId": "150284",
+        "name": "Brandon Knight",
+        "value": -0.72,
+        "rank": 256
+      },
+      {
+        "playerId": "471868",
+        "name": "Alberto González",
+        "value": -0.75,
+        "rank": 257
+      },
+      {
+        "playerId": "123011",
+        "name": "Dale Sveum",
+        "value": -0.8,
+        "rank": 258
+      },
+      {
+        "playerId": "121358",
+        "name": "Iván Rodríguez",
+        "value": -0.8,
+        "rank": 258
+      },
+      {
+        "playerId": "115103",
+        "name": "Todd Greene",
+        "value": -0.87,
+        "rank": 260
+      },
+      {
+        "playerId": "346852",
+        "name": "Craig Wilson",
+        "value": -0.91,
+        "rank": 261
+      },
+      {
+        "playerId": "124314",
+        "name": "Gerald Williams",
+        "value": -0.91,
+        "rank": 261
+      },
+      {
+        "playerId": "348563",
+        "name": "Morgan Ensberg",
+        "value": -0.92,
+        "rank": 263
+      },
+      {
+        "playerId": "429901",
+        "name": "Sergio Mitre",
+        "value": -0.94,
+        "rank": 264
+      },
+      {
+        "playerId": "110032",
+        "name": "Juan Acevedo",
+        "value": -0.97,
+        "rank": 265
+      },
+      {
+        "playerId": "117842",
+        "name": "Esteban Loaiza",
+        "value": -1.02,
+        "rank": 266
+      },
+      {
+        "playerId": "430675",
+        "name": "Sean Henn",
+        "value": -1.2,
+        "rank": 267
+      },
+      {
+        "playerId": "429420",
+        "name": "Bubba Crosby",
+        "value": -1.48,
+        "rank": 268
+      },
+      {
+        "playerId": "124523",
+        "name": "Tony Womack",
+        "value": -2.22,
+        "rank": 269
+      },
+      {
+        "playerId": "124388",
+        "name": "Enrique Wilson",
+        "value": -3.1,
+        "rank": 270
+      }
+    ]
   }
 ]
